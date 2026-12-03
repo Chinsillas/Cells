@@ -60,8 +60,11 @@
       .savings-content { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #f0eee9; padding-top: 10px; }
       .savings-content .stat-box, .savings-content .savings-goal-box, .savings-content .progress-box { background: #f3f3f1; }
       .savings-content .progress-bar-bg { background: #dedcd7; }
-      .dash-input, .salary-input { width: 100% !important; min-width: 0; height: auto !important; margin: 0 !important; padding: 2px 0 !important; border: none !important; background: transparent !important; text-align: center !important; font-size: 16px !important; font-weight: bold !important; }
-      .dash-input:focus, .salary-input:focus { outline: none; background: #fff !important; border-radius: 18px; }
+      .dash-input, .salary-input, .aud-input, .rate-input { width: 100% !important; min-width: 0; height: auto !important; margin: 0 !important; padding: 2px 0 !important; border: none !important; background: transparent !important; text-align: center !important; font-size: 16px !important; font-weight: bold !important; }
+      .dash-input:focus, .salary-input:focus, .aud-input:focus, .rate-input:focus { outline: none; background: #fff !important; border-radius: 18px; }
+      .aud-input { font-size: 12px !important; color: #666; }
+      .rate-input { font-size: 14px !important; }
+      .stat-box .eur-val { font-size: 18px; font-weight: bold; cursor: pointer; margin-bottom: 2px; }
       .expenses-val { color: #c52233 !important; font-weight: bold; font-size: 16px; }
       .income-val { color: #32a74a !important; font-weight: bold; font-size: 16px; }
 
@@ -138,7 +141,14 @@
             </div>
             <div class="stat-box dashboard-box-tall">
               <label>This Week</label>
-              <input type="text" id="dash-this-month" class="dash-input" placeholder="0,00€" />
+              <span class="eur-val" id="dash-this-month-eur" onclick="$('dash-this-month').focus()">0,00€</span>
+              <input type="text" id="dash-this-month" class="aud-input" placeholder="0,00 AUD" />
+            </div>
+          </div>
+          <div class="dashboard-row">
+            <div class="stat-box" style="min-height: 44px; padding: 6px 10px">
+              <label>Rate: AUD per 1 €</label>
+              <input type="text" id="aud-rate" class="rate-input" inputmode="decimal" placeholder="1,63 AUD" />
             </div>
           </div>
           <div class="dashboard-row accounts-grid" id="accounts-grid"></div>
@@ -161,7 +171,8 @@
               <div class="dashboard-row">
                 <div class="stat-box dashboard-box-small">
                   <label>Commonwealth</label>
-                  <input type="text" id="dash-cash-savings" class="dash-input" placeholder="0,00€" />
+                  <span class="eur-val" id="dash-cash-savings-eur" onclick="$('dash-cash-savings').focus()">0,00€</span>
+                  <input type="text" id="dash-cash-savings" class="aud-input" placeholder="0,00 AUD" />
                 </div>
               </div>
               <div class="dashboard-row">
@@ -345,11 +356,10 @@
       const GREEN = "#32a74a",
         RED = "#c52233",
         GREY = "#666666";
-      const GREY_ZERO = [
-        "dash-bank-savings",
-        "dash-cash-savings",
-        "dash-reserves",
-      ];
+      const GREY_ZERO = ["dash-bank-savings", "dash-reserves"];
+      // Felder, die in AUD eingegeben und in EUR umgerechnet werden
+      const AUD_IDS = ["dash-this-month", "dash-cash-savings"];
+      const DEFAULT_RATE = 1.63; // AUD pro 1 EUR
       const VIEWS = [
         "dashboard-view",
         "main-view",
@@ -392,6 +402,9 @@
           d +
           "€"
         );
+      }
+      function fmtAud(n) {
+        return fmt(n).replace("€", " AUD");
       }
       function editStr(str) {
         return cleanNumber(str).replace(".", ",");
@@ -624,6 +637,43 @@
         );
       }
       document.querySelectorAll(".dash-input").forEach(bindDashInput);
+
+      // AUD-Felder: Eingabe in AUD, EUR-Wert wird live berechnet
+      AUD_IDS.forEach((id) => {
+        const input = $(id);
+        input.addEventListener("focus", () => {
+          input.value = editStr(input.value);
+          input.style.color = "#000000";
+        });
+        input.addEventListener("input", () => {
+          const n = parseNum(input.value);
+          $(id + "-eur").innerText = fmt(isNaN(n) ? 0 : n / getRate());
+        });
+        input.addEventListener("blur", () => {
+          localStorage.setItem(audKey(id), cleanNumber(input.value));
+          renderDashboard();
+        });
+        input.addEventListener(
+          "keydown",
+          (e) => e.key === "Enter" && input.blur(),
+        );
+      });
+
+      // Wechselkurs-Feld
+      $("aud-rate").addEventListener("focus", () => {
+        $("aud-rate").value = String(getRate()).replace(".", ",");
+        $("aud-rate").style.color = "#000000";
+      });
+      $("aud-rate").addEventListener("blur", () => {
+        const r = parseNum($("aud-rate").value);
+        if (!isNaN(r) && r > 0) localStorage.setItem("aud_rate", String(r));
+        renderDashboard();
+      });
+      $("aud-rate").addEventListener(
+        "keydown",
+        (e) => e.key === "Enter" && e.target.blur(),
+      );
+
       $("monthly-salary").addEventListener("focus", () => {
         const i = $("monthly-salary");
         i.value = editStr(i.value);
@@ -652,6 +702,7 @@
       } catch (e) {}
 
       loadMonthlySalary();
+      migrateAud();
       loadDashboardData();
       renderBackupInfo();
       updateUI();
@@ -676,6 +727,33 @@
       }
       function stored(id) {
         return parseFloat(localStorage.getItem(keyOf(id))) || 0;
+      }
+
+      // AUD-Werte: gespeichert in AUD, Umrechnung mit dem Kurs (AUD pro 1 EUR)
+      function getRate() {
+        const r = parseFloat(localStorage.getItem("aud_rate"));
+        return r > 0 ? r : DEFAULT_RATE;
+      }
+      function audKey(id) {
+        return "aud_" + keyOf(id);
+      }
+      function storedAud(id) {
+        return parseFloat(localStorage.getItem(audKey(id))) || 0;
+      }
+      function storedEur(id) {
+        return storedAud(id) / getRate();
+      }
+      // Einmalig: alte EUR-Werte werden in AUD umgerechnet übernommen
+      function migrateAud() {
+        AUD_IDS.forEach((id) => {
+          if (localStorage.getItem(audKey(id)) !== null) return;
+          const old = parseFloat(localStorage.getItem(keyOf(id)));
+          if (!isNaN(old) && old !== 0)
+            localStorage.setItem(
+              audKey(id),
+              String(Math.round(old * getRate() * 100) / 100),
+            );
+        });
       }
 
       function saveDashboardData() {
@@ -704,13 +782,36 @@
                 : GREY
             : colorFor(n || 0);
         });
+
+        // AUD-Felder: EUR groß, AUD klein darunter
+        AUD_IDS.forEach((id) => {
+          const aud = storedAud(id);
+          const eur = aud / getRate();
+          $(id).value = aud !== 0 ? fmtAud(aud) : "";
+          $(id).style.color = GREY;
+          const el = $(id + "-eur");
+          el.innerText = fmt(eur);
+          el.style.color =
+            id === "dash-cash-savings"
+              ? eur > 0
+                ? GREEN
+                : eur < 0
+                  ? RED
+                  : GREY
+              : colorFor(eur);
+        });
+        $("aud-rate").value =
+          String(Math.round(getRate() * 10000) / 10000).replace(".", ",") +
+          " AUD";
+        $("aud-rate").style.color = GREY;
+
         renderGoals();
         const totalSavings =
           stored("dash-bank-savings") +
-          stored("dash-cash-savings") +
+          storedEur("dash-cash-savings") +
           stored("dash-reserves");
         const totalAssets =
-          stored("dash-this-month") +
+          storedEur("dash-this-month") +
           accounts.reduce((sum, a) => sum + stored(a.inputId), 0) +
           totalSavings;
         $("dash-savings-val").innerText = fmt(totalSavings);
