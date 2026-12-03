@@ -137,7 +137,7 @@
               <span id="dash-total-val" style="font-size: 20px; font-weight: bold">0,00€</span>
             </div>
             <div class="stat-box dashboard-box-tall">
-              <label>This Month</label>
+              <label>This Week</label>
               <input type="text" id="dash-this-month" class="dash-input" placeholder="0,00€" />
             </div>
           </div>
@@ -154,14 +154,20 @@
               </div>
               <div class="dashboard-row">
                 <div class="stat-box dashboard-box-small">
-                  <label>Bank Savings</label>
+                  <label>Comdirect</label>
                   <input type="text" id="dash-bank-savings" class="dash-input" placeholder="0,00€" />
                 </div>
               </div>
               <div class="dashboard-row">
                 <div class="stat-box dashboard-box-small">
-                  <label>Cash Savings</label>
+                  <label>Commonwealth</label>
                   <input type="text" id="dash-cash-savings" class="dash-input" placeholder="0,00€" />
+                </div>
+              </div>
+              <div class="dashboard-row">
+                <div class="stat-box dashboard-box-small">
+                  <label>Reserves</label>
+                  <input type="text" id="dash-reserves" class="dash-input" placeholder="0,00€" />
                 </div>
               </div>
               <!-- Sparziele (per JS aus goals erzeugt) -->
@@ -339,7 +345,11 @@
       const GREEN = "#32a74a",
         RED = "#c52233",
         GREY = "#666666";
-      const GREY_ZERO = ["dash-bank-savings", "dash-cash-savings"];
+      const GREY_ZERO = [
+        "dash-bank-savings",
+        "dash-cash-savings",
+        "dash-reserves",
+      ];
       const VIEWS = [
         "dashboard-view",
         "main-view",
@@ -696,7 +706,9 @@
         });
         renderGoals();
         const totalSavings =
-          stored("dash-bank-savings") + stored("dash-cash-savings");
+          stored("dash-bank-savings") +
+          stored("dash-cash-savings") +
+          stored("dash-reserves");
         const totalAssets =
           stored("dash-this-month") +
           accounts.reduce((sum, a) => sum + stored(a.inputId), 0) +
