@@ -406,6 +406,10 @@
       function fmtAud(n) {
         return fmt(n).replace("€", " AUD");
       }
+      // Rundet auf das nächste .00 oder .50 (unter .25 -> .00, ab .25 -> .50, ab .75 -> nächster Euro)
+      function roundHalf(n) {
+        return (Math.sign(n) * Math.round(Math.abs(n) * 2)) / 2;
+      }
       function editStr(str) {
         return cleanNumber(str).replace(".", ",");
       }
@@ -638,7 +642,7 @@
       }
       document.querySelectorAll(".dash-input").forEach(bindDashInput);
 
-      // AUD-Felder: Eingabe in AUD, EUR-Wert wird live berechnet
+      // AUD-Felder: Eingabe in AUD, EUR-Wert wird live berechnet (gerundet auf .00/.50)
       AUD_IDS.forEach((id) => {
         const input = $(id);
         input.addEventListener("focus", () => {
@@ -647,7 +651,9 @@
         });
         input.addEventListener("input", () => {
           const n = parseNum(input.value);
-          $(id + "-eur").innerText = fmt(isNaN(n) ? 0 : n / getRate());
+          $(id + "-eur").innerText = fmt(
+            isNaN(n) ? 0 : roundHalf(n / getRate()),
+          );
         });
         input.addEventListener("blur", () => {
           localStorage.setItem(audKey(id), cleanNumber(input.value));
@@ -740,8 +746,9 @@
       function storedAud(id) {
         return parseFloat(localStorage.getItem(audKey(id))) || 0;
       }
+      // EUR-Wert, auf .00/.50 gerundet
       function storedEur(id) {
-        return storedAud(id) / getRate();
+        return roundHalf(storedAud(id) / getRate());
       }
       // Einmalig: alte EUR-Werte werden in AUD umgerechnet übernommen
       function migrateAud() {
@@ -783,10 +790,10 @@
             : colorFor(n || 0);
         });
 
-        // AUD-Felder: EUR groß, AUD klein darunter
+        // AUD-Felder: EUR groß (gerundet), AUD klein darunter
         AUD_IDS.forEach((id) => {
           const aud = storedAud(id);
-          const eur = aud / getRate();
+          const eur = storedEur(id);
           $(id).value = aud !== 0 ? fmtAud(aud) : "";
           $(id).style.color = GREY;
           const el = $(id + "-eur");
