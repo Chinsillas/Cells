@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
     <title>Cells</title>
     <style>
       /* --- 1. LAYOUT & CARDS --- */
@@ -38,7 +38,7 @@
       .btn-thin { height: 32px; margin: 0; font-size: 13px; }
       .btn-danger { background: #c52233; }
       .modal { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); z-index: 30; align-items: center; justify-content: center; padding: 20px; }
-      .modal-card { background: #fff; border-radius: 20px; padding: 18px; width: 100%; max-width: 360px; }
+      .modal-card { background: #fff; border-radius: 20px; padding: 18px; width: 100%; max-width: 360px; max-height: 85vh; overflow-y: auto; }
       .modal-label { display: block; font-size: 11px; color: #666; text-transform: uppercase; font-weight: bold; margin: 8px 0 0 4px; }
 
       /* Sparziele (ca. 25 % kleiner) */
@@ -52,6 +52,7 @@
       .progress-box { background: #fff; border: 1px solid #d6ccc2; border-radius: 14px; padding: 6px 8px; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; }
       .progress-bar-bg { width: 100%; height: 6px; background: #edede9; border-radius: 10px; overflow: hidden; margin-bottom: 3px; }
       .progress-bar-fill { height: 100%; width: 0; background: #40916c; border-radius: 10px; transition: width 0.3s ease; }
+      .progress-bar-fill.full { background: #e0a800; }
       .progress-text { font-size: 10px; font-weight: bold; color: #666; }
       details.savings-dropdown { background: #fff; border: 1px solid #d6ccc2; border-radius: 18px; padding: 10px 14px; margin-top: 5px; }
       details.savings-dropdown summary { font-size: 12px; color: #666; text-transform: uppercase; font-weight: bold; cursor: pointer; outline: none; text-align: center; list-style: none; }
@@ -64,7 +65,8 @@
       .dash-input:focus, .salary-input:focus, .aud-input:focus, .rate-input:focus { outline: none; background: #fff !important; border-radius: 18px; }
       .aud-input { font-size: 12px !important; color: #666; }
       .rate-input { font-size: 14px !important; }
-      .stat-box .eur-val { font-size: 18px; font-weight: bold; cursor: pointer; margin-bottom: 2px; }
+      .stat-box .eur-val { font-size: 16px; font-weight: bold; cursor: pointer; margin-bottom: 2px; }
+      .stat-box .week-val { font-size: 18px; font-weight: bold; cursor: pointer; margin-bottom: 2px; }
       .expenses-val { color: #c52233 !important; font-weight: bold; font-size: 16px; }
       .income-val { color: #32a74a !important; font-weight: bold; font-size: 16px; }
 
@@ -142,14 +144,9 @@
             </div>
             <div class="stat-box dashboard-box-tall">
               <label>This Week</label>
-              <span class="eur-val" id="dash-this-month-eur" onclick="$('dash-this-month').focus()">0,00€</span>
-              <input type="text" id="dash-this-month" class="aud-input" placeholder="0,00 AUD" />
-            </div>
-          </div>
-          <div class="dashboard-row">
-            <div class="stat-box" style="min-height: 44px; padding: 6px 10px">
-              <label>Rate: AUD per 1 €</label>
-              <input type="text" id="aud-rate" class="rate-input" inputmode="decimal" placeholder="1,63 AUD" />
+              <span class="week-val" id="week-remaining" onclick="$('week-start').focus()">0,00€</span>
+              <input type="text" id="week-start" class="aud-input" inputmode="decimal" placeholder="0,00€" />
+              <button class="btn-secondary btn-thin" style="margin-top: 6px" onclick="openSubDialog()">− Subtract</button>
             </div>
           </div>
           <div class="dashboard-row accounts-grid" id="accounts-grid"></div>
@@ -175,7 +172,7 @@
                 <div class="stat-box dashboard-box-small">
                   <label>Commonwealth</label>
                   <span class="eur-val" id="dash-cash-savings-eur" onclick="$('dash-cash-savings').focus()">0,00€</span>
-                  <input type="text" id="dash-cash-savings" class="aud-input" placeholder="0,00 AUD" />
+                  <input type="text" id="dash-cash-savings" class="aud-input" placeholder="0,00$" />
                 </div>
               </div>
               <!-- Sparziele (per JS aus goals erzeugt) -->
@@ -214,7 +211,13 @@
                 <div class="stat-box dashboard-box-small">
                   <label>Commonwealth</label>
                   <span class="eur-val" id="res-commonwealth-eur" onclick="$('res-commonwealth').focus()">0,00€</span>
-                  <input type="text" id="res-commonwealth" class="aud-input" placeholder="0,00 AUD" />
+                  <input type="text" id="res-commonwealth" class="aud-input" placeholder="0,00$" />
+                </div>
+              </div>
+              <div class="dashboard-row">
+                <div class="stat-box dashboard-box-small">
+                  <label>Revolut</label>
+                  <input type="text" id="res-revolut" class="dash-input" placeholder="0,00€" />
                 </div>
               </div>
             </div>
@@ -224,6 +227,15 @@
             <summary>Debt</summary>
             <div class="savings-content" id="debt-sections"></div>
           </details>
+
+          <!-- WECHSELKURS -->
+          <div class="dashboard-row">
+            <div class="stat-box" style="min-height: 44px; padding: 6px 10px">
+              <label>Rate: $ per 1 €</label>
+              <input type="text" id="aud-rate" class="rate-input" inputmode="decimal" placeholder="1,63$" />
+              <div id="rate-date" style="font-size: 11px; color: #666; margin-top: 2px"></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -317,7 +329,7 @@
         <div class="debt-add">
           <select id="pos-cur" class="pos-cat" aria-label="Currency">
             <option value="EUR">€</option>
-            <option value="AUD">AUD</option>
+            <option value="AUD">$</option>
           </select>
           <input type="text" inputmode="decimal" id="pos-amount" placeholder="Amount" autocomplete="off" />
           <button onclick="addPosition()">Add Position</button>
@@ -343,6 +355,27 @@
         <button class="btn-secondary" onclick="document.getElementById('backup-file').click()">Restore Backup</button>
         <input type="file" id="backup-file" accept=".json,application/json" style="display: none" />
         <p class="backup-info" id="backup-info"></p>
+      </div>
+    </div>
+
+    <!-- FENSTER: THIS WEEK ABZIEHEN -->
+    <div class="modal" id="sub-modal">
+      <div class="modal-card">
+        <p class="custom-label">Subtract from This Week</p>
+        <input type="text" id="sub-name" placeholder="Name (optional)" maxlength="30" autocomplete="off" />
+        <div class="debt-add">
+          <select id="sub-cur" class="pos-cat" aria-label="Currency">
+            <option value="EUR">€</option>
+            <option value="AUD">$</option>
+          </select>
+          <input type="text" inputmode="decimal" id="sub-amount" placeholder="Amount" autocomplete="off" />
+        </div>
+        <button onclick="addSub()">Subtract</button>
+        <div id="sub-list"></div>
+        <div class="sum-total">
+          <span class="sum-label">Total subtracted</span><span id="sub-total" style="color: #c52233">0,00€</span>
+        </div>
+        <button class="btn-secondary" style="margin-top: 12px" onclick="closeSubDialog()">Close</button>
       </div>
     </div>
 
@@ -395,11 +428,11 @@
         RED = "#c52233",
         GREY = "#666666";
       // EUR-Felder, die bei 0 grau sind (positiv grün, negativ rot)
-      const GREY_ZERO = ["dash-bank-savings", "res-comdirect"];
-      // Felder, die in AUD eingegeben und in EUR umgerechnet werden
-      const AUD_IDS = ["dash-this-month", "dash-cash-savings", "res-commonwealth"];
+      const GREY_ZERO = ["dash-bank-savings", "res-comdirect", "res-revolut"];
+      // Felder, die in $ (AUD) eingegeben und in EUR umgerechnet werden
+      const AUD_IDS = ["dash-cash-savings", "res-commonwealth"];
       const GREY_ZERO_AUD = ["dash-cash-savings", "res-commonwealth"];
-      const DEFAULT_RATE = 1.63; // AUD pro 1 EUR
+      const DEFAULT_RATE = 1.63; // $ (AUD) pro 1 EUR
       const VIEWS = [
         "dashboard-view",
         "main-view",
@@ -444,7 +477,7 @@
         );
       }
       function fmtAud(n) {
-        return fmt(n).replace("€", " AUD");
+        return fmt(n).replace("€", "$");
       }
       // Rundet auf das nächste .00 oder .50 (unter .25 -> .00, ab .25 -> .50, ab .75 -> nächster Euro)
       function roundHalf(n) {
@@ -461,6 +494,10 @@
           "-" +
           String(d.getDate()).padStart(2, "0")
         );
+      }
+      function fmtDate(s) {
+        const [y, m, d] = String(s).split("-");
+        return `${d}.${m}.${y}`;
       }
       function esc(s) {
         return String(s).replace(
@@ -485,6 +522,17 @@
       let historyStack = [],
         redoStack = [];
       let lastDay = localDate();
+
+      // This Week: Startbetrag (EUR) minus Abzüge
+      function loadSubs() {
+        try {
+          const s = JSON.parse(localStorage.getItem("week_subs"));
+          return Array.isArray(s) ? s : [];
+        } catch (e) {
+          return [];
+        }
+      }
+      let weekSubs = loadSubs();
 
       // --- Sparziele (eigene Liste, frei erstellbar) ---
       // Beim ersten Start werden die alten Werte (Travels, Studies, Car) übernommen.
@@ -526,7 +574,7 @@
       <span class="goal-target">${fmt(g.target)}</span>
     </div>
     <div class="progress-box">
-      <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: ${Math.min(Math.max(pct, 0), 100)}%"></div></div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill${pct >= 100 ? " full" : ""}" style="width: ${Math.min(Math.max(pct, 0), 100)}%"></div></div>
       <span class="progress-text">${Math.round(pct)}%</span>
     </div>
   </div>`;
@@ -682,7 +730,7 @@
       }
       document.querySelectorAll(".dash-input").forEach(bindDashInput);
 
-      // AUD-Felder: Eingabe in AUD, EUR-Wert wird live berechnet (gerundet auf .00/.50)
+      // $-Felder (Commonwealth): Eingabe in $, EUR-Wert wird live berechnet (gerundet auf .00/.50)
       AUD_IDS.forEach((id) => {
         const input = $(id);
         input.addEventListener("focus", () => {
@@ -705,6 +753,26 @@
         );
       });
 
+      // This Week: Startbetrag in EUR. Ein neuer Betrag löscht alle Abzüge.
+      $("week-start").addEventListener("focus", () => {
+        $("week-start").value = editStr($("week-start").value);
+        $("week-start").style.color = "#000000";
+      });
+      $("week-start").addEventListener("blur", () => {
+        const val = cleanNumber($("week-start").value);
+        const old = localStorage.getItem("week_start");
+        if (val !== (old === null ? "" : old)) {
+          localStorage.setItem("week_start", val);
+          weekSubs = [];
+          localStorage.setItem("week_subs", "[]");
+        }
+        renderDashboard();
+      });
+      $("week-start").addEventListener(
+        "keydown",
+        (e) => e.key === "Enter" && e.target.blur(),
+      );
+
       // Wechselkurs-Feld
       $("aud-rate").addEventListener("focus", () => {
         $("aud-rate").value = String(getRate()).replace(".", ",");
@@ -712,7 +780,10 @@
       });
       $("aud-rate").addEventListener("blur", () => {
         const r = parseNum($("aud-rate").value);
-        if (!isNaN(r) && r > 0) localStorage.setItem("aud_rate", String(r));
+        if (!isNaN(r) && r > 0 && r !== getRate()) {
+          localStorage.setItem("aud_rate", String(r));
+          localStorage.setItem("aud_rate_date", localDate());
+        }
         renderDashboard();
       });
       $("aud-rate").addEventListener(
@@ -749,6 +820,7 @@
 
       loadMonthlySalary();
       migrateAud();
+      migrateWeek();
       loadDashboardData();
       renderBackupInfo();
       updateUI();
@@ -775,7 +847,7 @@
         return parseFloat(localStorage.getItem(keyOf(id))) || 0;
       }
 
-      // AUD-Werte: gespeichert in AUD, Umrechnung mit dem Kurs (AUD pro 1 EUR)
+      // $-Werte: gespeichert in $, Umrechnung mit dem Kurs ($ pro 1 EUR)
       function getRate() {
         const r = parseFloat(localStorage.getItem("aud_rate"));
         return r > 0 ? r : DEFAULT_RATE;
@@ -790,7 +862,7 @@
       function storedEur(id) {
         return roundHalf(storedAud(id) / getRate());
       }
-      // Einmalig: alte EUR-Werte werden in AUD umgerechnet übernommen
+      // Einmalig: alte EUR-Werte werden in $ umgerechnet übernommen
       function migrateAud() {
         AUD_IDS.forEach((id) => {
           if (localStorage.getItem(audKey(id)) !== null) return;
@@ -801,6 +873,31 @@
               String(Math.round(old * getRate() * 100) / 100),
             );
         });
+      }
+      // Einmalig: bisheriger This-Week-Wert ($) wird als EUR-Startbetrag übernommen
+      function migrateWeek() {
+        if (localStorage.getItem("week_start") !== null) return;
+        const audRaw = localStorage.getItem("aud_dash_this_month");
+        if (audRaw !== null) {
+          const aud = parseFloat(audRaw);
+          if (!isNaN(aud) && aud !== 0)
+            localStorage.setItem("week_start", String(roundHalf(aud / getRate())));
+        } else {
+          const old = parseFloat(localStorage.getItem("dash_this_month"));
+          if (!isNaN(old) && old !== 0)
+            localStorage.setItem("week_start", String(old));
+        }
+      }
+
+      // This Week
+      function weekStart() {
+        return parseFloat(localStorage.getItem("week_start")) || 0;
+      }
+      function subsTotal() {
+        return weekSubs.reduce((a, s) => a + s.eur, 0);
+      }
+      function weekRemaining() {
+        return Math.round((weekStart() - subsTotal()) * 100) / 100;
       }
 
       function saveDashboardData() {
@@ -831,7 +928,7 @@
         });
         $("res-target").style.color = GREY;
 
-        // AUD-Felder: EUR groß (gerundet), AUD klein darunter
+        // $-Felder: EUR (gerundet), $ klein darunter
         AUD_IDS.forEach((id) => {
           const aud = storedAud(id);
           const eur = storedEur(id);
@@ -847,23 +944,40 @@
                 : GREY
             : colorFor(eur);
         });
+
+        // This Week: Rest groß, Startbetrag klein darunter
+        const wStart = weekStart();
+        const wRem = weekRemaining();
+        $("week-start").value = wStart !== 0 ? fmt(wStart) : "";
+        $("week-start").style.color = GREY;
+        $("week-remaining").innerText = fmt(wRem);
+        $("week-remaining").style.color = colorFor(wRem);
+
+        // Wechselkurs
         $("aud-rate").value =
-          String(Math.round(getRate() * 10000) / 10000).replace(".", ",") +
-          " AUD";
+          String(Math.round(getRate() * 10000) / 10000).replace(".", ",") + "$";
         $("aud-rate").style.color = GREY;
+        const rd = localStorage.getItem("aud_rate_date");
+        $("rate-date").innerText = rd
+          ? "Last changed: " + fmtDate(rd)
+          : localStorage.getItem("aud_rate")
+            ? "Last changed: unknown"
+            : "Default rate, not changed yet";
 
         renderGoals();
         const totalSavings =
           stored("dash-bank-savings") + storedEur("dash-cash-savings");
         const totalReserves =
-          stored("res-comdirect") + storedEur("res-commonwealth");
+          stored("res-comdirect") +
+          stored("res-revolut") +
+          storedEur("res-commonwealth");
         const resTarget = stored("res-target");
         const resPct =
           resTarget > 0 && totalReserves > 0
             ? (totalReserves / resTarget) * 100
             : 0;
         const totalAssets =
-          storedEur("dash-this-month") +
+          wRem +
           accounts.reduce((sum, a) => sum + stored(a.inputId), 0) +
           totalSavings +
           totalReserves;
@@ -872,10 +986,83 @@
         $("res-total-val").innerText = fmt(totalReserves);
         $("res-total-val").style.color = colorFor(totalReserves);
         $("res-bar").style.width = Math.min(Math.max(resPct, 0), 100) + "%";
+        $("res-bar").classList.toggle("full", resPct >= 100);
         $("res-pct").innerText = Math.round(resPct) + "%";
         $("dash-total-val").innerText = fmt(totalAssets);
         $("dash-total-val").style.color = colorFor(totalAssets);
       }
+
+      // --- 5b. THIS WEEK: ABZÜGE (Popup) ---
+      $("sub-cur").value = localStorage.getItem("sub_cur") || "EUR";
+      $("sub-cur").addEventListener("change", () =>
+        localStorage.setItem("sub_cur", $("sub-cur").value),
+      );
+      function openSubDialog() {
+        $("sub-cur").value = localStorage.getItem("sub_cur") || "EUR";
+        renderSubs();
+        $("sub-modal").style.display = "flex";
+      }
+      function closeSubDialog() {
+        $("sub-modal").style.display = "none";
+      }
+      function saveSubs() {
+        localStorage.setItem("week_subs", JSON.stringify(weekSubs));
+        renderDashboard();
+        renderSubs();
+      }
+      function addSub() {
+        const entered = Math.abs(parseNum($("sub-amount").value));
+        if (isNaN(entered) || entered === 0) {
+          alert("Please enter a valid Amount");
+          return;
+        }
+        const s = {
+          id: Date.now(),
+          name: $("sub-name").value.trim() || "Spent",
+          date: localDate(),
+        };
+        if ($("sub-cur").value === "AUD") {
+          s.aud = Math.round(entered * 100) / 100;
+          s.eur = roundHalf(s.aud / getRate());
+        } else {
+          s.eur = Math.round(entered * 100) / 100;
+        }
+        weekSubs.unshift(s);
+        $("sub-name").value = "";
+        $("sub-amount").value = "";
+        saveSubs();
+      }
+      function deleteSub(id) {
+        if (!confirm("Do you really want to remove this subtraction?")) return;
+        weekSubs = weekSubs.filter((s) => s.id !== id);
+        saveSubs();
+      }
+      function renderSubs() {
+        $("sub-list").innerHTML = weekSubs.length
+          ? weekSubs
+              .map(
+                (s) => `
+  <div class="pos-row">
+    <span class="pos-name">${esc(s.name)}<small class="pos-aud">${fmtDate(s.date)}</small></span>
+    <span class="pos-amount" style="color: ${RED}">${fmt(-s.eur)}${s.aud != null ? `<small class="pos-aud">${fmtAud(s.aud)}</small>` : ""}</span>
+    <button class="btn-delete" onclick="deleteSub(${s.id})">X</button>
+  </div>`,
+              )
+              .join("")
+          : '<p class="list-empty">No subtractions yet</p>';
+        $("sub-total").innerText = fmt(-subsTotal());
+      }
+      $("sub-name").addEventListener(
+        "keydown",
+        (e) => e.key === "Enter" && $("sub-amount").focus(),
+      );
+      $("sub-amount").addEventListener(
+        "keydown",
+        (e) => e.key === "Enter" && addSub(),
+      );
+      $("sub-modal").addEventListener("click", (e) => {
+        if (e.target === $("sub-modal")) closeSubDialog();
+      });
 
       // --- 6. BACKUP (sichert den kompletten localStorage, also auch Lists) ---
       function exportBackup() {
@@ -1200,7 +1387,7 @@
       // Reihenfolge = Reihenfolge im lists-Array (oben = vorne).
       // Jede Liste hat einen Monat ("YYYY-MM"). Alte Listen ohne Monat
       // bekommen den Monat, in dem sie erstellt wurden (steckt in der id).
-      // Positionen: amount = EUR-Wert; bei AUD zusätzlich aud = eingegebener AUD-Betrag.
+      // Positionen: amount = EUR-Wert; bei $ zusätzlich aud = eingegebener $-Betrag.
       function listTime(l) {
         return parseInt(String(l.id).slice(1)) || 0;
       }
