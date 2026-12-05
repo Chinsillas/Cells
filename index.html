@@ -27,8 +27,8 @@
       /* --- 4. DASHBOARD --- */
       .dashboard-grid { display: flex; flex-direction: column; gap: 10px; }
       .dashboard-row { display: flex; gap: 10px; }
-      .dashboard-box-large { flex: 2; min-height: 110px; }
-      .dashboard-box-tall { flex: 1; min-height: 110px; }
+      .dashboard-box-large { flex: 1; min-height: 110px; }
+      .dashboard-box-tall { flex: 1.4; min-height: 110px; }
       .dashboard-box-small { flex: 1; min-height: 44px; }
       .accounts-grid { flex-wrap: wrap; }
       .accounts-grid .stat-box { position: relative; box-sizing: border-box; flex: 0 0 calc((100% - 20px) / 3); padding: 10px 4px; min-height: 44px; }
@@ -69,6 +69,13 @@
       .stat-box .week-val { font-size: 18px; font-weight: bold; cursor: pointer; margin-bottom: 2px; }
       .expenses-val { color: #c52233 !important; font-weight: bold; font-size: 16px; }
       .income-val { color: #32a74a !important; font-weight: bold; font-size: 16px; }
+
+      /* Wochen-Box (This Week) */
+      .week-nav { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 4px; }
+      .week-nav label { margin: 0; flex: 1; }
+      .week-arrow { flex: 0 0 28px; width: 28px !important; height: 28px !important; margin: 0 !important; padding: 0 !important; background: transparent !important; color: #40916c !important; border: none !important; font-size: 22px !important; line-height: 1; }
+      .week-range { font-size: 10px; color: #666; margin-bottom: 4px; }
+      .week-compare { font-size: 11px; font-weight: bold; margin-top: 4px; margin-bottom: 2px; }
 
       /* --- 5. TABELLEN & LABELS --- */
       table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 16px; }
@@ -143,10 +150,16 @@
               <span id="dash-total-val" style="font-size: 20px; font-weight: bold">0,00€</span>
             </div>
             <div class="stat-box dashboard-box-tall">
-              <label>This Week</label>
+              <div class="week-nav">
+                <button class="week-arrow" id="week-prev" onclick="shiftWeek(-1)" aria-label="Previous week">‹</button>
+                <label id="week-label">This week</label>
+                <button class="week-arrow" id="week-next" onclick="shiftWeek(1)" aria-label="Next week">›</button>
+              </div>
+              <div class="week-range" id="week-range"></div>
               <span class="week-val" id="week-remaining" onclick="$('week-start').focus()">0,00€</span>
               <input type="text" id="week-start" class="aud-input" inputmode="decimal" placeholder="0,00€" />
-              <button class="btn-secondary btn-thin" style="margin-top: 6px" onclick="openSubDialog()">− Subtract</button>
+              <div class="week-compare" id="week-compare"></div>
+              <button class="btn-secondary btn-thin" style="margin-top: 6px" onclick="openSubDialog()" aria-label="Subtract">−</button>
             </div>
           </div>
           <div class="dashboard-row accounts-grid" id="accounts-grid"></div>
@@ -309,6 +322,13 @@
         <button class="btn-secondary btn-thin" onclick="openListDialog()">+ Add List</button>
         <div id="lists-container"></div>
       </div>
+
+      <!-- Wochen (nicht in den Summen oben enthalten) -->
+      <div class="card" id="weeks-card" style="display: none">
+        <p class="custom-label" style="margin-bottom: 0">Weeks</p>
+        <p class="backup-info" style="margin: 2px 0 6px">Not included in the totals above</p>
+        <div id="weeks-container"></div>
+      </div>
     </div>
 
     <!-- ANSICHT 3b: EINZELNE LISTE -->
@@ -358,10 +378,10 @@
       </div>
     </div>
 
-    <!-- FENSTER: THIS WEEK ABZIEHEN -->
+    <!-- FENSTER: WOCHE ABZIEHEN -->
     <div class="modal" id="sub-modal">
       <div class="modal-card">
-        <p class="custom-label">Subtract from This Week</p>
+        <p class="custom-label" id="sub-title">Subtract</p>
         <input type="text" id="sub-name" placeholder="Name (optional)" maxlength="30" autocomplete="off" />
         <div class="debt-add">
           <select id="sub-cur" class="pos-cat" aria-label="Currency">
@@ -465,6 +485,9 @@
         const n = parseNum(str);
         return isNaN(n) ? "" : String(Math.round(n * 100) / 100);
       }
+      function round2(n) {
+        return Math.round(n * 100) / 100;
+      }
       function fmt(n) {
         const neg = n < 0 && Math.abs(n) >= 0.005;
         const [i, d] = Math.abs(n).toFixed(2).split(".");
@@ -516,6 +539,24 @@
         return n < 0 ? RED : GREEN;
       }
 
+      // --- 2b. WOCHEN (Montag bis Sonntag) ---
+      // Montag der Woche als "YYYY-MM-DD"
+      function mondayOf(d = new Date()) {
+        const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        x.setDate(x.getDate() - ((x.getDay() + 6) % 7));
+        return localDate(x);
+      }
+      function addDays(key, n) {
+        const [y, m, d] = key.split("-").map(Number);
+        return localDate(new Date(y, m - 1, d + n));
+      }
+      // z. B. "30.11.–06.12."
+      function weekRange(key) {
+        const [, m1, d1] = key.split("-");
+        const [, m2, d2] = addDays(key, 6).split("-");
+        return `${d1}.${m1}.–${d2}.${m2}.`;
+      }
+
       // --- 3. STATE & INITIALISIERUNG ---
       let transactions =
         JSON.parse(localStorage.getItem("my_transactions")) || [];
@@ -523,16 +564,51 @@
         redoStack = [];
       let lastDay = localDate();
 
-      // This Week: Startbetrag (EUR) minus Abzüge
-      function loadSubs() {
+      // Wochen: { "YYYY-MM-DD" (Montag): { start: EUR, subs: [ {id, name, eur, aud?, date} ] } }
+      function loadWeeks() {
         try {
-          const s = JSON.parse(localStorage.getItem("week_subs"));
-          return Array.isArray(s) ? s : [];
+          const w = JSON.parse(localStorage.getItem("weeks"));
+          return w && typeof w === "object" && !Array.isArray(w) ? w : {};
         } catch (e) {
-          return [];
+          return {};
         }
       }
-      let weekSubs = loadSubs();
+      let weeks = loadWeeks();
+      let weekOffset = 0; // -1 = last week, 0 = this week, 1 = next week
+
+      function saveWeeks() {
+        localStorage.setItem("weeks", JSON.stringify(weeks));
+      }
+      // Lesen (ohne etwas anzulegen)
+      function getWeek(key) {
+        const w = weeks[key];
+        return {
+          start: (w && parseFloat(w.start)) || 0,
+          subs: w && Array.isArray(w.subs) ? w.subs : [],
+        };
+      }
+      // Schreiben (legt die Woche an)
+      function ensureWeek(key) {
+        if (!weeks[key]) weeks[key] = { start: 0, subs: [] };
+        if (!Array.isArray(weeks[key].subs)) weeks[key].subs = [];
+        return weeks[key];
+      }
+      function weekSpent(w) {
+        return round2(w.subs.reduce((a, s) => a + s.eur, 0));
+      }
+      function weekRemaining(w) {
+        return round2(w.start - weekSpent(w));
+      }
+      function weekHasData(w) {
+        return w.start !== 0 || w.subs.length > 0;
+      }
+      function viewedWeekKey() {
+        return addDays(mondayOf(), weekOffset * 7);
+      }
+      function shiftWeek(dir) {
+        weekOffset = Math.max(-1, Math.min(1, weekOffset + dir));
+        renderDashboard();
+      }
 
       // --- Sparziele (eigene Liste, frei erstellbar) ---
       // Beim ersten Start werden die alten Werte (Travels, Studies, Car) übernommen.
@@ -753,18 +829,21 @@
         );
       });
 
-      // This Week: Startbetrag in EUR. Ein neuer Betrag löscht alle Abzüge.
+      // Wochen-Startbetrag (EUR). Ein neuer Betrag löscht nur die Abzüge dieser Woche.
       $("week-start").addEventListener("focus", () => {
         $("week-start").value = editStr($("week-start").value);
         $("week-start").style.color = "#000000";
       });
       $("week-start").addEventListener("blur", () => {
+        const key = viewedWeekKey();
         const val = cleanNumber($("week-start").value);
-        const old = localStorage.getItem("week_start");
-        if (val !== (old === null ? "" : old)) {
-          localStorage.setItem("week_start", val);
-          weekSubs = [];
-          localStorage.setItem("week_subs", "[]");
+        const num = val === "" ? 0 : parseFloat(val);
+        if (num !== getWeek(key).start) {
+          const w = ensureWeek(key);
+          w.start = num;
+          w.subs = [];
+          if (!weekHasData(getWeek(key))) delete weeks[key];
+          saveWeeks();
         }
         renderDashboard();
       });
@@ -808,6 +887,7 @@
         if (now === lastDay) return;
         if ($("date").value === lastDay) $("date").value = now;
         lastDay = now;
+        renderDashboard(); // neue Woche ab Montag
       }
       setInterval(checkNewDay, 15000);
       document.addEventListener("visibilitychange", checkNewDay);
@@ -821,6 +901,7 @@
       loadMonthlySalary();
       migrateAud();
       migrateWeek();
+      migrateWeeks();
       loadDashboardData();
       renderBackupInfo();
       updateUI();
@@ -874,7 +955,7 @@
             );
         });
       }
-      // Einmalig: bisheriger This-Week-Wert ($) wird als EUR-Startbetrag übernommen
+      // Einmalig (ältere Version): This-Week-Wert ($) -> EUR-Startbetrag
       function migrateWeek() {
         if (localStorage.getItem("week_start") !== null) return;
         const audRaw = localStorage.getItem("aud_dash_this_month");
@@ -888,16 +969,17 @@
             localStorage.setItem("week_start", String(old));
         }
       }
-
-      // This Week
-      function weekStart() {
-        return parseFloat(localStorage.getItem("week_start")) || 0;
-      }
-      function subsTotal() {
-        return weekSubs.reduce((a, s) => a + s.eur, 0);
-      }
-      function weekRemaining() {
-        return Math.round((weekStart() - subsTotal()) * 100) / 100;
+      // Einmalig: bisheriger This-Week-Stand (week_start / week_subs) wandert in die aktuelle Woche
+      function migrateWeeks() {
+        if (localStorage.getItem("weeks") !== null) return;
+        const start = parseFloat(localStorage.getItem("week_start")) || 0;
+        let subs = [];
+        try {
+          const s = JSON.parse(localStorage.getItem("week_subs"));
+          if (Array.isArray(s)) subs = s;
+        } catch (e) {}
+        if (start !== 0 || subs.length) weeks[mondayOf()] = { start, subs };
+        saveWeeks();
       }
 
       function saveDashboardData() {
@@ -945,13 +1027,45 @@
             : colorFor(eur);
         });
 
-        // This Week: Rest groß, Startbetrag klein darunter
-        const wStart = weekStart();
-        const wRem = weekRemaining();
-        $("week-start").value = wStart !== 0 ? fmt(wStart) : "";
+        // Wochen-Box: Rest groß, Startbetrag klein darunter, Vergleich mit Vorwoche
+        const curKey = mondayOf();
+        const viewKey = addDays(curKey, weekOffset * 7);
+        const w = getWeek(viewKey);
+        const planned = weekOffset === 1;
+        const rem = weekRemaining(w);
+        $("week-label").innerText = ["Last week", "This week", "Next week"][
+          weekOffset + 1
+        ];
+        $("week-range").innerText =
+          weekRange(viewKey) + (planned ? " · planned" : "");
+        $("week-start").value = w.start !== 0 ? fmt(w.start) : "";
         $("week-start").style.color = GREY;
-        $("week-remaining").innerText = fmt(wRem);
-        $("week-remaining").style.color = colorFor(wRem);
+        $("week-remaining").innerText = fmt(rem);
+        $("week-remaining").style.color = planned ? GREY : colorFor(rem);
+        $("week-prev").style.opacity = weekOffset <= -1 ? "0.3" : "1";
+        $("week-next").style.opacity = weekOffset >= 1 ? "0.3" : "1";
+        const prev = getWeek(addDays(viewKey, -7));
+        const cmp = $("week-compare");
+        if (weekHasData(w) && weekHasData(prev)) {
+          const diff = round2(weekSpent(w) - weekSpent(prev));
+          const ref = ["the week before", "last week", "this week"][
+            weekOffset + 1
+          ];
+          if (diff === 0) {
+            cmp.innerText = `Same as ${ref}`;
+            cmp.style.color = GREY;
+          } else {
+            cmp.innerText =
+              (planned ? "" : "Spent ") +
+              fmt(Math.abs(diff)) +
+              (diff < 0 ? " less" : " more") +
+              (planned ? " planned" : "") +
+              ` than ${ref}`;
+            cmp.style.color = diff < 0 ? GREEN : RED;
+          }
+        } else {
+          cmp.innerText = "";
+        }
 
         // Wechselkurs
         $("aud-rate").value =
@@ -976,8 +1090,9 @@
           resTarget > 0 && totalReserves > 0
             ? (totalReserves / resTarget) * 100
             : 0;
+        // Total zählt nur den Rest der aktuellen Woche (nicht letzte/nächste)
         const totalAssets =
-          wRem +
+          weekRemaining(getWeek(curKey)) +
           accounts.reduce((sum, a) => sum + stored(a.inputId), 0) +
           totalSavings +
           totalReserves;
@@ -992,23 +1107,29 @@
         $("dash-total-val").style.color = colorFor(totalAssets);
       }
 
-      // --- 5b. THIS WEEK: ABZÜGE (Popup) ---
+      // --- 5b. WOCHE: ABZÜGE (Popup, für die angezeigte Woche oder eine Woche aus Lists) ---
+      let subWeekKey = null;
       $("sub-cur").value = localStorage.getItem("sub_cur") || "EUR";
       $("sub-cur").addEventListener("change", () =>
         localStorage.setItem("sub_cur", $("sub-cur").value),
       );
-      function openSubDialog() {
+      function openSubDialog(key) {
+        subWeekKey = key || viewedWeekKey();
+        $("sub-title").innerText = "Subtract · " + weekRange(subWeekKey);
         $("sub-cur").value = localStorage.getItem("sub_cur") || "EUR";
         renderSubs();
         $("sub-modal").style.display = "flex";
       }
       function closeSubDialog() {
         $("sub-modal").style.display = "none";
+        renderLists();
       }
-      function saveSubs() {
-        localStorage.setItem("week_subs", JSON.stringify(weekSubs));
+      function commitWeeks() {
+        if (!weekHasData(getWeek(subWeekKey))) delete weeks[subWeekKey];
+        saveWeeks();
         renderDashboard();
         renderSubs();
+        renderLists();
       }
       function addSub() {
         const entered = Math.abs(parseNum($("sub-amount").value));
@@ -1027,19 +1148,21 @@
         } else {
           s.eur = Math.round(entered * 100) / 100;
         }
-        weekSubs.unshift(s);
+        ensureWeek(subWeekKey).subs.unshift(s);
         $("sub-name").value = "";
         $("sub-amount").value = "";
-        saveSubs();
+        commitWeeks();
       }
       function deleteSub(id) {
         if (!confirm("Do you really want to remove this subtraction?")) return;
-        weekSubs = weekSubs.filter((s) => s.id !== id);
-        saveSubs();
+        const w = ensureWeek(subWeekKey);
+        w.subs = w.subs.filter((s) => s.id !== id);
+        commitWeeks();
       }
       function renderSubs() {
-        $("sub-list").innerHTML = weekSubs.length
-          ? weekSubs
+        const w = getWeek(subWeekKey);
+        $("sub-list").innerHTML = w.subs.length
+          ? w.subs
               .map(
                 (s) => `
   <div class="pos-row">
@@ -1050,7 +1173,7 @@
               )
               .join("")
           : '<p class="list-empty">No subtractions yet</p>';
-        $("sub-total").innerText = fmt(-subsTotal());
+        $("sub-total").innerText = fmt(-weekSpent(w));
       }
       $("sub-name").addEventListener(
         "keydown",
@@ -1464,6 +1587,29 @@
               )
               .join("")
           : '<p class="list-empty">No lists in this month</p>';
+        renderWeeksList(m);
+      }
+
+      // Wochen eines Monats (Monat des Montags), nicht in den Summen enthalten
+      function renderWeeksList(m) {
+        const cur = mondayOf();
+        const keys = Object.keys(weeks)
+          .filter((k) => k.slice(0, 7) === m && weekHasData(getWeek(k)))
+          .sort()
+          .reverse();
+        $("weeks-card").style.display = keys.length ? "block" : "none";
+        $("weeks-container").innerHTML = keys
+          .map((k) => {
+            const w = getWeek(k);
+            return `
+  <div class="list-row">
+    <button class="list-item" onclick="openSubDialog('${k}')">
+      <span class="li-name">${weekRange(k)}<small class="pos-aud">Start ${fmt(w.start)}${k > cur ? " · planned" : ""}</small></span>
+      <span class="li-sum">${fmt(-weekSpent(w))} ›</span>
+    </button>
+  </div>`;
+          })
+          .join("");
       }
 
       // Drag & Drop (Touch + Maus) über den ≡-Griff
