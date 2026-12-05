@@ -61,8 +61,8 @@
       .savings-content { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #f0eee9; padding-top: 10px; }
       .savings-content .stat-box, .savings-content .savings-goal-box, .savings-content .progress-box { background: #f3f3f1; }
       .savings-content .progress-bar-bg { background: #dedcd7; }
-      .dash-input, .salary-input, .aud-input, .rate-input { width: 100% !important; min-width: 0; height: auto !important; margin: 0 !important; padding: 2px 0 !important; border: none !important; background: transparent !important; text-align: center !important; font-size: 16px !important; font-weight: bold !important; }
-      .dash-input:focus, .salary-input:focus, .aud-input:focus, .rate-input:focus { outline: none; background: #fff !important; border-radius: 18px; }
+      .dash-input, .salary-input, .aud-input, .rate-input, .pct-input { width: 100% !important; min-width: 0; height: auto !important; margin: 0 !important; padding: 2px 0 !important; border: none !important; background: transparent !important; text-align: center !important; font-size: 16px !important; font-weight: bold !important; }
+      .dash-input:focus, .salary-input:focus, .aud-input:focus, .rate-input:focus, .pct-input:focus { outline: none; background: #fff !important; border-radius: 18px; }
       .aud-input { font-size: 12px !important; color: #666; }
       .rate-input { font-size: 14px !important; }
       .stat-box .eur-val { font-size: 16px; font-weight: bold; cursor: pointer; margin-bottom: 2px; }
@@ -122,6 +122,16 @@
       .sum-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 6px; font-weight: bold; font-size: 18px; }
       .sum-total .sum-label { font-size: 12px; color: #666; text-transform: uppercase; }
 
+      /* --- 5d. PERCENTAGES --- */
+      .pct-line { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 15px; padding: 4px 0; }
+      .pct-line span:last-child { font-weight: bold; white-space: nowrap; }
+      .pct-sub { padding-left: 14px; font-size: 14px; color: #444; }
+      .pct-divider { border-top: 1px solid #d6ccc2; margin: 10px 0; }
+      .saved-entry { background: #f3f3f1; border: 1px solid #d6ccc2; border-radius: 14px; padding: 8px 12px; margin-top: 8px; }
+      .saved-entry summary { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; font-weight: bold; cursor: pointer; list-style: none; outline: none; }
+      .saved-entry summary::-webkit-details-marker { display: none; }
+      .saved-entry[open] summary { margin-bottom: 8px; }
+
       /* --- 6. MENÜ --- */
       .menu-btn { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12px); left: 12px; width: 44px; height: 44px; margin: 0; padding: 0; font-size: 22px; border-radius: 14px; z-index: 20; }
       .menu { display: none; position: fixed; top: calc(env(safe-area-inset-top, 0px) + 64px); left: 12px; width: 210px; padding: 6px; background: #fff; border: 1px solid #d6ccc2; border-radius: 18px; z-index: 20; }
@@ -136,6 +146,7 @@
       <button data-view="dashboard-view" onclick="showView('dashboard-view')">Dashboard</button>
       <button data-view="main-view" onclick="showView('main-view')">Monthly Overview</button>
       <button data-view="lists-view" onclick="showView('lists-view')">Lists</button>
+      <button data-view="percentages-view" onclick="showView('percentages-view')">Percentages</button>
       <button data-view="backup-view" onclick="showView('backup-view')">Backup</button>
     </div>
 
@@ -367,6 +378,66 @@
       </div>
     </div>
 
+    <!-- ANSICHT 3c: PERCENTAGES -->
+    <div id="percentages-view" style="display: none">
+      <h2>Percentages</h2>
+
+      <div class="card">
+        <p class="custom-label">Wage</p>
+        <div class="debt-add">
+          <select id="pct-cur" class="pos-cat" aria-label="Currency">
+            <option value="AUD">$</option>
+            <option value="EUR">€</option>
+          </select>
+          <input type="text" inputmode="decimal" id="pct-wage" placeholder="Wage" autocomplete="off" />
+        </div>
+        <div class="backup-info" id="pct-rate-info"></div>
+      </div>
+
+      <div class="card">
+        <div class="pct-line"><span>Wage in €</span><span id="pct-wage-eur">0,00€</span></div>
+        <div class="pct-line"><span id="pct-plan-label">Planned week</span><span id="pct-plan" style="color: #c52233">0,00€</span></div>
+        <div id="pct-warn" style="color: #c52233; font-size: 12px; font-weight: bold"></div>
+        <div class="sum-total">
+          <span class="sum-label">Left to save</span><span id="pct-left">0,00€</span>
+        </div>
+        <div class="pct-divider"></div>
+        <div id="pct-parts"></div>
+        <input type="text" id="pct-name" placeholder="Name (optional)" maxlength="30" autocomplete="off" style="margin-top: 12px" />
+        <div class="debt-add">
+          <button onclick="savePct()">Save</button>
+          <button class="btn-secondary" onclick="addToGoals()">Add to goals</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <details class="savings-dropdown" id="pct-saved" style="margin-top: 0">
+          <summary>Saved</summary>
+          <div id="pct-history"></div>
+        </details>
+
+        <details class="savings-dropdown">
+          <summary>Edit percentages</summary>
+          <div class="savings-content">
+            <p class="backup-info" style="margin: 0">Split of what is left</p>
+            <div class="dashboard-row">
+              <div class="stat-box dashboard-box-small"><label>Savings</label><input type="text" class="pct-input" data-key="savings" inputmode="decimal" /></div>
+              <div class="stat-box dashboard-box-small"><label>WorldETF</label><input type="text" class="pct-input" data-key="etf" inputmode="decimal" /></div>
+              <div class="stat-box dashboard-box-small"><label>Reserves</label><input type="text" class="pct-input" data-key="reserves" inputmode="decimal" /></div>
+            </div>
+            <p class="backup-info" style="margin: 0">Split of savings</p>
+            <div class="dashboard-row">
+              <div class="stat-box dashboard-box-small"><label>Travels</label><input type="text" class="pct-input" data-key="travels" inputmode="decimal" /></div>
+              <div class="stat-box dashboard-box-small"><label>College</label><input type="text" class="pct-input" data-key="college" inputmode="decimal" /></div>
+              <div class="stat-box dashboard-box-small"><label>Car</label><input type="text" class="pct-input" data-key="car" inputmode="decimal" /></div>
+              <div class="stat-box dashboard-box-small"><label>Computer</label><input type="text" class="pct-input" data-key="computer" inputmode="decimal" /></div>
+            </div>
+            <div id="pct-sum-warn" style="color: #c52233; font-size: 12px; font-weight: bold"></div>
+          </div>
+        </details>
+      </div>
+    </div>
+
     <!-- ANSICHT 4: BACKUP -->
     <div id="backup-view" style="display: none">
       <h2>Backup</h2>
@@ -453,11 +524,22 @@
       const AUD_IDS = ["dash-cash-savings", "res-commonwealth"];
       const GREY_ZERO_AUD = ["dash-cash-savings", "res-commonwealth"];
       const DEFAULT_RATE = 1.63; // $ (AUD) pro 1 EUR
+      // Prozent-Aufteilung (Percentages-Seite)
+      const PCT_DEFAULTS = {
+        savings: 80,
+        etf: 10,
+        reserves: 10,
+        travels: 45,
+        college: 35,
+        car: 10,
+        computer: 10,
+      };
       const VIEWS = [
         "dashboard-view",
         "main-view",
         "lists-view",
         "list-detail-view",
+        "percentages-view",
         "backup-view",
       ];
 
@@ -508,6 +590,9 @@
       }
       function editStr(str) {
         return cleanNumber(str).replace(".", ",");
+      }
+      function pctStr(n) {
+        return String(Math.round(n * 10000) / 10000).replace(".", ",");
       }
       function localDate(d = new Date()) {
         return (
@@ -575,6 +660,17 @@
       }
       let weeks = loadWeeks();
       let weekOffset = 0; // -1 = last week, 0 = this week, 1 = next week
+
+      // Gespeicherte Percentages-Berechnungen (neueste zuerst)
+      function loadPctHistory() {
+        try {
+          const h = JSON.parse(localStorage.getItem("pct_history"));
+          return Array.isArray(h) ? h : [];
+        } catch (e) {
+          return [];
+        }
+      }
+      let pctHistory = loadPctHistory();
 
       function saveWeeks() {
         localStorage.setItem("weeks", JSON.stringify(weeks));
@@ -829,7 +925,7 @@
         );
       });
 
-      // Wochen-Startbetrag (EUR). Ein neuer Betrag löscht nur die Abzüge dieser Woche.
+      // Wochen-Startbetrag (EUR). Die Abzüge der Woche bleiben beim Ändern erhalten.
       $("week-start").addEventListener("focus", () => {
         $("week-start").value = editStr($("week-start").value);
         $("week-start").style.color = "#000000";
@@ -841,7 +937,6 @@
         if (num !== getWeek(key).start) {
           const w = ensureWeek(key);
           w.start = num;
-          w.subs = [];
           if (!weekHasData(getWeek(key))) delete weeks[key];
           saveWeeks();
         }
@@ -1056,7 +1151,7 @@
             cmp.style.color = GREY;
           } else {
             cmp.innerText =
-              (planned ? "" : "") +
+              (planned ? "" : "Spent ") +
               fmt(Math.abs(diff)) +
               (diff < 0 ? " less" : " more") +
               (planned ? " planned" : "") +
@@ -1309,6 +1404,10 @@
         if (id === "main-view") checkDynamicLabel();
         if (id === "dashboard-view") renderDashboard();
         if (id === "lists-view") renderLists();
+        if (id === "percentages-view") {
+          renderPercentages();
+          renderPctHistory();
+        }
         if (id === "backup-view") renderBackupInfo();
       }
       document.addEventListener("click", (e) => {
@@ -1798,6 +1897,220 @@
         "keydown",
         (e) => e.key === "Enter" && addPosition(),
       );
+
+      // --- 15. PERCENTAGES (Lohn -> geplante Woche abziehen -> Aufteilung) ---
+      // Alle Beträge sind auf .00/.50 gerundet und ergeben zusammen genau den Rest.
+      function getPct() {
+        let s = {};
+        try {
+          s = JSON.parse(localStorage.getItem("pct_settings")) || {};
+        } catch (e) {}
+        const out = {};
+        Object.keys(PCT_DEFAULTS).forEach((k) => {
+          const v = Number(s[k]);
+          out[k] = isFinite(v) && v >= 0 ? v : PCT_DEFAULTS[k];
+        });
+        return out;
+      }
+      // Verteilt "units" (ganze Halb-Euro-Einheiten) nach Prozent, Rest nach größtem Nachkommaanteil
+      function allocate(units, pcts) {
+        const sum = pcts.reduce((a, b) => a + b, 0);
+        if (units <= 0 || sum <= 0) return pcts.map(() => 0);
+        const ideal = pcts.map((p) => (units * p) / sum);
+        const out = ideal.map(Math.floor);
+        const rest = units - out.reduce((a, b) => a + b, 0);
+        const order = ideal
+          .map((v, i) => ({ i, frac: v - Math.floor(v) }))
+          .sort((a, b) => b.frac - a.frac || a.i - b.i);
+        for (let k = 0; k < rest; k++) out[order[k % order.length].i]++;
+        return out;
+      }
+      function computePct() {
+        const raw = parseNum($("pct-wage").value);
+        const wage = isNaN(raw) ? 0 : Math.abs(raw);
+        const cur = $("pct-cur").value;
+        const wageEur = cur === "AUD" ? roundHalf(wage / getRate()) : roundHalf(wage);
+        const plan = getWeek(addDays(mondayOf(), 7)).start;
+        const left = wage > 0 ? roundHalf(wageEur - plan) : 0;
+        const pct = getPct();
+        const units = left > 0 ? Math.round(left * 2) : 0;
+        const m = allocate(units, [pct.savings, pct.etf, pct.reserves]);
+        const s = allocate(m[0], [pct.travels, pct.college, pct.car, pct.computer]);
+        const parts = {
+          savings: m[0] / 2,
+          etf: m[1] / 2,
+          reserves: m[2] / 2,
+          travels: s[0] / 2,
+          college: s[1] / 2,
+          car: s[2] / 2,
+          computer: s[3] / 2,
+        };
+        return { wage, cur, wageEur, plan, left, pct, parts };
+      }
+      function partsHtml(parts, pct) {
+        const line = (label, val, sub) =>
+          `<div class="pct-line${sub ? " pct-sub" : ""}"><span>${label}</span><span>${fmt(val)}</span></div>`;
+        return (
+          line(`Savings (${pctStr(pct.savings)}%)`, parts.savings) +
+          line(`Travels (${pctStr(pct.travels)}%)`, parts.travels, true) +
+          line(`College (${pctStr(pct.college)}%)`, parts.college, true) +
+          line(`Car (${pctStr(pct.car)}%)`, parts.car, true) +
+          line(`Computer (${pctStr(pct.computer)}%)`, parts.computer, true) +
+          line(`WorldETF (${pctStr(pct.etf)}%)`, parts.etf) +
+          line(`Reserves (${pctStr(pct.reserves)}%)`, parts.reserves)
+        );
+      }
+      function renderPctInputs() {
+        const p = getPct();
+        document.querySelectorAll(".pct-input").forEach((inp) => {
+          if (document.activeElement === inp) return;
+          inp.value = pctStr(p[inp.dataset.key]) + "%";
+        });
+        const main = round2(p.savings + p.etf + p.reserves);
+        const sub = round2(p.travels + p.college + p.car + p.computer);
+        const warn = [];
+        if (main !== 100)
+          warn.push(`Savings + WorldETF + Reserves = ${pctStr(main)}% (should be 100%)`);
+        if (sub !== 100)
+          warn.push(`Travels + College + Car + Computer = ${pctStr(sub)}% (should be 100%)`);
+        $("pct-sum-warn").innerHTML = warn.join("<br>");
+      }
+      function renderPercentages() {
+        const c = computePct();
+        const nextKey = addDays(mondayOf(), 7);
+        $("pct-rate-info").innerText =
+          c.cur === "AUD" ? `1 € = ${pctStr(getRate())}$` : "";
+        $("pct-wage-eur").innerText = fmt(c.wageEur);
+        $("pct-plan-label").innerText = `Planned week (${weekRange(nextKey)})`;
+        $("pct-plan").innerText = fmt(-c.plan);
+        $("pct-warn").innerText =
+          c.wage > 0 && c.plan > c.wageEur
+            ? "Planned week is bigger than your wage"
+            : "";
+        $("pct-left").innerText = fmt(c.left);
+        $("pct-left").style.color = c.wage > 0 ? colorFor(c.left) : GREY;
+        $("pct-parts").innerHTML = partsHtml(c.parts, c.pct);
+        renderPctInputs();
+      }
+      function renderPctHistory() {
+        $("pct-history").innerHTML = pctHistory.length
+          ? pctHistory
+              .map(
+                (h) => `
+<details class="saved-entry">
+  <summary><span>${esc(h.name || "Saved")}<small class="pos-aud">${fmtDate(h.date)}</small></span><span>${fmt(h.left)}</span></summary>
+  <div class="pct-line"><span>Wage</span><span>${h.cur === "AUD" ? fmtAud(h.wage) : fmt(h.wage)}</span></div>
+  ${h.cur === "AUD" ? `<div class="pct-line"><span>In € (${pctStr(h.rate)}$ per 1 €)</span><span>${fmt(h.wageEur)}</span></div>` : ""}
+  <div class="pct-line"><span>Planned week</span><span style="color: ${RED}">${fmt(-h.plan)}</span></div>
+  <div class="pct-line"><span>Left to save</span><span>${fmt(h.left)}</span></div>
+  <div class="pct-divider"></div>
+  ${partsHtml(h.parts, h.pct)}
+  <button class="btn-delete" style="margin-top: 8px" onclick="deletePct(${h.id})">Delete</button>
+</details>`,
+              )
+              .join("")
+          : '<p class="list-empty">Nothing saved yet</p>';
+      }
+      function savePct() {
+        const c = computePct();
+        if (!(c.wage > 0)) {
+          alert("Please enter your wage");
+          return;
+        }
+        pctHistory.unshift({
+          id: Date.now(),
+          name: $("pct-name").value.trim(),
+          date: localDate(),
+          cur: c.cur,
+          wage: c.wage,
+          rate: getRate(),
+          wageEur: c.wageEur,
+          plan: c.plan,
+          left: c.left,
+          pct: c.pct,
+          parts: c.parts,
+        });
+        localStorage.setItem("pct_history", JSON.stringify(pctHistory));
+        $("pct-name").value = "";
+        renderPctHistory();
+        $("pct-saved").open = true;
+      }
+      function deletePct(id) {
+        if (!confirm("Do you really want to remove this saved entry?")) return;
+        pctHistory = pctHistory.filter((h) => h.id !== id);
+        localStorage.setItem("pct_history", JSON.stringify(pctHistory));
+        renderPctHistory();
+      }
+      // Beträge in die Ziele des Dashboards übernehmen (Computer/WorldETF werden bei Bedarf angelegt)
+      function addToGoals() {
+        const c = computePct();
+        if (!(c.wage > 0) || c.left <= 0) {
+          alert("Nothing to add");
+          return;
+        }
+        const p = c.parts;
+        const msg =
+          "Add these amounts to your goals?\n\n" +
+          `Travels: ${fmt(p.travels)}\nCollege: ${fmt(p.college)}\nCar: ${fmt(p.car)}\n` +
+          `Computer: ${fmt(p.computer)}\nWorldETF: ${fmt(p.etf)}\n` +
+          `Reserves (Comdirect): ${fmt(p.reserves)}`;
+        if (!confirm(msg)) return;
+        const add = (name, amount) => {
+          if (amount <= 0) return;
+          let g = goals.find(
+            (g) => g.name.toLowerCase() === name.toLowerCase(),
+          );
+          if (!g) {
+            g = {
+              id: "g" + Date.now() + name.replace(/\W/g, ""),
+              name,
+              saved: 0,
+              target: 0,
+            };
+            goals.push(g);
+          }
+          g.saved = round2((g.saved || 0) + amount);
+        };
+        add("Travels", p.travels);
+        add("College", p.college);
+        add("Car", p.car);
+        add("Computer", p.computer);
+        add("WorldETF", p.etf);
+        if (p.reserves > 0)
+          localStorage.setItem(
+            "res_comdirect",
+            String(round2(stored("res-comdirect") + p.reserves)),
+          );
+        saveGoals();
+        renderDashboard();
+        alert("Added to your goals.");
+      }
+
+      // Eingaben der Percentages-Seite
+      $("pct-cur").value = localStorage.getItem("pct_cur") || "AUD";
+      $("pct-cur").addEventListener("change", () => {
+        localStorage.setItem("pct_cur", $("pct-cur").value);
+        renderPercentages();
+      });
+      $("pct-wage").addEventListener("input", renderPercentages);
+      document.querySelectorAll(".pct-input").forEach((inp) => {
+        inp.addEventListener("focus", () => {
+          inp.value = pctStr(getPct()[inp.dataset.key]);
+        });
+        inp.addEventListener("blur", () => {
+          const n = parseNum(inp.value);
+          if (!isNaN(n)) {
+            const s = getPct();
+            s[inp.dataset.key] = Math.min(100, Math.max(0, round2(n)));
+            localStorage.setItem("pct_settings", JSON.stringify(s));
+          }
+          renderPercentages();
+        });
+        inp.addEventListener(
+          "keydown",
+          (e) => e.key === "Enter" && inp.blur(),
+        );
+      });
     </script>
   </body>
 </html>
