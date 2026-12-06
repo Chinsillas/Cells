@@ -2053,7 +2053,7 @@
           "Add these amounts to your goals?\n\n" +
           `Travels: ${fmt(p.travels)}\nCollege: ${fmt(p.college)}\nCar: ${fmt(p.car)}\n` +
           `Computer: ${fmt(p.computer)}\nWorldETF: ${fmt(p.etf)}\n` +
-          `Reserves (Comdirect): ${fmt(p.reserves)}`;
+          `Reserves (Commonwealth): ${fmt(p.reserves)}`;
         if (!confirm(msg)) return;
         const add = (name, amount) => {
           if (amount <= 0) return;
@@ -2076,11 +2076,14 @@
         add("Car", p.car);
         add("Computer", p.computer);
         add("WorldETF", p.etf);
-        if (p.reserves > 0)
+        if (p.reserves > 0) {
+          const addedAud = Math.round(p.reserves * getRate() * 100) / 100;
           localStorage.setItem(
-            "res_comdirect",
-            String(round2(stored("res-comdirect") + p.reserves)),
+            "aud_res_commonwealth",
+            String(round2(storedAud("res-commonwealth") + addedAud)),
           );
+        }
+
         saveGoals();
         renderDashboard();
         alert("Added to your goals.");
