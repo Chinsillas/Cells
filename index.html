@@ -175,7 +175,8 @@
           </div>
           <div class="dashboard-row">
             <div class="stat-box" style="min-height: 44px; padding: 8px 10px">
-              <input type="text" id="dash-planned" class="dash-input" placeholder="0,00€" />
+              <span class="eur-val" id="dash-planned-eur" onclick="$('dash-planned').focus()">0,00€</span>
+              <input type="text" id="dash-planned" class="aud-input" placeholder="0,00$" />
             </div>
           </div>
           <div class="dashboard-row accounts-grid" id="accounts-grid"></div>
@@ -526,7 +527,7 @@
       // EUR-Felder, die bei 0 grau sind (positiv grün, negativ rot)
       const GREY_ZERO = ["dash-bank-savings", "res-comdirect", "res-revolut"];
       // Felder, die in $ (AUD) eingegeben und in EUR umgerechnet werden
-      const AUD_IDS = ["dash-cash-savings", "res-commonwealth"];
+      const AUD_IDS = ["dash-cash-savings", "res-commonwealth", "dash-planned"];
       const GREY_ZERO_AUD = ["dash-cash-savings", "res-commonwealth"];
       const DEFAULT_RATE = 1.63; // $ (AUD) pro 1 EUR
       // Prozent-Aufteilung (Percentages-Seite)
@@ -907,7 +908,7 @@
       }
       document.querySelectorAll(".dash-input").forEach(bindDashInput);
 
-      // $-Felder (Commonwealth): Eingabe in $, EUR-Wert wird live berechnet (gerundet auf .00/.50)
+      // $-Felder (Commonwealth, Planned): Eingabe in $, EUR-Wert wird live berechnet (gerundet auf .00/.50)
       AUD_IDS.forEach((id) => {
         const input = $(id);
         input.addEventListener("focus", () => {
