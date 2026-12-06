@@ -28,7 +28,7 @@
       .dashboard-grid { display: flex; flex-direction: column; gap: 10px; }
       .dashboard-row { display: flex; gap: 10px; }
       .dashboard-box-large { flex: 1; min-height: 110px; }
-      .dashboard-box-tall { flex: 1.4; min-height: 110px; }
+      .dashboard-box-tall { flex: 1; min-height: 110px; }
       .dashboard-box-small { flex: 1; min-height: 44px; }
       .accounts-grid { flex-wrap: wrap; }
       .accounts-grid .stat-box { position: relative; box-sizing: border-box; flex: 0 0 calc((100% - 20px) / 3); padding: 10px 4px; min-height: 44px; }
@@ -171,6 +171,11 @@
               <input type="text" id="week-start" class="aud-input" inputmode="decimal" placeholder="0,00€" />
               <div class="week-compare" id="week-compare"></div>
               <button class="btn-secondary btn-thin" style="margin-top: 6px" onclick="openSubDialog()" aria-label="Subtract">−</button>
+            </div>
+          </div>
+          <div class="dashboard-row">
+            <div class="stat-box" style="min-height: 44px; padding: 8px 10px">
+              <input type="text" id="dash-planned" class="dash-input" placeholder="0,00€" />
             </div>
           </div>
           <div class="dashboard-row accounts-grid" id="accounts-grid"></div>
@@ -1185,9 +1190,7 @@
           resTarget > 0 && totalReserves > 0
             ? (totalReserves / resTarget) * 100
             : 0;
-        // Total zählt nur den Rest der aktuellen Woche (nicht letzte/nächste)
         const totalAssets =
-          weekRemaining(getWeek(curKey)) +
           accounts.reduce((sum, a) => sum + stored(a.inputId), 0) +
           totalSavings +
           totalReserves;
@@ -2052,8 +2055,7 @@
         const msg =
           "Add these amounts to your goals?\n\n" +
           `Travels: ${fmt(p.travels)}\nCollege: ${fmt(p.college)}\nCar: ${fmt(p.car)}\n` +
-          `Computer: ${fmt(p.computer)}\nWorldETF: ${fmt(p.etf)}\n` +
-          `Reserves (Commonwealth): ${fmt(p.reserves)}`;
+          `Computer: ${fmt(p.computer)}\nWorldETF: ${fmt(p.etf)}`;
         if (!confirm(msg)) return;
         const add = (name, amount) => {
           if (amount <= 0) return;
@@ -2076,14 +2078,6 @@
         add("Car", p.car);
         add("Computer", p.computer);
         add("WorldETF", p.etf);
-        if (p.reserves > 0) {
-          const addedAud = Math.round(p.reserves * getRate() * 100) / 100;
-          localStorage.setItem(
-            "aud_res_commonwealth",
-            String(round2(storedAud("res-commonwealth") + addedAud)),
-          );
-        }
-
         saveGoals();
         renderDashboard();
         alert("Added to your goals.");
