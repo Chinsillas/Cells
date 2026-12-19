@@ -2,7 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet" />
     <title>Cells</title>
     <style>
       /* --- 1. LAYOUT & CARDS --- */
@@ -137,6 +138,65 @@
       .menu { display: none; position: fixed; top: calc(env(safe-area-inset-top, 0px) + 64px); left: 12px; width: 210px; padding: 6px; background: #fff; border: 1px solid #d6ccc2; border-radius: 18px; z-index: 20; }
       .menu button { margin: 0; height: 44px; background: #fff; color: #40916c; text-align: left; }
       .menu button.active { background: #edede9; }
+      
+      /* === DASHBOARD NEU === */
+body{padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+.menu-btn{left:auto;right:12px;font-size:28px;color:#1d2a44;background:rgba(246,246,246,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.menu{left:auto;right:12px}
+#dashboard-view,.dm{font-family:Lexend,Helvetica,sans-serif}
+input[type=color]{padding:4px;-webkit-appearance:auto;appearance:auto}
+.dh{display:flex;align-items:center;gap:12px;min-height:46px;margin:-60px 0 24px;padding-right:56px}
+.dh h1{font-size:22px;font-weight:500;margin:0}
+.avatar{position:relative;flex:0 0 46px;width:46px;height:46px;border-radius:50%;background:#1d2a44 center/cover;overflow:hidden;cursor:pointer}
+.avatar input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;padding:0}
+.sec-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:17px;font-weight:500}
+.plus{width:28px;height:28px;margin:0;padding:0;border-radius:50%;background:#1d2a44;font-size:18px;line-height:1}
+.cards{position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;margin:0 -20px;padding:4px 20px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cards::-webkit-scrollbar{display:none}
+.bc{flex:0 0 86%;min-height:196px;scroll-snap-align:start;box-sizing:border-box;border-radius:26px;padding:16px 20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 8px 20px rgba(0,0,0,.13);transform:scale(.95);opacity:.75;transition:transform .35s ease,opacity .35s ease}
+.bc.on{transform:scale(1);opacity:1}
+.ct{display:flex;align-items:center;gap:8px}
+.cin{width:100%;height:auto;margin:0;padding:0;border:none;border-radius:0;background:transparent;color:inherit;font-size:14px;font-weight:inherit;text-align:left;outline:none}
+.cin::placeholder{color:inherit;opacity:.45}
+.cin.cn{font-size:15px;font-weight:500}
+.cm{flex:0 0 32px;width:32px;height:24px;margin:0;padding:0;background:transparent;color:inherit;font-size:20px;letter-spacing:1px}
+.cbal{font-size:38px;font-weight:600;line-height:1.15;margin:10px 0 2px}
+.cin.caud{font-size:13px;opacity:.65}
+.cb{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.cf{flex:1;min-width:0}.ce{flex:0 0 64px}
+.cl{display:block;font-size:10px;opacity:.7;margin-top:4px}
+.dots{display:flex;justify-content:center;gap:6px;margin:0 0 18px}
+.dots span{width:6px;height:6px;border-radius:3px;background:#cfccc6;transition:.3s}
+.dots span.on{width:18px;background:#1d2a44}
+.xc{background:#fff;border-radius:26px;padding:18px;margin-bottom:18px;box-shadow:0 6px 18px rgba(0,0,0,.07)}
+.xh{display:flex;justify-content:space-between;align-items:flex-start}
+.xh h3{margin:0;font-size:19px;font-weight:500}
+.xwk{font-size:11px;color:#666;text-align:right;line-height:1.4}
+.wsel{display:flex;align-items:center;gap:6px;margin:12px 0}
+.wsel select{flex:1;height:40px;margin:0;text-align:center;text-align-last:center;font-weight:500;border-radius:14px;background:#f3f3f1}
+.wa{flex:0 0 36px;width:36px;height:40px;margin:0;padding:0;background:#f3f3f1;color:#5c1f2e;font-size:22px;border-radius:14px}
+.xd{display:flex;align-items:center;gap:18px}
+.donut{position:relative;flex:0 0 132px;height:132px}
+.donut svg{width:100%;height:100%;display:block}
+.donut circle{animation:fi .4s}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.dtot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;text-align:center}
+.leg{flex:1;min-width:0}
+.lg{display:flex;align-items:center;gap:8px;font-size:14px;padding:6px 0}
+.lg span{flex:1}.lg b{font-weight:500}
+.lg i,.xk i{display:inline-block;flex:0 0 12px;width:12px;height:12px;border-radius:50%}
+.xrow{display:flex;gap:8px;align-items:center}
+.xrow select,.xrow input{flex:1;min-width:0;height:44px;margin:4px 0;border-radius:14px}
+.xrow .xcur{flex:0 0 64px;width:64px;text-align:center;text-align-last:center;font-weight:600}
+.xbtn{height:44px;margin-top:8px;border-radius:22px;background:#5c1f2e}
+#x-list{margin-top:14px;border-top:1px solid #e4e2dd}
+.xi{display:flex;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid #e4e2dd;font-size:14px;cursor:pointer}
+.xa{min-width:78px;font-weight:600}
+.xa small{display:block;font-size:11px;font-weight:400;color:#666}
+.xk{flex:1;min-width:0;display:flex;align-items:center;gap:6px}
+.xdt{color:#666;font-size:13px}
+.xx{flex:0 0 24px;width:24px;height:24px;margin:0;padding:0;border-radius:50%;background:#5c1f2e;font-size:11px}
+
     </style>
   </head>
   <body>
@@ -151,37 +211,70 @@
     </div>
 
     <!-- ANSICHT 1: DASHBOARD -->
-    <div id="dashboard-view" style="display: block">
-      <h2>Welcome to Cells</h2>
-      <div class="card">
-        <div class="dashboard-grid">
-          <div class="dashboard-row">
-            <div class="stat-box dashboard-box-large">
-              <label>Total</label>
-              <span id="dash-total-val" style="font-size: 20px; font-weight: bold">0,00€</span>
-            </div>
-            <div class="stat-box dashboard-box-tall">
-              <div class="week-nav">
-                <button class="week-arrow" id="week-prev" onclick="shiftWeek(-1)" aria-label="Previous week">‹</button>
-                <label id="week-label">This week</label>
-                <button class="week-arrow" id="week-next" onclick="shiftWeek(1)" aria-label="Next week">›</button>
-              </div>
-              <div class="week-range" id="week-range"></div>
-              <span class="week-val" id="week-remaining" onclick="$('week-start').focus()">0,00€</span>
-              <input type="text" id="week-start" class="aud-input" inputmode="decimal" placeholder="0,00€" />
-              <div class="week-compare" id="week-compare"></div>
-              <button class="btn-secondary btn-thin" style="margin-top: 6px" onclick="openSubDialog()" aria-label="Subtract">−</button>
-            </div>
-          </div>
-          <div class="dashboard-row">
-            <div class="stat-box" style="min-height: 44px; padding: 8px 10px">
-              <span class="eur-val" id="dash-planned-eur" onclick="$('dash-planned').focus()">0,00€</span>
-              <input type="text" id="dash-planned" class="aud-input" placeholder="0,00$" />
-            </div>
-          </div>
-          <div class="dashboard-row accounts-grid" id="accounts-grid"></div>
-          <button class="btn-secondary btn-thin" onclick="openAccountDialog()">+ Add Account</button>
+  <!-- ANSICHT 1: DASHBOARD -->
+<div id="dashboard-view" style="display: block">
+  <div class="dh">
+    <label class="avatar" id="avatar"><input type="file" accept="image/*" onchange="setAvatar(this)" /></label>
+    <h1>Hey Silas!</h1>
+  </div>
 
+  <div class="sec-head"><span>Meine Konten</span><button class="plus" onclick="openCardDialog()" aria-label="Karte hinzufügen">+</button></div>
+  <div class="cards" id="cards" onscroll="onCardScroll()"></div>
+  <div class="dots" id="dots"></div>
+
+  <div class="xc">
+    <div class="xh"><h3 id="x-title">Ausgaben diese Woche</h3><div class="xwk" id="x-wk"></div></div>
+    <div class="wsel">
+      <button class="wa" onclick="shiftSel(-1)" aria-label="Vorherige Woche">‹</button>
+      <select id="x-sel" onchange="pickWeek(this.value)"></select>
+      <button class="wa" onclick="shiftSel(1)" aria-label="Nächste Woche">›</button>
+    </div>
+    <div class="xd">
+      <div class="donut"><svg viewBox="0 0 100 100" id="x-svg"></svg><div class="dtot" id="x-total">0,00€</div></div>
+      <div class="leg" id="x-leg"></div>
+    </div>
+  </div>
+
+  <div class="xc">
+    <div class="xrow">
+      <select id="x-cur" class="xcur" onchange="localStorage.setItem('x_cur',this.value)"><option value="EUR">€</option><option value="AUD">$</option></select>
+      <input type="text" id="x-amt" inputmode="decimal" placeholder="Betrag" autocomplete="off" />
+    </div>
+    <div class="xrow"><select id="x-cat"></select><input type="date" id="x-date" /></div>
+    <button class="xbtn" onclick="addExpense()">Subtrahieren</button>
+    <div id="x-list"></div>
+  </div>
+
+  <div class="modal dm" id="cadd-modal" onclick="if(event.target===this)closeM('cadd-modal')"><div class="modal-card">
+    <p class="custom-label">Neue Karte</p>
+    <input type="text" id="cadd-name" placeholder="Kartenname" maxlength="20" autocomplete="off" />
+    <label class="modal-label">Farbe 1</label><input type="color" id="cadd-c1" value="#40916c" />
+    <label class="modal-label">Farbe 2</label><input type="color" id="cadd-c2" value="#95d5b2" />
+    <button onclick="addCard()">Erstellen</button>
+    <button class="btn-secondary" onclick="closeM('cadd-modal')">Abbrechen</button>
+  </div></div>
+
+  <div class="modal dm" id="cdel-modal" onclick="if(event.target===this)closeM('cdel-modal')"><div class="modal-card">
+    <p class="custom-label" id="cdel-title"></p>
+    <button class="btn-danger" onclick="deleteCard()">Karte löschen</button>
+    <button class="btn-secondary" onclick="closeM('cdel-modal')">Abbrechen</button>
+  </div></div>
+
+  <div class="modal dm" id="xe-modal" onclick="if(event.target===this)closeM('xe-modal')"><div class="modal-card">
+    <p class="custom-label">Ausgabe bearbeiten</p>
+    <div class="xrow">
+      <select id="xe-cur" class="xcur"><option value="EUR">€</option><option value="AUD">$</option></select>
+      <input type="text" id="xe-amt" inputmode="decimal" placeholder="Betrag" autocomplete="off" />
+    </div>
+    <select id="xe-cat"></select>
+    <input type="date" id="xe-date" />
+    <button onclick="saveEx()">Speichern</button>
+    <button class="btn-secondary" onclick="closeM('xe-modal')">Abbrechen</button>
+  </div></div>
+
+  <div class="card">
+    <div class="dashboard-grid">
+      
           <!-- SAVINGS -->
           <details class="savings-dropdown">
             <summary>Savings</summary>
@@ -527,7 +620,7 @@
       // EUR-Felder, die bei 0 grau sind (positiv grün, negativ rot)
       const GREY_ZERO = ["dash-bank-savings", "res-comdirect", "res-revolut"];
       // Felder, die in $ (AUD) eingegeben und in EUR umgerechnet werden
-      const AUD_IDS = ["dash-cash-savings", "res-commonwealth", "dash-planned"];
+      const AUD_IDS = ["dash-cash-savings", "res-commonwealth"];
       const GREY_ZERO_AUD = ["dash-cash-savings", "res-commonwealth"];
       const DEFAULT_RATE = 1.63; // $ (AUD) pro 1 EUR
       // Prozent-Aufteilung (Percentages-Seite)
@@ -548,6 +641,21 @@
         "percentages-view",
         "backup-view",
       ];
+
+      const CATS = [
+        { n: "Unterkunft", c: "#5C1F2E" },
+        { n: "Nahrung", c: "#9D2442" },
+        { n: "Transport", c: "#CD1946" },
+        { n: "Andere", c: "#DE033A" },
+      ];
+      const DCARDS = [
+        { id: "giro", name: "Giro", c1: "#FEF500", c2: "#A87E00", k: "iban" },
+        { id: "tages", name: "Tagesgeld", c1: "#FEF500", c2: "#A87E00", k: "" },
+        { id: "smart", name: "Smart Access", c1: "#DE033A", c2: "#FF85B1", k: "acc" },
+        { id: "netbank", name: "NetBank Saver", c1: "#DE033A", c2: "#FF85B1", k: "aud" },
+        { id: "paypal", name: "Paypal", c1: "#25479F", c2: "#868CE0", k: "" },
+      ];
+      let selMonday = null, exEditId = null, cardDelId = null;
 
       // --- 2. ZAHLEN & DATUM (Format: 1.324,54€) ---
       function parseNum(str) {
@@ -809,86 +917,6 @@
       });
       renderGoals();
 
-      // --- Accounts (Cash, Revolut, Paypal + eigene) ---
-      const DEFAULT_ACCOUNTS = [
-        { id: "cash", name: "Cash", inputId: "dash-top-cash" },
-        { id: "revolut", name: "Revolut", inputId: "dash-revolut" },
-        { id: "paypal", name: "Paypal", inputId: "dash-paypal" },
-      ];
-      let accounts = null;
-      try {
-        accounts = JSON.parse(localStorage.getItem("accounts"));
-      } catch (e) {}
-      if (!Array.isArray(accounts)) accounts = DEFAULT_ACCOUNTS;
-      let editingAccountId = null;
-
-      function saveAccounts() {
-        localStorage.setItem("accounts", JSON.stringify(accounts));
-      }
-      function renderAccounts() {
-        const grid = $("accounts-grid");
-        grid.innerHTML = accounts
-          .map(
-            (a) => `
-  <div class="stat-box">
-    <label>${esc(a.name)}</label>
-    <button class="acc-menu" onclick="openAccountDialog('${a.id}')" aria-label="Edit account">⋮</button>
-    <input type="text" id="${a.inputId}" class="dash-input" placeholder="0,00€" />
-  </div>`,
-          )
-          .join("");
-        grid.querySelectorAll(".dash-input").forEach(bindDashInput);
-      }
-      function openAccountDialog(id) {
-        editingAccountId = id || null;
-        const acc = accounts.find((a) => a.id === id);
-        $("account-modal-title").innerText = acc
-          ? "Edit Account"
-          : "Add Account";
-        $("account-name").value = acc ? acc.name : "";
-        $("account-delete").style.display = acc ? "block" : "none";
-        $("account-modal").style.display = "flex";
-        $("account-name").focus();
-      }
-      function closeAccountDialog() {
-        $("account-modal").style.display = "none";
-      }
-      function saveAccount() {
-        const name = $("account-name").value.trim();
-        if (!name) {
-          alert("Please enter a name");
-          return;
-        }
-        const acc = accounts.find((a) => a.id === editingAccountId);
-        if (acc) acc.name = name;
-        else {
-          const id = "a" + Date.now();
-          accounts.push({ id, name, inputId: "acc-" + id });
-        }
-        saveAccounts();
-        closeAccountDialog();
-        renderAccounts();
-        renderDashboard();
-      }
-      function deleteAccount() {
-        const acc = accounts.find((a) => a.id === editingAccountId);
-        if (!acc || !confirm(`Remove "${acc.name}" and its amount?`)) return;
-        localStorage.removeItem(keyOf(acc.inputId));
-        accounts = accounts.filter((a) => a !== acc);
-        saveAccounts();
-        closeAccountDialog();
-        renderAccounts();
-        renderDashboard();
-      }
-      $("account-name").addEventListener(
-        "keydown",
-        (e) => e.key === "Enter" && saveAccount(),
-      );
-      $("account-modal").addEventListener("click", (e) => {
-        if (e.target === $("account-modal")) closeAccountDialog();
-      });
-      renderAccounts();
-
       $("date").value = lastDay;
       $("month-filter").value = lastDay.slice(0, 7);
       $("lists-month-filter").value = lastDay.slice(0, 7);
@@ -930,28 +958,6 @@
           (e) => e.key === "Enter" && input.blur(),
         );
       });
-
-      // Wochen-Startbetrag (EUR). Die Abzüge der Woche bleiben beim Ändern erhalten.
-      $("week-start").addEventListener("focus", () => {
-        $("week-start").value = editStr($("week-start").value);
-        $("week-start").style.color = "#000000";
-      });
-      $("week-start").addEventListener("blur", () => {
-        const key = viewedWeekKey();
-        const val = cleanNumber($("week-start").value);
-        const num = val === "" ? 0 : parseFloat(val);
-        if (num !== getWeek(key).start) {
-          const w = ensureWeek(key);
-          w.start = num;
-          if (!weekHasData(getWeek(key))) delete weeks[key];
-          saveWeeks();
-        }
-        renderDashboard();
-      });
-      $("week-start").addEventListener(
-        "keydown",
-        (e) => e.key === "Enter" && e.target.blur(),
-      );
 
       // Wechselkurs-Feld
       $("aud-rate").addEventListener("focus", () => {
@@ -1095,116 +1101,216 @@
         );
         renderDashboard();
       }
-      function renderDashboard() {
-        dashIds().forEach((id) => {
-          const raw = localStorage.getItem(keyOf(id));
-          const n = parseFloat(raw);
-          const input = $(id);
-          input.value = raw !== null && raw !== "" && !isNaN(n) ? fmt(n) : "";
-          input.style.color = GREY_ZERO.includes(id)
-            ? n > 0
-              ? GREEN
-              : n < 0
-                ? RED
-                : GREY
-            : colorFor(n || 0);
-        });
-        $("res-target").style.color = GREY;
+  function renderDashboard() {
+  renderAvatar(); renderCards(); renderExpenses();
+  dashIds().forEach((id) => {
+    const raw = localStorage.getItem(keyOf(id)), n = parseFloat(raw), input = $(id);
+    input.value = raw !== null && raw !== "" && !isNaN(n) ? fmt(n) : "";
+    input.style.color = GREY_ZERO.includes(id) ? (n > 0 ? GREEN : n < 0 ? RED : GREY) : colorFor(n || 0);
+  });
+  $("res-target").style.color = GREY;
+  AUD_IDS.forEach((id) => {
+    const aud = storedAud(id), eur = storedEur(id);
+    $(id).value = aud !== 0 ? fmtAud(aud) : "";
+    $(id).style.color = GREY;
+    const el = $(id + "-eur");
+    el.innerText = fmt(eur);
+    el.style.color = eur > 0 ? GREEN : eur < 0 ? RED : GREY;
+  });
+  $("aud-rate").value = String(Math.round(getRate() * 10000) / 10000).replace(".", ",") + "$";
+  $("aud-rate").style.color = GREY;
+  const rd = localStorage.getItem("aud_rate_date");
+  $("rate-date").innerText = rd ? "Last changed: " + fmtDate(rd)
+    : localStorage.getItem("aud_rate") ? "Last changed: unknown" : "Default rate, not changed yet";
+  renderGoals();
+  const totalSavings = stored("dash-bank-savings") + storedEur("dash-cash-savings");
+  const totalReserves = stored("res-comdirect") + stored("res-revolut") + storedEur("res-commonwealth");
+  const resTarget = stored("res-target");
+  const resPct = resTarget > 0 && totalReserves > 0 ? (totalReserves / resTarget) * 100 : 0;
+  $("dash-savings-val").innerText = fmt(totalSavings);
+  $("dash-savings-val").style.color = colorFor(totalSavings);
+  $("res-total-val").innerText = fmt(totalReserves);
+  $("res-total-val").style.color = colorFor(totalReserves);
+  $("res-bar").style.width = Math.min(Math.max(resPct, 0), 100) + "%";
+  $("res-bar").classList.toggle("full", resPct >= 100);
+  $("res-pct").innerText = Math.round(resPct) + "%";
+}
 
-        // $-Felder: EUR (gerundet), $ klein darunter
-        AUD_IDS.forEach((id) => {
-          const aud = storedAud(id);
-          const eur = storedEur(id);
-          $(id).value = aud !== 0 ? fmtAud(aud) : "";
-          $(id).style.color = GREY;
-          const el = $(id + "-eur");
-          el.innerText = fmt(eur);
-          el.style.color = GREY_ZERO_AUD.includes(id)
-            ? eur > 0
-              ? GREEN
-              : eur < 0
-                ? RED
-                : GREY
-            : colorFor(eur);
-        });
+// ---------- Hilfen ----------
+function closeM(id) { $(id).style.display = "none"; }
+function isoWeek(s) {
+  const [y, m, d] = s.split("-").map(Number);
+  const t = new Date(Date.UTC(y, m - 1, d));
+  t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7));
+  const y0 = t.getUTCFullYear();
+  return { y: y0, w: Math.ceil(((t - Date.UTC(y0, 0, 1)) / 864e5 + 1) / 7) };
+}
+function weekKey(s) { const x = isoWeek(s); return x.y + "-W" + String(x.w).padStart(2, "0"); }
+function monOfStr(s) { const [y, m, d] = s.split("-").map(Number); return mondayOf(new Date(y, m - 1, d)); }
 
-        // Wochen-Box: Rest groß, Startbetrag klein darunter, Vergleich mit Vorwoche
-        const curKey = mondayOf();
-        const viewKey = addDays(curKey, weekOffset * 7);
-        const w = getWeek(viewKey);
-        const planned = weekOffset === 1;
-        const rem = weekRemaining(w);
-        $("week-label").innerText = ["Last week", "This week", "Next week"][
-          weekOffset + 1
-        ];
-        $("week-range").innerText =
-          weekRange(viewKey) + (planned ? " · planned" : "");
-        $("week-start").value = w.start !== 0 ? fmt(w.start) : "";
-        $("week-start").style.color = GREY;
-        $("week-remaining").innerText = fmt(rem);
-        $("week-remaining").style.color = planned ? GREY : colorFor(rem);
-        $("week-prev").style.opacity = weekOffset <= -1 ? "0.3" : "1";
-        $("week-next").style.opacity = weekOffset >= 1 ? "0.3" : "1";
-        const prev = getWeek(addDays(viewKey, -7));
-        const cmp = $("week-compare");
-        if (weekHasData(w) && weekHasData(prev)) {
-          const diff = round2(weekSpent(w) - weekSpent(prev));
-          const ref = ["the week before", "last week", "this week"][
-            weekOffset + 1
-          ];
-          if (diff === 0) {
-            cmp.innerText = `Same as ${ref}`;
-            cmp.style.color = GREY;
-          } else {
-            cmp.innerText =
-              (planned ? "" : "Spent ") +
-              fmt(Math.abs(diff)) +
-              (diff < 0 ? " less" : " more") +
-              (planned ? " planned" : "") +
-              ` than ${ref}`;
-            cmp.style.color = diff < 0 ? GREEN : RED;
-          }
-        } else {
-          cmp.innerText = "";
-        }
+// ---------- Profilbild ----------
+function renderAvatar() {
+  const a = localStorage.getItem("dash_avatar");
+  $("avatar").style.backgroundImage = a ? `url("${a}")` : "none";
+}
+function setAvatar(inp) {
+  const f = inp.files[0]; inp.value = "";
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    const im = new Image();
+    im.onload = () => {
+      const s = 256, cv = document.createElement("canvas"), m = Math.min(im.width, im.height);
+      cv.width = cv.height = s;
+      cv.getContext("2d").drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 0, 0, s, s);
+      try { localStorage.setItem("dash_avatar", cv.toDataURL("image/jpeg", 0.85)); }
+      catch (e) { alert("Bild konnte nicht gespeichert werden"); }
+      renderAvatar();
+    };
+    im.src = r.result;
+  };
+  r.readAsDataURL(f);
+}
 
-        // Wechselkurs
-        $("aud-rate").value =
-          String(Math.round(getRate() * 10000) / 10000).replace(".", ",") + "$";
-        $("aud-rate").style.color = GREY;
-        const rd = localStorage.getItem("aud_rate_date");
-        $("rate-date").innerText = rd
-          ? "Last changed: " + fmtDate(rd)
-          : localStorage.getItem("aud_rate")
-            ? "Last changed: unknown"
-            : "Default rate, not changed yet";
+// ---------- Kontenkarten (eigener Speicher "dash_cards", getrennt von Ausgaben) ----------
+function setCards(c) { localStorage.setItem("dash_cards", JSON.stringify(c)); }
+function getCards() {
+  try { const c = JSON.parse(localStorage.getItem("dash_cards")); if (Array.isArray(c)) return c; } catch (e) {}
+  const c = DCARDS.map((x) => ({ ...x, bal: "", aud: "", num: "", bsb: "", exp: "" }));
+  setCards(c);
+  return c;
+}
+function cardSet(id, k, v) {
+  const c = getCards(), x = c.find((x) => x.id === id);
+  if (!x) return;
+  x[k] = v; setCards(c);
+  if (k === "aud") { const n = parseNum(v); $("eur-" + id).innerText = fmt(isNaN(n) ? 0 : roundHalf(n / getRate())); }
+}
+function textOn(a, b) {
+  const l = (h) => { const n = parseInt(h.slice(1), 16); return 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255); };
+  return (l(a) + l(b)) / 2 > 150 ? "#1d1d1b" : "#fff";
+}
+function renderCards() {
+  const b = $("cards"), sl = b.scrollLeft, cs = getCards();
+  b.innerHTML = cs.map((c) => {
+    const i = c.id, isA = c.k === "acc" || c.k === "aud", n = parseNum(c.aud);
+    const f = (k, ph, cl) => `<input class="cin ${cl || ""}" value="${esc(c[k] || "")}" placeholder="${ph}" autocomplete="off" oninput="cardSet('${i}','${k}',this.value)">`;
+    const fl = (l, k, ph) => `<label class="cl">${l}</label>${f(k, ph)}`;
+    const bal = isA
+      ? `<div><div class="cbal" id="eur-${i}" onclick="this.nextElementSibling.focus()">${fmt(isNaN(n) ? 0 : roundHalf(n / getRate()))}</div>${f("aud", "0,00$", "caud")}</div>`
+      : `<div>${f("bal", "0,00€", "cbal")}</div>`;
+    const nums = c.k === "iban" ? fl("IBAN", "num", "DE00 0000 0000 0000 0000 00")
+      : c.k === "acc" ? fl("BSB", "bsb", "") + fl("Account Number", "num", "") : "";
+    return `<div class="bc" style="background:linear-gradient(135deg,${esc(c.c1)},${esc(c.c2)});color:${textOn(c.c1, c.c2)}">
+      <div class="ct">${f("name", "Name", "cn")}<button class="cm" onclick="openCardMenu('${i}')" aria-label="Menü">···</button></div>
+      ${bal}
+      <div class="cb"><div class="cf">${nums}</div><div class="ce">${fl("Gültig bis", "exp", "MM/JJ")}</div></div>
+    </div>`;
+  }).join("");
+  $("dots").innerHTML = cs.map(() => "<span></span>").join("");
+  b.scrollLeft = sl; onCardScroll();
+}
+function onCardScroll() {
+  const b = $("cards"), k = [...b.children];
+  if (!k.length) return;
+  const mid = b.scrollLeft + b.clientWidth / 2;
+  let best = 0, bd = 1e9;
+  k.forEach((e, i) => { const d = Math.abs(e.offsetLeft + e.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
+  k.forEach((e, i) => e.classList.toggle("on", i === best));
+  [...$("dots").children].forEach((e, i) => e.classList.toggle("on", i === best));
+}
+function openCardDialog() { $("cadd-name").value = ""; $("cadd-modal").style.display = "flex"; $("cadd-name").focus(); }
+function addCard() {
+  const n = $("cadd-name").value.trim();
+  if (!n) { alert("Bitte einen Namen eingeben"); return; }
+  const c = getCards();
+  c.push({ id: "c" + Date.now(), name: n, c1: $("cadd-c1").value, c2: $("cadd-c2").value, k: "", bal: "", aud: "", num: "", bsb: "", exp: "" });
+  setCards(c); closeM("cadd-modal"); renderCards();
+  $("cards").scrollTo({ left: $("cards").scrollWidth, behavior: "smooth" });
+}
+function openCardMenu(id) {
+  const c = getCards().find((x) => x.id === id);
+  if (!c) return;
+  cardDelId = id; $("cdel-title").innerText = c.name || "Karte"; $("cdel-modal").style.display = "flex";
+}
+function deleteCard() {
+  const c = getCards().find((x) => x.id === cardDelId);
+  if (!c || !confirm(`Karte „${c.name}“ wirklich löschen?`)) return;
+  setCards(getCards().filter((x) => x.id !== cardDelId));
+  closeM("cdel-modal"); renderCards();
+}
 
-        renderGoals();
-        const totalSavings =
-          stored("dash-bank-savings") + storedEur("dash-cash-savings");
-        const totalReserves =
-          stored("res-comdirect") +
-          stored("res-revolut") +
-          storedEur("res-commonwealth");
-        const resTarget = stored("res-target");
-        const resPct =
-          resTarget > 0 && totalReserves > 0
-            ? (totalReserves / resTarget) * 100
-            : 0;
-        const totalAssets =
-          accounts.reduce((sum, a) => sum + stored(a.inputId), 0) +
-          totalSavings +
-          totalReserves;
-        $("dash-savings-val").innerText = fmt(totalSavings);
-        $("dash-savings-val").style.color = colorFor(totalSavings);
-        $("res-total-val").innerText = fmt(totalReserves);
-        $("res-total-val").style.color = colorFor(totalReserves);
-        $("res-bar").style.width = Math.min(Math.max(resPct, 0), 100) + "%";
-        $("res-bar").classList.toggle("full", resPct >= 100);
-        $("res-pct").innerText = Math.round(resPct) + "%";
-        $("dash-total-val").innerText = fmt(totalAssets);
-        $("dash-total-val").style.color = colorFor(totalAssets);
-      }
+// ---------- Ausgaben (eigener Speicher "dash_expenses", ohne Verbindung zu den Karten) ----------
+function getEx() { try { const e = JSON.parse(localStorage.getItem("dash_expenses")); return Array.isArray(e) ? e : []; } catch (x) { return []; } }
+function setEx(a) { localStorage.setItem("dash_expenses", JSON.stringify(a)); }
+function exEur(e) { return e.cur === "AUD" ? roundHalf(e.amt / getRate()) : e.amt; }
+function shiftSel(n) { selMonday = addDays(selMonday || mondayOf(), 7 * n); renderExpenses(); }
+function pickWeek(v) { selMonday = v; renderExpenses(); }
+function renderExpenses() {
+  if (!selMonday) selMonday = mondayOf();
+  const all = getEx(), mon = selMonday, key = weekKey(mon);
+  ["x-cat", "xe-cat"].forEach((id) => { if (!$(id).options.length) $(id).innerHTML = CATS.map((c) => `<option>${c.n}</option>`).join(""); });
+  if (!$("x-date").value) $("x-date").value = localDate();
+  $("x-cur").value = localStorage.getItem("x_cur") || "EUR";
+  let a = addDays(mondayOf(), -84), b = addDays(mondayOf(), 28);
+  all.forEach((e) => { const m = monOfStr(e.date); if (m < a) a = m; if (m > b) b = m; });
+  if (mon < a) a = mon; if (mon > b) b = mon;
+  let o = "";
+  for (let k = a; k <= b; k = addDays(k, 7)) { const w = isoWeek(k); o += `<option value="${k}"${k === mon ? " selected" : ""}>Woche ${w.w} · ${w.y}</option>`; }
+  $("x-sel").innerHTML = o;
+  const wk = isoWeek(mon);
+  $("x-title").innerText = mon === mondayOf() ? "Ausgaben diese Woche" : "Ausgaben";
+  $("x-wk").innerHTML = `Woche ${wk.w}<br>${weekRange(mon)}`;
+  const list = all.filter((e) => weekKey(e.date) === key).sort((x, y) => y.date.localeCompare(x.date) || y.id - x.id);
+  const sums = CATS.map((c) => round2(list.filter((e) => e.cat === c.n).reduce((s, e) => s + e.eur, 0)));
+  const total = round2(sums.reduce((s, v) => s + v, 0));
+  const p = total > 0 ? allocate(100, sums) : sums.map(() => 0);
+  const C = 251.327; let off = 0;
+  let svg = `<circle cx="50" cy="50" r="40" fill="none" stroke="#e4e2dd" stroke-width="16"/>`;
+  if (total > 0) sums.forEach((v, i) => {
+    if (v <= 0) return;
+    const l = (v / total) * C;
+    svg += `<circle cx="50" cy="50" r="40" fill="none" stroke="${CATS[i].c}" stroke-width="16" stroke-dasharray="${l} ${C - l}" stroke-dashoffset="${-off}" transform="rotate(-90 50 50)"/>`;
+    off += l;
+  });
+  $("x-svg").innerHTML = svg;
+  $("x-total").innerText = fmt(total);
+  $("x-leg").innerHTML = CATS.map((c, i) => `<div class="lg"><i style="background:${c.c}"></i><span>${c.n}</span><b>${p[i]}%</b></div>`).join("");
+  $("x-list").innerHTML = list.length
+    ? list.map((e) => {
+        const c = CATS.find((c) => c.n === e.cat) || CATS[3];
+        return `<div class="xi" onclick="openEx(${e.id})"><div class="xa">${fmt(e.eur)}${e.cur === "AUD" ? `<small>${fmtAud(e.amt)}</small>` : ""}</div><div class="xk"><i style="background:${c.c}"></i>${esc(c.n)}</div><div class="xdt">${fmtDate(e.date)}</div><button class="xx" onclick="event.stopPropagation();delEx(${e.id})" aria-label="Löschen">✕</button></div>`;
+      }).join("")
+    : '<p class="list-empty">Keine Ausgaben in dieser Woche</p>';
+}
+function addExpense() {
+  const n = Math.abs(parseNum($("x-amt").value)), d = $("x-date").value;
+  if (isNaN(n) || n === 0 || !d) { alert("Bitte gültigen Betrag und Datum eingeben"); return; }
+  const e = { id: Date.now(), cat: $("x-cat").value, date: d, cur: $("x-cur").value, amt: round2(n), eur: 0 };
+  e.eur = exEur(e);
+  const a = getEx(); a.push(e); setEx(a);
+  $("x-amt").value = ""; selMonday = monOfStr(d); renderExpenses();
+}
+function delEx(id) {
+  if (!confirm("Diese Ausgabe wirklich löschen?")) return;
+  setEx(getEx().filter((e) => e.id !== id)); renderExpenses();
+}
+function openEx(id) {
+  const e = getEx().find((e) => e.id === id);
+  if (!e) return;
+  exEditId = id;
+  $("xe-cur").value = e.cur; $("xe-amt").value = String(e.amt).replace(".", ",");
+  $("xe-cat").value = e.cat; $("xe-date").value = e.date;
+  $("xe-modal").style.display = "flex";
+}
+function saveEx() {
+  const n = Math.abs(parseNum($("xe-amt").value)), d = $("xe-date").value;
+  if (isNaN(n) || n === 0 || !d) { alert("Bitte gültigen Betrag und Datum eingeben"); return; }
+  const a = getEx(), e = a.find((e) => e.id === exEditId);
+  if (!e) return;
+  e.cur = $("xe-cur").value; e.amt = round2(n); e.cat = $("xe-cat").value; e.date = d; e.eur = exEur(e);
+  setEx(a); closeM("xe-modal"); selMonday = monOfStr(d); renderExpenses();
+}
 
       // --- 5b. WOCHE: ABZÜGE (Popup, für die angezeigte Woche oder eine Woche aus Lists) ---
       let subWeekKey = null;
