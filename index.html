@@ -150,7 +150,10 @@ input[type=color]{padding:4px;-webkit-appearance:auto;appearance:auto}
 .avatar{position:relative;flex:0 0 46px;width:46px;height:46px;border-radius:50%;background:#1d2a44 center/cover;overflow:hidden;cursor:pointer}
 .avatar input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;padding:0}
 .sec-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:17px;font-weight:500}
-.plus{width:28px;height:28px;margin:0;padding:0;border-radius:50%;background:#1d2a44;font-size:18px;line-height:1}
+.plus{position:relative;flex:0 0 28px;width:28px;height:28px;margin:0;padding:0;border-radius:50%;background:#1d2a44}
+.plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;background:#fff;border-radius:1px;transform:translate(-50%,-50%)}
+.plus::before{width:12px;height:2px}
+.plus::after{width:2px;height:12px}
 .cards{position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;margin:0 -20px;padding:4px 20px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .cards::-webkit-scrollbar{display:none}
 .bc{flex:0 0 86%;min-height:196px;scroll-snap-align:start;box-sizing:border-box;border-radius:26px;padding:16px 20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 8px 20px rgba(0,0,0,.13);transform:scale(.95);opacity:.75;transition:transform .35s ease,opacity .35s ease}
@@ -189,14 +192,51 @@ input[type=color]{padding:4px;-webkit-appearance:auto;appearance:auto}
 .xrow select,.xrow input{flex:1;min-width:0;height:44px;margin:4px 0;border-radius:14px}
 .xrow .xcur{flex:0 0 64px;width:64px;text-align:center;text-align-last:center;font-weight:600}
 .xbtn{height:44px;margin-top:8px;border-radius:22px;background:#5c1f2e}
-#x-list{margin-top:14px;border-top:1px solid #e4e2dd}
+#x-list{margin-top:4px}
 .xi{display:flex;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid #e4e2dd;font-size:14px;cursor:pointer}
 .xa{min-width:78px;font-weight:600}
 .xa small{display:block;font-size:11px;font-weight:400;color:#666}
 .xk{flex:1;min-width:0;display:flex;align-items:center;gap:6px}
 .xdt{color:#666;font-size:13px}
 .xx{flex:0 0 24px;width:24px;height:24px;margin:0;padding:0;border-radius:50%;background:#5c1f2e;font-size:11px}
-
+.wsel select,.xrow select,.dm select{color:#000;-webkit-text-fill-color:#000;opacity:1}
+input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d2442;flex:0 0 22px;width:22px;height:22px;margin:0;padding:0}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 4px;font-size:15px}
+.bc{min-height:232px}
+.clogo{position:relative;display:block;width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.3) center/cover;overflow:hidden;cursor:pointer;margin:8px 0 0}
+.clogo input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;padding:0}
+.cr{display:flex;gap:10px}
+.cr>div{min-width:0}.cr>div:first-child{flex:0 0 64px}
+.xdet{margin-top:14px;border-top:1px solid #e4e2dd;padding-top:6px}
+.xdet summary{list-style:none;text-align:center;font-size:15px;font-weight:500;padding:8px 0;cursor:pointer;outline:none}
+.xdet summary::-webkit-details-marker{display:none}
+.sc{background:#f4f4f4;border-radius:30px;padding:22px 20px;margin-bottom:22px;box-shadow:0 10px 26px rgba(0,0,0,.15)}
+.sc h3{margin:0;font-size:18px;font-weight:400}
+.sc .v{font-size:42px;font-weight:500;line-height:1.15;margin:4px 0 16px}
+.sbar{display:flex;height:40px;border-radius:20px;overflow:hidden;background:#b9b9b9;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.sseg{min-width:0;display:flex;align-items:center;gap:6px;padding:0 10px;font-size:11px;font-weight:600;overflow:hidden;white-space:nowrap}
+.lg2{display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px;width:22px;height:22px;border-radius:5px;background:rgba(255,255,255,.4) center/cover;font-size:11px;font-weight:600}
+.trk{display:flex;height:42px;border-radius:21px;background:#b9b9b9;margin-top:12px}
+.sc h3+.trk{margin-top:14px}
+.fl{display:flex;align-items:center;gap:8px;height:100%;box-sizing:border-box;padding:0 12px;border-radius:21px;min-width:max-content;max-width:100%;white-space:nowrap;font-weight:600;font-size:13px;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.fl .am{font-size:16px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:16px 12px}
+.gw{min-width:0}
+.gc{position:relative;background:#f4f4f4;border-radius:18px;padding:10px 4px 8px;text-align:center;box-shadow:0 8px 18px rgba(0,0,0,.14)}
+.gi{width:72%;aspect-ratio:1;margin:0 auto;border-radius:12px;background:#e2e0dc center/cover}
+.gm{position:absolute;top:4px;right:4px;width:22px;height:22px;margin:0;padding:0;border-radius:50%;background:rgba(255,255,255,.85);color:#1d1d1b;font-size:14px;line-height:1}
+.gs{padding:0 2px;margin-top:8px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gn{padding:0 2px;font-size:10px;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gp{margin-top:10px;background:#f4f4f4;border-radius:14px;padding:8px 6px;text-align:center;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+.gb{position:relative;height:14px;border-radius:7px;background:#b9b9b9;overflow:hidden}
+.gb.none{background:rgba(60,60,60,.3)}
+.gb i{position:absolute;inset:0 auto 0 0;border-radius:7px}
+.gb span{position:relative;display:block;padding-left:5px;font-size:8px;font-weight:700;line-height:14px;text-align:left;color:#fff}
+.gt{margin-top:5px;font-size:10px;font-weight:500;color:#444;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gu{text-align:center;font-size:14px;font-weight:500;color:#9d2442;margin:18px 0 8px}
+.gu:empty{display:none}
+.gimg{position:relative;display:block;width:72px;height:72px;border-radius:16px;background:#e2e0dc center/cover;margin:6px 0;cursor:pointer;overflow:hidden}
+.gimg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;padding:0}
     </style>
   </head>
   <body>
@@ -204,10 +244,11 @@ input[type=color]{padding:4px;-webkit-appearance:auto;appearance:auto}
     <button class="menu-btn" id="menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
     <div class="menu" id="menu">
       <button data-view="dashboard-view" onclick="showView('dashboard-view')">Dashboard</button>
+      <button data-view="savings-view" onclick="showView('savings-view')">Ersparnisse</button>
       <button data-view="main-view" onclick="showView('main-view')">Monthly Overview</button>
       <button data-view="lists-view" onclick="showView('lists-view')">Lists</button>
       <button data-view="percentages-view" onclick="showView('percentages-view')">Percentages</button>
-      <button data-view="backup-view" onclick="showView('backup-view')">Backup</button>
+      <button data-view="backup-view" onclick="showView('backup-view')">Sonstiges</button>
     </div>
 
     <!-- ANSICHT 1: DASHBOARD -->
@@ -218,7 +259,8 @@ input[type=color]{padding:4px;-webkit-appearance:auto;appearance:auto}
     <h1>Hey Silas!</h1>
   </div>
 
-  <div class="sec-head"><span>Meine Konten</span><button class="plus" onclick="openCardDialog()" aria-label="Karte hinzufügen">+</button></div>
+  <div class="sec-head"><span>Meine Konten</span>
+<button class="plus" onclick="openCardDialog()" aria-label="Karte hinzufügen"></button></div>
   <div class="cards" id="cards" onscroll="onCardScroll()"></div>
   <div class="dots" id="dots"></div>
 
@@ -242,7 +284,7 @@ input[type=color]{padding:4px;-webkit-appearance:auto;appearance:auto}
     </div>
     <div class="xrow"><select id="x-cat"></select><input type="date" id="x-date" /></div>
     <button class="xbtn" onclick="addExpense()">Subtrahieren</button>
-    <div id="x-list"></div>
+    <details class="xdet"><summary>Ausgaben</summary><div id="x-list"></div></details>
   </div>
 
   <div class="modal dm" id="cadd-modal" onclick="if(event.target===this)closeM('cadd-modal')"><div class="modal-card">
@@ -256,8 +298,9 @@ input[type=color]{padding:4px;-webkit-appearance:auto;appearance:auto}
 
   <div class="modal dm" id="cdel-modal" onclick="if(event.target===this)closeM('cdel-modal')"><div class="modal-card">
     <p class="custom-label" id="cdel-title"></p>
+    <label class="tg"><span>In Ersparnisse einrechnen</span><input type="checkbox" id="cdel-sav" onchange="setSav(this.checked)" /></label>
     <button class="btn-danger" onclick="deleteCard()">Karte löschen</button>
-    <button class="btn-secondary" onclick="closeM('cdel-modal')">Abbrechen</button>
+<button class="btn-secondary" onclick="closeM('cdel-modal')">Schließen</button>
   </div></div>
 
   <div class="modal dm" id="xe-modal" onclick="if(event.target===this)closeM('xe-modal')"><div class="modal-card">
@@ -272,7 +315,7 @@ input[type=color]{padding:4px;-webkit-appearance:auto;appearance:auto}
     <button class="btn-secondary" onclick="closeM('xe-modal')">Abbrechen</button>
   </div></div>
 
-  <div class="card">
+	<div class="card" style="display: none">
     <div class="dashboard-grid">
       
           <!-- SAVINGS -->
@@ -351,16 +394,28 @@ input[type=color]{padding:4px;-webkit-appearance:auto;appearance:auto}
             <div class="savings-content" id="debt-sections"></div>
           </details>
 
-          <!-- WECHSELKURS -->
-          <div class="dashboard-row">
-            <div class="stat-box" style="min-height: 44px; padding: 6px 10px">
-              <label>Rate: $ per 1 €</label>
-              <input type="text" id="aud-rate" class="rate-input" inputmode="decimal" placeholder="1,63$" />
-              <div id="rate-date" style="font-size: 11px; color: #666; margin-top: 2px"></div>
-            </div>
-          </div>
         </div>
       </div>
+    </div>
+
+    <div id="savings-view" class="dm" style="display: none">
+      <div class="dh">
+        <label class="avatar"><input type="file" accept="image/*" onchange="setAvatar(this)" /></label>
+        <h1>Hey Silas!</h1>
+      </div>
+      <div class="sec-head"><span>Ersparnisse</span></div>
+      <div class="sc">
+        <h3>Gesamte Ersparnisse</h3>
+        <div class="v" id="sv-total">0,00€</div>
+        <div class="sbar" id="sv-bar"></div>
+      </div>
+      <div class="sc">
+        <h3>Aufteilung</h3>
+        <div id="sv-rows"></div>
+      </div>
+      <div class="sec-head"><span>Sparziele</span><button class="plus" onclick="openGoalDialog()" aria-label="Sparziel hinzufügen"></button></div>
+      <div class="ggrid" id="goals-grid"></div>
+      <div class="gu" id="sv-free"></div>
     </div>
 
     <!-- ANSICHT 2: MONATSÜBERSICHT -->
@@ -539,7 +594,14 @@ input[type=color]{padding:4px;-webkit-appearance:auto;appearance:auto}
 
     <!-- ANSICHT 4: BACKUP -->
     <div id="backup-view" style="display: none">
-      <h2>Backup</h2>
+      <h2>Sonstiges</h2>
+      <div class="card">
+        <div class="stat-box" style="min-height: 44px; padding: 6px 10px">
+          <label>Rate: $ per 1 €</label>
+          <input type="text" id="aud-rate" class="rate-input" inputmode="decimal" placeholder="1,63$" />
+          <div id="rate-date" style="font-size: 11px; color: #666; margin-top: 2px"></div>
+        </div>
+      </div>
       <div class="card">
         <button onclick="exportBackup()">Download Backup</button>
         <button class="btn-secondary" onclick="document.getElementById('backup-file').click()">Restore Backup</button>
@@ -581,15 +643,17 @@ input[type=color]{padding:4px;-webkit-appearance:auto;appearance:auto}
     </div>
 
     <!-- FENSTER: SPARZIEL HINZUFÜGEN / BEARBEITEN -->
-    <div class="modal" id="goal-modal">
+    <div class="modal dm" id="goal-modal">
       <div class="modal-card">
         <p class="custom-label" id="goal-modal-title">Add Goal</p>
         <label class="modal-label" for="goal-name">Name</label>
         <input type="text" id="goal-name" placeholder="Goal name" maxlength="20" autocomplete="off" />
-        <label class="modal-label" for="goal-saved">Saved so far</label>
+        <label class="modal-label" for="goal-saved">Aktuell angespart</label>
         <input type="text" inputmode="decimal" id="goal-saved" placeholder="0,00€" autocomplete="off" />
-        <label class="modal-label" for="goal-target">Goal amount</label>
+        <label class="modal-label" for="goal-target">Zielbetrag</label>
         <input type="text" inputmode="decimal" id="goal-target" placeholder="0,00€" autocomplete="off" />
+        <label class="modal-label">Bild</label>
+        <label class="gimg" id="goal-img"><input type="file" accept="image/*" onchange="setGoalImg(this)" /></label>
         <button onclick="saveGoal()">Save</button>
         <button class="btn-danger" id="goal-delete" onclick="deleteGoal()">Delete</button>
         <button class="btn-secondary" onclick="closeGoalDialog()">Cancel</button>
@@ -640,13 +704,14 @@ input[type=color]{padding:4px;-webkit-appearance:auto;appearance:auto}
         "list-detail-view",
         "percentages-view",
         "backup-view",
+        "savings-view",
       ];
 
       const CATS = [
         { n: "Unterkunft", c: "#5C1F2E" },
         { n: "Nahrung", c: "#9D2442" },
-        { n: "Transport", c: "#CD1946" },
-        { n: "Andere", c: "#DE033A" },
+        { n: "Transport", c: "#C81844" },
+        { n: "Andere", c: "#E00038" },
       ];
       const DCARDS = [
         { id: "giro", name: "Giro", c1: "#FEF500", c2: "#A87E00", k: "iban" },
@@ -655,7 +720,7 @@ input[type=color]{padding:4px;-webkit-appearance:auto;appearance:auto}
         { id: "netbank", name: "NetBank Saver", c1: "#DE033A", c2: "#FF85B1", k: "aud" },
         { id: "paypal", name: "Paypal", c1: "#25479F", c2: "#868CE0", k: "" },
       ];
-      let selMonday = null, exEditId = null, cardDelId = null;
+      let selMonday = null, exEditId = null, cardDelId = null, goalImgTmp = null;
 
       // --- 2. ZAHLEN & DATUM (Format: 1.324,54€) ---
       function parseNum(str) {
@@ -845,27 +910,48 @@ input[type=color]{padding:4px;-webkit-appearance:auto;appearance:auto}
       function saveGoals() {
         localStorage.setItem("goals", JSON.stringify(goals));
       }
+      // ---------- Ersparnisse ----------
+      function cardEur(c) {
+        const a = c.k === "acc" || c.k === "aud", n = parseNum(a ? c.aud : c.bal);
+        return isNaN(n) ? 0 : a ? roundHalf(n / getRate()) : n;
+      }
+      function totalEur() { return round2(getCards().reduce((s, c) => s + cardEur(c), 0)); }
+      function updTotal() { const e = $("tot-val"); if (e) e.innerText = fmt(totalEur()); }
+      function savList() { return getCards().filter((c) => c.sav !== false); }
+      function logoSpan(c) {
+        return `<span class="lg2"${c.logo ? ` style="background-image:url('${c.logo}')"` : ""}>${c.logo ? "" : esc((c.name || "?").charAt(0).toUpperCase())}</span>`;
+      }
+      function renderSavings() {
+        const list = savList(), tot = round2(list.reduce((s, c) => s + cardEur(c), 0));
+        $("sv-total").innerText = fmt(tot);
+        const pos = list.filter((c) => cardEur(c) > 0), eurs = pos.map(cardEur);
+        const p = eurs.length ? allocate(100, eurs) : [];
+        const col = (c) => `background:linear-gradient(135deg,${esc(c.c1)},${esc(c.c2)});color:${textOn(c.c1, c.c2)}`;
+       $("sv-bar").innerHTML = pos.length
+          ? pos.map((c, i) => `<div class="sseg" style="flex:${eurs[i]} 1 0px;${col(c)}">${logoSpan(c)}<span>${p[i]}%</span></div>`).join("")
+          : `<div class="sseg" style="flex:1;justify-content:center;color:#fff">Keine Ersparnisse</div>`;
+        $("sv-rows").innerHTML = pos.length
+          ? pos.map((c, i) => `<div class="trk"><div class="fl" style="width:${p[i]}%;${col(c)}">${logoSpan(c)}<span>${p[i]}%</span><span class="am">${fmt(eurs[i])}</span></div></div>`).join("")
+          : '<p class="list-empty">Keine Ersparnisse</p>';
+        renderGoals();
+      }
       function renderGoals() {
-        $("goals-row").innerHTML = goals
-          .map((g) => {
-            const pct =
-              g.target > 0 && g.saved > 0 ? (g.saved / g.target) * 100 : 0;
-            const color = g.saved > 0 ? GREEN : g.saved < 0 ? RED : GREY;
-            return `
-  <div class="savings-goal-col">
-    <div class="savings-goal-box">
-      <button class="acc-menu" onclick="openGoalDialog('${g.id}')" aria-label="Edit goal">⋮</button>
-      <label>${esc(g.name)}</label>
-      <span class="goal-saved" style="color: ${color}">${fmt(g.saved)}</span>
-      <span class="goal-target">${fmt(g.target)}</span>
-    </div>
-    <div class="progress-box">
-      <div class="progress-bar-bg"><div class="progress-bar-fill${pct >= 100 ? " full" : ""}" style="width: ${Math.min(Math.max(pct, 0), 100)}%"></div></div>
-      <span class="progress-text">${Math.round(pct)}%</span>
-    </div>
-  </div>`;
-          })
-          .join("");
+        const free = round2(savList().reduce((s, c) => s + cardEur(c), 0) - goals.reduce((s, g) => s + (g.saved || 0), 0));
+        $("goals-grid").innerHTML = goals.map((g) => {
+          const t = g.target > 0, pct = t ? Math.round((g.saved / g.target) * 100) : 0, done = t && pct >= 100;
+          const bar = !t ? `<div class="gb none"></div>`
+            : `<div class="gb"><i style="width:${done ? 100 : Math.min(Math.max(pct, 0), 100)}%;background:linear-gradient(90deg,${done ? "#FFCF01,#A78200" : "#7ED957,#007E50"})"></i><span>${pct}%</span></div>`;
+          return `<div class="gw"><div class="gc">
+      <div class="gi"${g.img ? ` style="background-image:url('${g.img}')"` : ""}></div>
+      <button class="gm" onclick="openGoalDialog('${g.id}')" aria-label="Menü">⋮</button>
+      <div class="gs">${fmt(g.saved || 0)}</div>
+      <div class="gn">${esc(g.name)}</div>
+    </div><div class="gp">${bar}<div class="gt">${t ? fmt(g.target) : "kein Ziel"}</div></div></div>`;
+        }).join("");
+        $("sv-free").innerText = free > 0.004 ? `${fmt(free)} noch nicht verteilt` : free < -0.004 ? `${fmt(-free)} mehr verteilt als vorhanden` : "";
+      }
+      function setGoalImg(inp) {
+        readImg(inp, 256, "image/jpeg", (d) => { goalImgTmp = d; $("goal-img").style.backgroundImage = `url('${d}')`; });
       }
       function openGoalDialog(id) {
         editingGoalId = id || null;
@@ -874,6 +960,8 @@ input[type=color]{padding:4px;-webkit-appearance:auto;appearance:auto}
         $("goal-name").value = g ? g.name : "";
         $("goal-saved").value = g && g.saved ? editStr(g.saved) : "";
         $("goal-target").value = g && g.target ? editStr(g.target) : "";
+        goalImgTmp = g && g.img ? g.img : null;
+        $("goal-img").style.backgroundImage = goalImgTmp ? `url('${goalImgTmp}')` : "none";
         $("goal-delete").style.display = g ? "block" : "none";
         $("goal-modal").style.display = "flex";
         $("goal-name").focus();
@@ -893,6 +981,7 @@ input[type=color]{padding:4px;-webkit-appearance:auto;appearance:auto}
           name,
           saved: isNaN(saved) ? 0 : Math.round(saved * 100) / 100,
           target: isNaN(target) ? 0 : Math.round(Math.abs(target) * 100) / 100,
+          img: goalImgTmp || "",
         };
         const g = goals.find((g) => g.id === editingGoalId);
         if (g) Object.assign(g, data);
@@ -1151,25 +1240,30 @@ function monOfStr(s) { const [y, m, d] = s.split("-").map(Number); return monday
 // ---------- Profilbild ----------
 function renderAvatar() {
   const a = localStorage.getItem("dash_avatar");
-  $("avatar").style.backgroundImage = a ? `url("${a}")` : "none";
+  document.querySelectorAll(".avatar").forEach((e) => (e.style.backgroundImage = a ? `url("${a}")` : "none"));
 }
-function setAvatar(inp) {
+// Bild wählen, quadratisch zuschneiden, verkleinern -> cb(dataURL)
+function readImg(inp, size, type, cb) {
   const f = inp.files[0]; inp.value = "";
   if (!f) return;
   const r = new FileReader();
   r.onload = () => {
     const im = new Image();
     im.onload = () => {
-      const s = 256, cv = document.createElement("canvas"), m = Math.min(im.width, im.height);
-      cv.width = cv.height = s;
-      cv.getContext("2d").drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 0, 0, s, s);
-      try { localStorage.setItem("dash_avatar", cv.toDataURL("image/jpeg", 0.85)); }
-      catch (e) { alert("Bild konnte nicht gespeichert werden"); }
-      renderAvatar();
+      const cv = document.createElement("canvas"), m = Math.min(im.width, im.height);
+      cv.width = cv.height = size;
+      cv.getContext("2d").drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 0, 0, size, size);
+      cb(cv.toDataURL(type, 0.85));
     };
     im.src = r.result;
   };
   r.readAsDataURL(f);
+}
+function setAvatar(inp) {
+  readImg(inp, 256, "image/jpeg", (d) => {
+    try { localStorage.setItem("dash_avatar", d); } catch (e) { alert("Bild konnte nicht gespeichert werden"); }
+    renderAvatar();
+  });
 }
 
 // ---------- Kontenkarten (eigener Speicher "dash_cards", getrennt von Ausgaben) ----------
@@ -1185,6 +1279,7 @@ function cardSet(id, k, v) {
   if (!x) return;
   x[k] = v; setCards(c);
   if (k === "aud") { const n = parseNum(v); $("eur-" + id).innerText = fmt(isNaN(n) ? 0 : roundHalf(n / getRate())); }
+    if (k === "aud" || k === "bal") updTotal();
 }
 function textOn(a, b) {
   const l = (h) => { const n = parseInt(h.slice(1), 16); return 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255); };
@@ -1192,7 +1287,11 @@ function textOn(a, b) {
 }
 function renderCards() {
   const b = $("cards"), sl = b.scrollLeft, cs = getCards();
-  b.innerHTML = cs.map((c) => {
+  const tot = `<div class="bc" style="background:linear-gradient(135deg,#9D2442,#F68D8D);color:${textOn("#9D2442", "#F68D8D")}">
+      <div class="ct"><span style="font-size:15px;font-weight:500">Gesamt</span></div>
+      <div class="cbal" id="tot-val">${fmt(totalEur())}</div>
+    </div>`;
+  b.innerHTML = tot + cs.map((c) => {
     const i = c.id, isA = c.k === "acc" || c.k === "aud", n = parseNum(c.aud);
     const f = (k, ph, cl) => `<input class="cin ${cl || ""}" value="${esc(c[k] || "")}" placeholder="${ph}" autocomplete="off" oninput="cardSet('${i}','${k}',this.value)">`;
     const fl = (l, k, ph) => `<label class="cl">${l}</label>${f(k, ph)}`;
@@ -1200,14 +1299,16 @@ function renderCards() {
       ? `<div><div class="cbal" id="eur-${i}" onclick="this.nextElementSibling.focus()">${fmt(isNaN(n) ? 0 : roundHalf(n / getRate()))}</div>${f("aud", "0,00$", "caud")}</div>`
       : `<div>${f("bal", "0,00€", "cbal")}</div>`;
     const nums = c.k === "iban" ? fl("IBAN", "num", "DE00 0000 0000 0000 0000 00")
-      : c.k === "acc" ? fl("BSB", "bsb", "") + fl("Account Number", "num", "") : "";
+      : c.k === "acc" ? `<div class="cr"><div>${fl("BSB", "bsb", "")}</div><div>${fl("Account Number", "num", "")}</div></div>` : "";
+    const logo = `<label class="clogo"${c.logo ? ` style="background-image:url('${c.logo}')"` : ""}><input type="file" accept="image/*" onchange="setLogo('${i}',this)"></label>`;
     return `<div class="bc" style="background:linear-gradient(135deg,${esc(c.c1)},${esc(c.c2)});color:${textOn(c.c1, c.c2)}">
       <div class="ct">${f("name", "Name", "cn")}<button class="cm" onclick="openCardMenu('${i}')" aria-label="Menü">···</button></div>
+      ${logo}
       ${bal}
       <div class="cb"><div class="cf">${nums}</div><div class="ce">${fl("Gültig bis", "exp", "MM/JJ")}</div></div>
     </div>`;
   }).join("");
-  $("dots").innerHTML = cs.map(() => "<span></span>").join("");
+  $("dots").innerHTML = "<span></span>".repeat(cs.length + 1);
   b.scrollLeft = sl; onCardScroll();
 }
 function onCardScroll() {
@@ -1231,7 +1332,21 @@ function addCard() {
 function openCardMenu(id) {
   const c = getCards().find((x) => x.id === id);
   if (!c) return;
-  cardDelId = id; $("cdel-title").innerText = c.name || "Karte"; $("cdel-modal").style.display = "flex";
+  cardDelId = id; $("cdel-title").innerText = c.name || "Karte"; $("cdel-sav").checked = c.sav !== false;
+  $("cdel-modal").style.display = "flex";
+ }
+function setSav(v) {
+  const c = getCards(), x = c.find((x) => x.id === cardDelId);
+  if (x) { x.sav = v; setCards(c); }
+}
+function setLogo(id, inp) {
+  readImg(inp, 128, "image/png", (d) => {
+    const c = getCards(), x = c.find((x) => x.id === id);
+    if (!x) return;
+    x.logo = d;
+    try { setCards(c); } catch (e) { alert("Bild konnte nicht gespeichert werden"); return; }
+    renderCards();
+  });
 }
 function deleteCard() {
   const c = getCards().find((x) => x.id === cardDelId);
@@ -1513,12 +1628,13 @@ function saveEx() {
         window.scrollTo(0, 0);
         if (id === "main-view") checkDynamicLabel();
         if (id === "dashboard-view") renderDashboard();
+                if (id === "savings-view") { renderAvatar(); renderSavings(); }
         if (id === "lists-view") renderLists();
         if (id === "percentages-view") {
           renderPercentages();
           renderPctHistory();
         }
-        if (id === "backup-view") renderBackupInfo();
+        if (id === "backup-view") { renderBackupInfo(); renderDashboard(); }
       }
       document.addEventListener("click", (e) => {
         if (!e.target.closest("#menu, #menu-btn"))
