@@ -96,42 +96,11 @@
       .debt-table td:nth-child(2) { text-align: right; white-space: nowrap; font-weight: bold; }
       .debt-table td:last-child { width: 1%; text-align: center; }
 
-      /* --- 5c. LISTS --- */
-      .list-row { display: flex; align-items: center; gap: 6px; margin: 8px 0 0; position: relative; }
-      .list-row.dragging { z-index: 5; opacity: 0.85; transition: none; }
-      .list-row.dragging .list-item { box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18); }
-      .list-row.drop-above { box-shadow: 0 -4px 0 #40916c; }
-      .list-row.drop-below { box-shadow: 0 4px 0 #40916c; }
-      .drag-handle { flex: 0 0 30px; width: 30px; height: 48px; line-height: 48px; text-align: center; color: #999; font-size: 22px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
-      .list-item { flex: 1; min-width: 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #fff; color: #000; border: 1px solid #d6ccc2; height: 48px; margin: 0; text-align: left; }
-      .list-item .li-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .list-item .li-sum { color: #666; font-size: 14px; white-space: nowrap; }
       .list-empty { text-align: center; font-size: 13px; color: #666; margin: 14px 0 0; }
-      .list-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-      .list-head h2 { flex: 1; min-width: 0; margin: 0; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .list-head button { flex: 0 0 44px; width: 44px; height: 44px; margin: 0; padding: 0; font-size: 18px; border-radius: 14px; }
-      .pos-add { display: flex; gap: 8px; align-items: center; }
-      .pos-add input { flex: 1; min-width: 0; }
-      .pos-cat { flex: 0 0 56px; width: 56px !important; height: 48px; margin: 6px 0; padding: 0 4px; text-align: center; text-align-last: center; font-weight: bold; color: #40916c; }
-      .pos-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #d6ccc2; }
-      .pos-row .pos-cat { flex: 0 0 46px; width: 46px !important; height: 34px; margin: 0; border-radius: 12px; font-size: 14px; }
-      .pos-row .pos-name { flex: 1; min-width: 0; word-break: break-word; }
-      .pos-row .pos-amount { white-space: nowrap; font-weight: bold; text-align: right; }
-      .pos-aud { display: block; font-size: 11px; font-weight: normal; color: #666; }
-      .list-summary { margin-top: 12px; }
-      .sum-line { display: flex; justify-content: space-between; font-size: 12px; color: #888; margin-bottom: 2px; }
-      .sum-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 6px; font-weight: bold; font-size: 18px; }
-      .sum-total .sum-label { font-size: 12px; color: #666; text-transform: uppercase; }
 
-      /* --- 5d. PERCENTAGES --- */
+      /* --- 5c. AUFTEILUNG IM EINKOMMEN-FENSTER --- */
       .pct-line { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 15px; padding: 4px 0; }
       .pct-line span:last-child { font-weight: bold; white-space: nowrap; }
-      .pct-sub { padding-left: 14px; font-size: 14px; color: #444; }
-      .pct-divider { border-top: 1px solid #d6ccc2; margin: 10px 0; }
-      .saved-entry { background: #f3f3f1; border: 1px solid #d6ccc2; border-radius: 14px; padding: 8px 12px; margin-top: 8px; }
-      .saved-entry summary { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; font-weight: bold; cursor: pointer; list-style: none; outline: none; }
-      .saved-entry summary::-webkit-details-marker { display: none; }
-      .saved-entry[open] summary { margin-bottom: 8px; }
 
       /* --- 6. MENÜ --- */
       .menu-btn { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12px); left: 12px; width: 44px; height: 44px; margin: 0; padding: 0; font-size: 22px; border-radius: 14px; z-index: 20; }
@@ -236,6 +205,52 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
 .gu:empty{display:none}
 .gimg{position:relative;display:block;width:72px;height:72px;border-radius:16px;background:#e2e0dc center/cover;margin:6px 0;cursor:pointer;overflow:hidden}
 .gimg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;padding:0}
+/* === ERSPARNISSE: rote Gesamt-Karte === */
+.sc.hero{background:linear-gradient(135deg,#9D2442,#F68D8D);color:#fff}
+.sc.hero .sbar{box-shadow:0 0 0 2px rgba(255,255,255,.7),0 3px 8px rgba(0,0,0,.18)}
+/* === PROZENTE === */
+.pstack{display:flex;flex-direction:column;gap:16px;margin-bottom:16px}
+.pstack>*{margin:0}
+.wage{background:linear-gradient(135deg,#9D2442,#F68D8D);color:#fff;border-radius:32px;padding:14px 22px;box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.wrow{display:flex;align-items:center;gap:10px}
+.wage input{flex:1;min-width:0;height:56px;margin:0;padding:0;border:none;border-radius:0;background:transparent;color:#fff;font-size:44px;font-weight:500;outline:none}
+.wage input::placeholder{color:#fff;opacity:.55}
+.wcur{display:flex;align-items:center;font-size:22px}
+.wcur button{width:34px;height:44px;margin:0;padding:0;background:transparent;color:#fff;font-size:24px;font-weight:400;opacity:.45}
+.wcur button.on{opacity:1;font-weight:600}
+.wcur span{opacity:.6}
+#pct-rate-info{font-size:12px;opacity:.85}
+#pct-rate-info:empty{display:none}
+.pcard,.pbar{background:#f4f4f4;box-shadow:0 10px 26px rgba(0,0,0,.15)}
+.pcard{border-radius:30px;padding:18px 8px 8px}
+.pcard h3{margin:0 0 8px 12px;font-size:21px;font-weight:400}
+.pcard .gu{margin:4px 0 8px}
+.pcard .gu:empty{display:none}
+/* genau 3 Ziele sichtbar (3 x 74px + 2 x 14px Abstand + 8px oben + 12px unten), Rest wird gescrollt */
+#pct-rows{display:flex;flex-direction:column;gap:14px;max-height:270px;overflow-y:auto;box-sizing:border-box;padding:8px 12px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#pct-rows::-webkit-scrollbar{display:none}
+.prow{display:flex;align-items:center;gap:12px;flex:0 0 74px;height:74px;margin:0;padding:0 14px 0 12px;border-radius:14px;background:#f4f4f4;color:#000;font-weight:400;text-align:left;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.pimg{flex:0 0 50px;width:50px;height:50px;border-radius:50%;background:transparent center/cover}
+.pimg svg{display:block;width:100%;height:100%}
+.pname{flex:1;min-width:0;font-size:15px}
+.pname span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pname small{display:block;font-size:11px;color:#666}
+.pamt{font-size:20px;white-space:nowrap}
+.pbar{display:flex;align-items:center;gap:6px;border-radius:30px;padding:12px}
+.pbar .pgo{width:auto;flex:0 0 auto;height:34px;margin:0;padding:0 11px;border-radius:17px;background:linear-gradient(90deg,#7ED957,#007E50);font-size:13px;font-weight:400}
+.pbar input{flex:1;min-width:0;height:34px;margin:0;padding:0 10px;border:1px solid #1d1d1b;border-radius:17px;background:transparent;font-size:13px}
+.istats{display:flex;gap:10px}
+.istats>div{flex:1;min-width:0;background:#f3f3f1;border-radius:14px;padding:10px 8px;text-align:center}
+.istats small{display:block;font-size:11px;color:#666}
+.istats b{font-size:18px;font-weight:600}
+.istats+.xdet{border-top:none}
+/* === Knöpfe & Felder (Prozente, Sonstiges) === */
+.dm button.xbtn{background:#5c1f2e;height:44px;border-radius:22px}
+.dm button.soft{height:44px;border-radius:22px;background:#f3f3f1;color:#5c1f2e}
+.dm .modal-card input{border-radius:14px}
+.ratebox{display:flex;align-items:center;gap:10px;margin-top:14px;padding:6px 16px;border-radius:14px;background:#f3f3f1;font-size:15px}
+.ratebox span{white-space:nowrap}
+.dm .ratebox .rate-input{height:36px!important;text-align:right!important;font-size:22px!important}
     </style>
   </head>
   <body>
@@ -244,9 +259,7 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
     <div class="menu" id="menu">
       <button data-view="dashboard-view" onclick="showView('dashboard-view')">Dashboard</button>
       <button data-view="savings-view" onclick="showView('savings-view')">Ersparnisse</button>
-      <button data-view="main-view" onclick="showView('main-view')">Monthly Overview</button>
-      <button data-view="lists-view" onclick="showView('lists-view')">Lists</button>
-      <button data-view="percentages-view" onclick="showView('percentages-view')">Percentages</button>
+      <button data-view="percentages-view" onclick="showView('percentages-view')">Prozente</button>
       <button data-view="backup-view" onclick="showView('backup-view')">Sonstiges</button>
     </div>
 
@@ -403,7 +416,7 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
         <h1>Hey Silas!</h1>
       </div>
       <div class="sec-head"><span>Ersparnisse</span></div>
-      <div class="sc">
+      <div class="sc hero">
         <h3>Gesamte Ersparnisse</h3>
         <div class="v" id="sv-total">0,00€</div>
         <div class="sbar" id="sv-bar"></div>
@@ -417,216 +430,86 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
       <div class="gu" id="sv-free"></div>
     </div>
 
-    <!-- ANSICHT 2: MONATSÜBERSICHT -->
-    <div id="main-view" style="display: none">
-      <div class="filter-selection">
-        <input type="month" id="month-filter" onchange="onMonthChange()" />
+    <!-- ANSICHT 3: PROZENTE -->
+    <div id="percentages-view" class="dm" style="display: none">
+      <div class="dh">
+        <label class="avatar"><input type="file" accept="image/*" onchange="setAvatar(this)" /></label>
+        <h1>Hey Silas!</h1>
       </div>
-
-      <div class="card">
-        <p class="custom-label">Earned this month</p>
-        <div class="stat-box" style="margin-bottom: 10px">
-          <label>Salary</label>
-          <input type="text" id="monthly-salary" class="salary-input" placeholder="0,00€" />
-        </div>
-        <div class="stats-grid">
-          <div class="stat-box"><label>Cash</label><span id="cash-total">0,00€</span></div>
-          <div class="stat-box"><label id="dynamic-label">Plasma</label><span id="plasma-total">0,00€</span></div>
-        </div>
-        <div class="stat-box-thin"><label>Total</label><span id="cash-plasma-sum">0,00€</span></div>
-      </div>
-
-      <div class="card">
-        <div class="stats-grid">
-          <div class="stat-box"><label>Total Income</label><span id="total-income" class="income-val">0,00€</span></div>
-          <div class="stat-box"><label>Total Expenses</label><span id="total-expenses" class="expenses-val">0,00€</span></div>
-        </div>
-        <div class="stat-box-thin"><label>Net Total</label><span id="net-total">0,00€</span></div>
-      </div>
-
-      <div class="card">
-        <h3 class="custom-label2">Sum: <span id="total">0,00€</span></h3>
-        <input type="text" id="desc" placeholder="Description" />
-        <input type="number" step="any" id="amount" placeholder="Amount" />
-        <input type="date" id="date" />
-        <button onclick="addTransaction()">Add Transaction</button>
-      </div>
-
-      <div style="margin-bottom: 10px; display: flex; gap: 10px">
-        <button onclick="undo()" style="background-color: #40916c; height: 32px; width: 48px; padding: 2px 8px; font-size: 14px">←</button>
-        <button onclick="redo()" style="background-color: #40916c; height: 32px; width: 48px; padding: 2px 8px; font-size: 14px">→</button>
-      </div>
-
-      <table>
-        <thead>
-          <tr><th>Date</th><th>Description</th><th>Amount</th><th></th></tr>
-        </thead>
-        <tbody id="transaction-list"></tbody>
-      </table>
-    </div>
-
-    <!-- ANSICHT 3: LISTS (Übersicht, pro Monat) -->
-    <div id="lists-view" style="display: none">
-      <div class="filter-selection">
-        <input type="month" id="lists-month-filter" onchange="renderLists()" />
-      </div>
-
-      <div class="card">
-        <p class="custom-label">Spent this month</p>
-        <div class="list-summary" style="margin-top: 0">
-          <div class="sum-line"><span>Daily (D)</span><span id="ms-d">0,00€</span></div>
-          <div class="sum-line"><span>General (G)</span><span id="ms-g">0,00€</span></div>
-          <div class="sum-total">
-            <span class="sum-label">Total</span><span id="ms-total" style="color: #c52233">0,00€</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <button class="btn-secondary btn-thin" onclick="openListDialog()">+ Add List</button>
-        <div id="lists-container"></div>
-      </div>
-
-      <!-- Wochen (nicht in den Summen oben enthalten) -->
-      <div class="card" id="weeks-card" style="display: none">
-        <p class="custom-label" style="margin-bottom: 0">Weeks</p>
-        <p class="backup-info" style="margin: 2px 0 6px">Not included in the totals above</p>
-        <div id="weeks-container"></div>
-      </div>
-    </div>
-
-    <!-- ANSICHT 3b: EINZELNE LISTE -->
-    <div id="list-detail-view" style="display: none">
-      <div class="list-head">
-        <button class="btn-secondary" onclick="showView('lists-view')" aria-label="Back">←</button>
-        <h2 id="list-title"></h2>
-        <button class="btn-secondary" onclick="openListDialog(currentListId)" aria-label="Edit list">⋮</button>
-      </div>
-      <div class="card">
-        <div class="pos-add">
-          <select id="pos-cat" class="pos-cat" aria-label="Category">
-            <option value="D">D</option>
-            <option value="G">G</option>
-          </select>
-          <input type="text" id="pos-name" placeholder="Name" autocomplete="off" />
-        </div>
-        <div class="debt-add">
-          <select id="pos-cur" class="pos-cat" aria-label="Currency">
-            <option value="EUR">€</option>
-            <option value="AUD">$</option>
-          </select>
-          <input type="text" inputmode="decimal" id="pos-amount" placeholder="Amount" autocomplete="off" />
-          <button onclick="addPosition()">Add Position</button>
-        </div>
-      </div>
-      <div class="card">
-        <div id="positions-container"></div>
-        <div class="list-summary">
-          <div class="sum-line"><span>Daily (D)</span><span id="sum-d">0,00€</span></div>
-          <div class="sum-line"><span>General (G)</span><span id="sum-g">0,00€</span></div>
-          <div class="sum-total">
-            <span class="sum-label">Total</span><span id="sum-total" style="color: #c52233">0,00€</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ANSICHT 3c: PERCENTAGES -->
-    <div id="percentages-view" style="display: none">
-      <h2>Percentages</h2>
-
-      <div class="card">
-        <p class="custom-label">Wage</p>
-        <div class="debt-add">
-          <select id="pct-cur" class="pos-cat" aria-label="Currency">
-            <option value="AUD">$</option>
-            <option value="EUR">€</option>
-          </select>
-          <input type="text" inputmode="decimal" id="pct-wage" placeholder="Wage" autocomplete="off" />
-        </div>
-        <div class="backup-info" id="pct-rate-info"></div>
-      </div>
-
-      <div class="card">
-        <div class="pct-line"><span>Wage in €</span><span id="pct-wage-eur">0,00€</span></div>
-        <div class="pct-line"><span id="pct-plan-label">Planned week</span><span id="pct-plan" style="color: #c52233">0,00€</span></div>
-        <div id="pct-warn" style="color: #c52233; font-size: 12px; font-weight: bold"></div>
-        <div class="sum-total">
-          <span class="sum-label">Left to save</span><span id="pct-left">0,00€</span>
-        </div>
-        <div class="pct-divider"></div>
-        <div id="pct-parts"></div>
-        <input type="text" id="pct-name" placeholder="Name (optional)" maxlength="30" autocomplete="off" style="margin-top: 12px" />
-        <div class="debt-add">
-          <button onclick="savePct()">Save</button>
-          <button class="btn-secondary" onclick="addToGoals()">Add to goals</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <details class="savings-dropdown" id="pct-saved" style="margin-top: 0">
-          <summary>Saved</summary>
-          <div id="pct-history"></div>
-        </details>
-
-        <details class="savings-dropdown">
-          <summary>Edit percentages</summary>
-          <div class="savings-content">
-            <p class="backup-info" style="margin: 0">Split of what is left</p>
-            <div class="dashboard-row">
-              <div class="stat-box dashboard-box-small"><label>Savings</label><input type="text" class="pct-input" data-key="savings" inputmode="decimal" /></div>
-              <div class="stat-box dashboard-box-small"><label>WorldETF</label><input type="text" class="pct-input" data-key="etf" inputmode="decimal" /></div>
-              <div class="stat-box dashboard-box-small"><label>Reserves</label><input type="text" class="pct-input" data-key="reserves" inputmode="decimal" /></div>
+      <div class="sec-head"><span>Prozente</span></div>
+      <div class="pstack">
+        <div class="wage">
+          <div class="wrow">
+            <input type="text" inputmode="decimal" id="pct-wage" placeholder="0,00" autocomplete="off" aria-label="Lohn" />
+            <div class="wcur">
+              <button id="cur-EUR" onclick="setPctCur('EUR')" aria-label="Euro">€</button><span>/</span><button id="cur-AUD" onclick="setPctCur('AUD')" aria-label="Australische Dollar">$</button>
             </div>
-            <p class="backup-info" style="margin: 0">Split of savings</p>
-            <div class="dashboard-row">
-              <div class="stat-box dashboard-box-small"><label>Travels</label><input type="text" class="pct-input" data-key="travels" inputmode="decimal" /></div>
-              <div class="stat-box dashboard-box-small"><label>College</label><input type="text" class="pct-input" data-key="college" inputmode="decimal" /></div>
-              <div class="stat-box dashboard-box-small"><label>Car</label><input type="text" class="pct-input" data-key="car" inputmode="decimal" /></div>
-              <div class="stat-box dashboard-box-small"><label>Computer</label><input type="text" class="pct-input" data-key="computer" inputmode="decimal" /></div>
-            </div>
-            <div id="pct-sum-warn" style="color: #c52233; font-size: 12px; font-weight: bold"></div>
           </div>
-        </details>
-      </div>
-    </div>
+          <div id="pct-rate-info"></div>
+        </div>
 
-    <!-- ANSICHT 4: BACKUP -->
-    <div id="backup-view" style="display: none">
-      <h2>Sonstiges</h2>
-      <div class="card">
-        <div class="stat-box" style="min-height: 44px; padding: 6px 10px">
-          <label>Rate: $ per 1 €</label>
-          <input type="text" id="aud-rate" class="rate-input" inputmode="decimal" placeholder="1,63$" />
-          <div id="rate-date" style="font-size: 11px; color: #666; margin-top: 2px"></div>
+        <div class="pcard">
+          <h3>Aufteilung</h3>
+          <div id="pct-rows"></div>
+          <div class="gu" id="pct-free"></div>
+        </div>
+
+        <div class="pbar">
+          <button class="pgo" onclick="savePct()">Speichern</button>
+          <input type="text" id="pct-name" placeholder="Name" maxlength="30" autocomplete="off" />
+          <button class="pgo" onclick="addToGoals()">Zu Zielen hinzufügen</button>
+        </div>
+
+        <div class="xc">
+          <div class="wsel">
+            <button class="wa" onclick="shiftMonth(-1)" aria-label="Vorheriger Monat">‹</button>
+            <select id="in-sel" onchange="pickMonth(this.value)" aria-label="Monat"></select>
+            <button class="wa" onclick="shiftMonth(1)" aria-label="Nächster Monat">›</button>
+          </div>
+          <div class="istats">
+            <div><small>Einnahmen</small><b id="in-total">0,00€</b></div>
+            <div><small>Ausgaben</small><b id="in-spent">0,00€</b></div>
+          </div>
+          <details class="xdet" id="in-det"><summary>Einkommen</summary><div id="in-list"></div></details>
         </div>
       </div>
-      <div class="card">
-        <button onclick="exportBackup()">Download Backup</button>
-        <button class="btn-secondary" onclick="document.getElementById('backup-file').click()">Restore Backup</button>
+
+      <div class="modal" id="share-modal" onclick="if(event.target===this)closeM('share-modal')"><div class="modal-card">
+        <p class="custom-label" id="share-title"></p>
+        <label class="modal-label" for="share-pct">Anteil in %</label>
+        <input type="text" inputmode="decimal" id="share-pct" placeholder="0" autocomplete="off" />
+        <button class="xbtn" onclick="saveShare()">Speichern</button>
+        <button class="soft" onclick="closeM('share-modal')">Abbrechen</button>
+      </div></div>
+
+      <div class="modal" id="in-modal" onclick="if(event.target===this)closeM('in-modal')"><div class="modal-card">
+        <p class="custom-label">Einkommen bearbeiten</p>
+        <label class="modal-label" for="in-name">Name</label>
+        <input type="text" id="in-name" placeholder="Name" maxlength="30" autocomplete="off" />
+        <label class="modal-label" for="in-date">Datum</label>
+        <input type="date" id="in-date" />
+        <div id="in-split"></div>
+        <button class="xbtn" onclick="saveIncome()">Speichern</button>
+        <button class="soft" onclick="closeM('in-modal')">Abbrechen</button>
+      </div></div>
+    </div>
+
+    <!-- ANSICHT 4: SONSTIGES -->
+    <div id="backup-view" class="dm" style="display: none">
+      <div class="dh">
+        <label class="avatar"><input type="file" accept="image/*" onchange="setAvatar(this)" /></label>
+        <h1>Hey Silas!</h1>
+      </div>
+      <div class="sec-head"><span>Sonstiges</span></div>
+      <div class="xc">
+        <div class="xh"><h3>Wechselkurs</h3><div class="xwk" id="rate-date"></div></div>
+        <label class="ratebox"><span>1 € =</span><input type="text" id="aud-rate" class="rate-input" inputmode="decimal" placeholder="1,63$" /></label>
+      </div>
+      <div class="xc">
+        <div class="xh"><h3>Backup</h3><div class="xwk" id="backup-info"></div></div>
+        <button class="xbtn" style="margin-top: 14px" onclick="exportBackup()">Backup herunterladen</button>
+        <button class="soft" onclick="document.getElementById('backup-file').click()">Backup wiederherstellen</button>
         <input type="file" id="backup-file" accept=".json,application/json" style="display: none" />
-        <p class="backup-info" id="backup-info"></p>
-      </div>
-    </div>
-
-    <!-- FENSTER: WOCHE ABZIEHEN -->
-    <div class="modal" id="sub-modal">
-      <div class="modal-card">
-        <p class="custom-label" id="sub-title">Subtract</p>
-        <input type="text" id="sub-name" placeholder="Name (optional)" maxlength="30" autocomplete="off" />
-        <div class="debt-add">
-          <select id="sub-cur" class="pos-cat" aria-label="Currency">
-            <option value="EUR">€</option>
-            <option value="AUD">$</option>
-          </select>
-          <input type="text" inputmode="decimal" id="sub-amount" placeholder="Amount" autocomplete="off" />
-        </div>
-        <button onclick="addSub()">Subtract</button>
-        <div id="sub-list"></div>
-        <div class="sum-total">
-          <span class="sum-label">Total subtracted</span><span id="sub-total" style="color: #c52233">0,00€</span>
-        </div>
-        <button class="btn-secondary" style="margin-top: 12px" onclick="closeSubDialog()">Close</button>
       </div>
     </div>
 
@@ -659,20 +542,6 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
       </div>
     </div>
 
-    <!-- FENSTER: LISTE ERSTELLEN / BEARBEITEN -->
-    <div class="modal" id="list-modal">
-      <div class="modal-card">
-        <p class="custom-label" id="list-modal-title">Add List</p>
-        <label class="modal-label" for="list-name">Name</label>
-        <input type="text" id="list-name" placeholder="List name" maxlength="30" autocomplete="off" />
-        <label class="modal-label" for="list-month">Month</label>
-        <input type="month" id="list-month" />
-        <button id="list-save" onclick="saveList()">Create</button>
-        <button class="btn-danger" id="list-delete" onclick="deleteList()">Delete</button>
-        <button class="btn-secondary" onclick="closeListDialog()">Cancel</button>
-      </div>
-    </div>
-
     <script>
       const $ = (id) => document.getElementById(id);
 
@@ -698,9 +567,6 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
       };
       const VIEWS = [
         "dashboard-view",
-        "main-view",
-        "lists-view",
-        "list-detail-view",
         "percentages-view",
         "backup-view",
         "savings-view",
@@ -821,10 +687,6 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
       }
 
       // --- 3. STATE & INITIALISIERUNG ---
-      let transactions =
-        JSON.parse(localStorage.getItem("my_transactions")) || [];
-      let historyStack = [],
-        redoStack = [];
       let lastDay = localDate();
 
       // Wochen: { "YYYY-MM-DD" (Montag): { start: EUR, subs: [ {id, name, eur, aud?, date} ] } }
@@ -839,7 +701,7 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
       let weeks = loadWeeks();
       let weekOffset = 0; // -1 = last week, 0 = this week, 1 = next week
 
-      // Gespeicherte Percentages-Berechnungen (neueste zuerst)
+      // Gespeicherte Einkommen aus der Prozente-Seite (neueste zuerst)
       function loadPctHistory() {
         try {
           const h = JSON.parse(localStorage.getItem("pct_history"));
@@ -1005,9 +867,6 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
       });
       renderGoals();
 
-      $("date").value = lastDay;
-      $("month-filter").value = lastDay.slice(0, 7);
-      $("lists-month-filter").value = lastDay.slice(0, 7);
 
       function bindDashInput(input) {
         if (input.dataset.bound) return;
@@ -1065,22 +924,10 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
         (e) => e.key === "Enter" && e.target.blur(),
       );
 
-      $("monthly-salary").addEventListener("focus", () => {
-        const i = $("monthly-salary");
-        i.value = editStr(i.value);
-        i.style.color = "#000000";
-      });
-      $("monthly-salary").addEventListener("blur", saveMonthlySalary);
-      $("monthly-salary").addEventListener(
-        "keydown",
-        (e) => e.key === "Enter" && e.target.blur(),
-      );
-
       // Datum wechselt um Mitternacht (auch wenn die App im Hintergrund war)
       function checkNewDay() {
         const now = localDate();
         if (now === lastDay) return;
-        if ($("date").value === lastDay) $("date").value = now;
         lastDay = now;
         renderDashboard(); // neue Woche ab Montag
       }
@@ -1093,24 +940,13 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
           navigator.storage.persist();
       } catch (e) {}
 
-      loadMonthlySalary();
       migrateAud();
       migrateWeek();
       migrateWeeks();
       loadDashboardData();
+      migrateShares();
       renderBackupInfo();
-      updateUI();
       showView("dashboard-view");
-
-      // --- 4. SPEICHER-FUNKTIONEN ---
-      function saveState() {
-        historyStack.push(JSON.stringify(transactions));
-        redoStack = [];
-      }
-      function saveAndRefresh() {
-        localStorage.setItem("my_transactions", JSON.stringify(transactions));
-        updateUI();
-      }
 
       // --- 5. DASHBOARD ---
       function dashIds() {
@@ -1208,8 +1044,8 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
   $("aud-rate").value = String(Math.round(getRate() * 10000) / 10000).replace(".", ",") + "$";
   $("aud-rate").style.color = GREY;
   const rd = localStorage.getItem("aud_rate_date");
-  $("rate-date").innerText = rd ? "Last changed: " + fmtDate(rd)
-    : localStorage.getItem("aud_rate") ? "Last changed: unknown" : "Default rate, not changed yet";
+  $("rate-date").innerText = rd ? "Geändert am " + fmtDate(rd)
+    : localStorage.getItem("aud_rate") ? "Änderungsdatum unbekannt" : "Standardkurs";
   renderGoals();
   const totalSavings = stored("dash-bank-savings") + storedEur("dash-cash-savings");
   const totalReserves = stored("res-comdirect") + stored("res-revolut") + storedEur("res-commonwealth");
@@ -1426,87 +1262,7 @@ function saveEx() {
   setEx(a); closeM("xe-modal"); selMonday = monOfStr(d); renderExpenses();
 }
 
-      // --- 5b. WOCHE: ABZÜGE (Popup, für die angezeigte Woche oder eine Woche aus Lists) ---
-      let subWeekKey = null;
-      $("sub-cur").value = localStorage.getItem("sub_cur") || "EUR";
-      $("sub-cur").addEventListener("change", () =>
-        localStorage.setItem("sub_cur", $("sub-cur").value),
-      );
-      function openSubDialog(key) {
-        subWeekKey = key || viewedWeekKey();
-        $("sub-title").innerText = "Subtract · " + weekRange(subWeekKey);
-        $("sub-cur").value = localStorage.getItem("sub_cur") || "EUR";
-        renderSubs();
-        $("sub-modal").style.display = "flex";
-      }
-      function closeSubDialog() {
-        $("sub-modal").style.display = "none";
-        renderLists();
-      }
-      function commitWeeks() {
-        if (!weekHasData(getWeek(subWeekKey))) delete weeks[subWeekKey];
-        saveWeeks();
-        renderDashboard();
-        renderSubs();
-        renderLists();
-      }
-      function addSub() {
-        const entered = Math.abs(parseNum($("sub-amount").value));
-        if (isNaN(entered) || entered === 0) {
-          alert("Please enter a valid Amount");
-          return;
-        }
-        const s = {
-          id: Date.now(),
-          name: $("sub-name").value.trim() || "Spent",
-          date: localDate(),
-        };
-        if ($("sub-cur").value === "AUD") {
-          s.aud = Math.round(entered * 100) / 100;
-          s.eur = roundHalf(s.aud / getRate());
-        } else {
-          s.eur = Math.round(entered * 100) / 100;
-        }
-        ensureWeek(subWeekKey).subs.unshift(s);
-        $("sub-name").value = "";
-        $("sub-amount").value = "";
-        commitWeeks();
-      }
-      function deleteSub(id) {
-        if (!confirm("Do you really want to remove this subtraction?")) return;
-        const w = ensureWeek(subWeekKey);
-        w.subs = w.subs.filter((s) => s.id !== id);
-        commitWeeks();
-      }
-      function renderSubs() {
-        const w = getWeek(subWeekKey);
-        $("sub-list").innerHTML = w.subs.length
-          ? w.subs
-              .map(
-                (s) => `
-  <div class="pos-row">
-    <span class="pos-name">${esc(s.name)}<small class="pos-aud">${fmtDate(s.date)}</small></span>
-    <span class="pos-amount" style="color: ${RED}">${fmt(-s.eur)}${s.aud != null ? `<small class="pos-aud">${fmtAud(s.aud)}</small>` : ""}</span>
-    <button class="btn-delete" onclick="deleteSub(${s.id})">X</button>
-  </div>`,
-              )
-              .join("")
-          : '<p class="list-empty">No subtractions yet</p>';
-        $("sub-total").innerText = fmt(-weekSpent(w));
-      }
-      $("sub-name").addEventListener(
-        "keydown",
-        (e) => e.key === "Enter" && $("sub-amount").focus(),
-      );
-      $("sub-amount").addEventListener(
-        "keydown",
-        (e) => e.key === "Enter" && addSub(),
-      );
-      $("sub-modal").addEventListener("click", (e) => {
-        if (e.target === $("sub-modal")) closeSubDialog();
-      });
-
-      // --- 6. BACKUP (sichert den kompletten localStorage, also auch Lists) ---
+      // --- 6. BACKUP (sichert den kompletten localStorage) ---
       function exportBackup() {
         localStorage.setItem("last_backup", localDate());
         const data = {};
@@ -1560,7 +1316,7 @@ function saveEx() {
         const last = localStorage.getItem("last_backup");
         const el = $("backup-info");
         if (!last) {
-          el.innerText = "No backup yet";
+          el.innerText = "Noch kein Backup";
           el.style.color = RED;
           return;
         }
@@ -1568,44 +1324,8 @@ function saveEx() {
           (new Date(localDate()) - new Date(last)) / 86400000,
         );
         const [y, m, d] = last.split("-");
-        el.innerText = `Last backup: ${d}.${m}.${y}`;
+        el.innerText = `Letztes Backup: ${d}.${m}.${y}`;
         el.style.color = days > 30 ? RED : GREY;
-      }
-
-      // --- 7. GEHALT ---
-      function applySalaryDisplay(num) {
-        const input = $("monthly-salary");
-        if (num === "" || isNaN(num)) {
-          input.value = "";
-          input.style.color = GREEN;
-        } else {
-          input.value = fmt(num);
-          input.style.color = colorFor(num);
-        }
-      }
-      function saveMonthlySalary() {
-        const month = $("month-filter").value;
-        const val = cleanNumber($("monthly-salary").value);
-        if (month) {
-          if (val !== "") localStorage.setItem(`salary_${month}`, val);
-          else localStorage.removeItem(`salary_${month}`);
-        }
-        applySalaryDisplay(val === "" ? "" : parseFloat(val));
-        updateUI();
-      }
-      function loadMonthlySalary() {
-        const saved = localStorage.getItem(`salary_${$("month-filter").value}`);
-        applySalaryDisplay(saved === null ? "" : parseFloat(saved));
-        checkDynamicLabel();
-      }
-      function checkDynamicLabel() {
-        const month = $("month-filter").value;
-        $("dynamic-label").innerText =
-          month && month >= "2026-11" ? "Tips" : "Plasma";
-      }
-      function onMonthChange() {
-        loadMonthlySalary();
-        updateUI();
       }
 
       // --- 8. NAVIGATION & MENÜ ---
@@ -1617,21 +1337,19 @@ function saveEx() {
         VIEWS.forEach(
           (v) => ($(v).style.display = v === id ? "block" : "none"),
         );
-        const menuId = id === "list-detail-view" ? "lists-view" : id;
         document
           .querySelectorAll("#menu button")
           .forEach((b) =>
-            b.classList.toggle("active", b.dataset.view === menuId),
+            b.classList.toggle("active", b.dataset.view === id),
           );
         $("menu").style.display = "none";
         window.scrollTo(0, 0);
-        if (id === "main-view") checkDynamicLabel();
         if (id === "dashboard-view") renderDashboard();
                 if (id === "savings-view") { renderAvatar(); renderSavings(); }
-        if (id === "lists-view") renderLists();
         if (id === "percentages-view") {
+          renderAvatar();
           renderPercentages();
-          renderPctHistory();
+          renderIncome();
         }
         if (id === "backup-view") { renderBackupInfo(); renderDashboard(); }
       }
@@ -1639,107 +1357,6 @@ function saveEx() {
         if (!e.target.closest("#menu, #menu-btn"))
           $("menu").style.display = "none";
       });
-
-      // --- 10. TRANSAKTIONEN ---
-      function addTransaction() {
-        const desc = $("desc").value;
-        const amount = parseFloat($("amount").value);
-        const date = $("date").value;
-        if (!desc || isNaN(amount) || !date) {
-          alert("Please enter a valid Description and Amount");
-          return;
-        }
-        saveState();
-        transactions.push({ id: Date.now(), desc, amount, date });
-        $("month-filter").value = date.slice(0, 7);
-        loadMonthlySalary();
-        saveAndRefresh();
-        $("desc").value = "";
-        $("amount").value = "";
-        $("date").value = localDate();
-        lastDay = localDate();
-      }
-      function deleteTransaction(id) {
-        if (!confirm("Do you really want to remove this transaction?")) return;
-        saveState();
-        transactions = transactions.filter((t) => t.id !== id);
-        saveAndRefresh();
-      }
-      function updateTransactionDate(id, newDate) {
-        if (!newDate) return;
-        saveState();
-        const t = transactions.find((t) => t.id === id);
-        if (t) {
-          t.date = newDate;
-          saveAndRefresh();
-        }
-      }
-
-      // --- 11. UNDO / REDO ---
-      function undo() {
-        if (historyStack.length === 0) return;
-        redoStack.push(JSON.stringify(transactions));
-        transactions = JSON.parse(historyStack.pop());
-        saveAndRefresh();
-      }
-      function redo() {
-        if (redoStack.length === 0) return;
-        historyStack.push(JSON.stringify(transactions));
-        transactions = JSON.parse(redoStack.pop());
-        saveAndRefresh();
-      }
-
-      // --- 12. UI & SUMMEN ---
-      function updateUI() {
-        const tbody = $("transaction-list");
-        const selectedMonth = $("month-filter").value;
-        checkDynamicLabel();
-        tbody.innerHTML = "";
-        let monthBalance = 0,
-          cashTotal = 0,
-          secondaryTotal = 0,
-          totalExpenses = 0,
-          totalIncome = 0;
-
-        const savedSalary = parseFloat(
-          localStorage.getItem(`salary_${selectedMonth}`),
-        );
-        if (!isNaN(savedSalary)) totalIncome += savedSalary;
-
-        const secondaryKeyword = selectedMonth >= "2026-11" ? "tips" : "plasma";
-        transactions.sort((a, b) => new Date(b.date) - new Date(a.date));
-
-        transactions.forEach((t) => {
-          if (selectedMonth && t.date.slice(0, 7) !== selectedMonth) return;
-          monthBalance += t.amount;
-          if (t.amount < 0) totalExpenses += Math.abs(t.amount);
-          else totalIncome += t.amount;
-
-          const descLower = t.desc.toLowerCase();
-          if (descLower.includes("cash") && t.amount > 0) cashTotal += t.amount;
-          if (descLower.includes(secondaryKeyword) && t.amount > 0)
-            secondaryTotal += t.amount;
-
-          const row = document.createElement("tr");
-          row.innerHTML = `
-      <td><input type="date" value="${t.date}" onchange="updateTransactionDate(${t.id}, this.value)"></td>
-      <td>${esc(t.desc)}</td>
-      <td style="color: ${colorFor(t.amount)}; font-weight: bold;">${fmt(t.amount)}</td>
-      <td><button class="btn-delete" onclick="deleteTransaction(${t.id})">X</button></td>`;
-          tbody.appendChild(row);
-        });
-
-        $("total").innerText = fmt(monthBalance);
-        $("total").style.color = colorFor(monthBalance);
-        $("cash-total").innerText = fmt(cashTotal);
-        $("plasma-total").innerText = fmt(secondaryTotal);
-        $("cash-plasma-sum").innerText = fmt(cashTotal + secondaryTotal);
-        $("total-expenses").innerText = fmt(totalExpenses);
-        $("total-income").innerText = fmt(totalIncome);
-        const net = totalIncome - totalExpenses;
-        $("net-total").innerText = fmt(net);
-        $("net-total").style.color = colorFor(net);
-      }
 
       // --- 13. DEBT (reine Notizliste, rechnet nirgends ins Dashboard ein) ---
       const DEBT_TYPES = [
@@ -1830,301 +1447,13 @@ function saveEx() {
       }
       renderDebts();
 
-      // --- 14. LISTS (Listen mit Positionen, D = daily, G = general) ---
-      // Reihenfolge = Reihenfolge im lists-Array (oben = vorne).
-      // Jede Liste hat einen Monat ("YYYY-MM"). Alte Listen ohne Monat
-      // bekommen den Monat, in dem sie erstellt wurden (steckt in der id).
-      // Positionen: amount = EUR-Wert; bei $ zusätzlich aud = eingegebener $-Betrag.
-      function listTime(l) {
-        return parseInt(String(l.id).slice(1)) || 0;
-      }
-      function loadLists() {
-        try {
-          const l = JSON.parse(localStorage.getItem("lists"));
-          if (!Array.isArray(l)) return [];
-          l.forEach((x) => {
-            if (!x.month)
-              x.month = localDate(new Date(listTime(x) || Date.now())).slice(
-                0,
-                7,
-              );
-          });
-          // Einmalig: bisherige Listen nach Erstelldatum sortieren (neueste oben)
-          if (!localStorage.getItem("lists_sorted")) {
-            l.sort((a, b) => listTime(b) - listTime(a));
-            localStorage.setItem("lists", JSON.stringify(l));
-            localStorage.setItem("lists_sorted", "1");
-          }
-          return l;
-        } catch (e) {
-          return [];
-        }
-      }
-      let lists = loadLists();
-      let currentListId = null,
-        editingListId = null;
+      // --- 14. PROZENTE (Lohn auf die Ziele verteilen, Einkommen speichern) ---
+      // Jedes Ziel hat einen Anteil "pct" am Lohn. Beträge sind auf .00/.50 gerundet.
+      let shareId = null, incomeId = null, selMonth = null;
+      const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+      const GLOBE = `<svg viewBox="0 0 48 48" fill="none" stroke="#5c1f2e" stroke-width="2" aria-hidden="true"><circle cx="24" cy="24" r="21"/><ellipse cx="24" cy="24" rx="9" ry="21"/><path d="M3 24h42M7 13h34M7 35h34"/></svg>`;
 
-      // Währungsauswahl für neue Positionen (wird gemerkt)
-      $("pos-cur").value = localStorage.getItem("pos_cur") || "EUR";
-      $("pos-cur").addEventListener("change", () =>
-        localStorage.setItem("pos_cur", $("pos-cur").value),
-      );
-
-      function saveLists() {
-        localStorage.setItem("lists", JSON.stringify(lists));
-      }
-      function listSums(l) {
-        let d = 0,
-          g = 0;
-        l.positions.forEach((p) => {
-          if (p.cat === "D") d += p.amount;
-          else g += p.amount;
-        });
-        return { d, g, total: d + g };
-      }
-
-      // Übersicht: nur der gewählte Monat, in gespeicherter Reihenfolge
-      function renderLists() {
-        const m = $("lists-month-filter").value || localDate().slice(0, 7);
-        const items = lists.filter((l) => l.month === m);
-        let d = 0,
-          g = 0;
-        items.forEach((l) => {
-          const s = listSums(l);
-          d += s.d;
-          g += s.g;
-        });
-        $("ms-d").innerText = fmt(d);
-        $("ms-g").innerText = fmt(g);
-        $("ms-total").innerText = fmt(d + g);
-        $("lists-container").innerHTML = items.length
-          ? items
-              .map(
-                (l) => `
-  <div class="list-row" data-id="${l.id}">
-    <span class="drag-handle" aria-label="Drag to reorder">≡</span>
-    <button class="list-item" onclick="openList('${l.id}')">
-      <span class="li-name">${esc(l.name)}</span>
-      <span class="li-sum">${fmt(listSums(l).total)} ›</span>
-    </button>
-  </div>`,
-              )
-              .join("")
-          : '<p class="list-empty">No lists in this month</p>';
-        renderWeeksList(m);
-      }
-
-      // Wochen eines Monats (Monat des Montags), nicht in den Summen enthalten
-      function renderWeeksList(m) {
-        const cur = mondayOf();
-        const keys = Object.keys(weeks)
-          .filter((k) => k.slice(0, 7) === m && weekHasData(getWeek(k)))
-          .sort()
-          .reverse();
-        $("weeks-card").style.display = keys.length ? "block" : "none";
-        $("weeks-container").innerHTML = keys
-          .map((k) => {
-            const w = getWeek(k);
-            return `
-  <div class="list-row">
-    <button class="list-item" onclick="openSubDialog('${k}')">
-      <span class="li-name">${weekRange(k)}<small class="pos-aud">Start ${fmt(w.start)}${k > cur ? " · planned" : ""}</small></span>
-      <span class="li-sum">${fmt(-weekSpent(w))} ›</span>
-    </button>
-  </div>`;
-          })
-          .join("");
-      }
-
-      // Drag & Drop (Touch + Maus) über den ≡-Griff
-      let drag = null;
-      const listBox = $("lists-container");
-      function clearDropMarks() {
-        listBox
-          .querySelectorAll(".drop-above, .drop-below")
-          .forEach((r) => r.classList.remove("drop-above", "drop-below"));
-      }
-      listBox.addEventListener("pointerdown", (e) => {
-        const h = e.target.closest(".drag-handle");
-        if (!h) return;
-        e.preventDefault();
-        const row = h.closest(".list-row");
-        h.setPointerCapture(e.pointerId);
-        row.classList.add("dragging");
-        drag = { row, startY: e.clientY, before: null };
-      });
-      listBox.addEventListener("pointermove", (e) => {
-        if (!drag) return;
-        drag.row.style.transform = `translateY(${e.clientY - drag.startY}px)`;
-        const others = [...listBox.querySelectorAll(".list-row")].filter(
-          (r) => r !== drag.row,
-        );
-        clearDropMarks();
-        if (!others.length) return;
-        const after = others.find((r) => {
-          const b = r.getBoundingClientRect();
-          return e.clientY < b.top + b.height / 2;
-        });
-        drag.before = after || null;
-        (after || others[others.length - 1]).classList.add(
-          after ? "drop-above" : "drop-below",
-        );
-      });
-      function endDrag(e, cancel) {
-        if (!drag) return;
-        const { row, before } = drag;
-        drag = null;
-        row.classList.remove("dragging");
-        row.style.transform = "";
-        clearDropMarks();
-        if (!cancel) {
-          if (before) listBox.insertBefore(row, before);
-          else listBox.appendChild(row);
-          const ids = [...listBox.querySelectorAll(".list-row")].map(
-            (r) => r.dataset.id,
-          );
-          const m = $("lists-month-filter").value || localDate().slice(0, 7);
-          const idxs = [];
-          lists.forEach((l, i) => l.month === m && idxs.push(i));
-          const byId = Object.fromEntries(lists.map((l) => [l.id, l]));
-          ids.forEach((id, k) => (lists[idxs[k]] = byId[id]));
-          saveLists();
-        }
-        renderLists();
-      }
-      listBox.addEventListener("pointerup", (e) => endDrag(e, false));
-      listBox.addEventListener("pointercancel", (e) => endDrag(e, true));
-
-      // Liste erstellen / bearbeiten / löschen
-      function openListDialog(id) {
-        editingListId = id || null;
-        const l = lists.find((l) => l.id === id);
-        $("list-modal-title").innerText = l ? "Edit List" : "Add List";
-        $("list-save").innerText = l ? "Save" : "Create";
-        $("list-name").value = l ? l.name : "";
-        $("list-month").value = l
-          ? l.month
-          : $("lists-month-filter").value || localDate().slice(0, 7);
-        $("list-delete").style.display = l ? "block" : "none";
-        $("list-modal").style.display = "flex";
-        $("list-name").focus();
-      }
-      function closeListDialog() {
-        $("list-modal").style.display = "none";
-      }
-      function saveList() {
-        const name = $("list-name").value.trim();
-        if (!name) {
-          alert("Please enter a name");
-          return;
-        }
-        const month = $("list-month").value || localDate().slice(0, 7);
-        const l = lists.find((l) => l.id === editingListId);
-        if (l) {
-          l.name = name;
-          l.month = month;
-        } else lists.unshift({ id: "l" + Date.now(), name, month, positions: [] });
-        $("lists-month-filter").value = month;
-        saveLists();
-        closeListDialog();
-        if (l) renderListDetail();
-        else renderLists();
-      }
-      function deleteList() {
-        const l = lists.find((l) => l.id === editingListId);
-        if (!l || !confirm(`Remove "${l.name}" and all its positions?`)) return;
-        lists = lists.filter((x) => x !== l);
-        saveLists();
-        closeListDialog();
-        currentListId = null;
-        showView("lists-view");
-      }
-      $("list-name").addEventListener(
-        "keydown",
-        (e) => e.key === "Enter" && saveList(),
-      );
-      $("list-modal").addEventListener("click", (e) => {
-        if (e.target === $("list-modal")) closeListDialog();
-      });
-
-      // Einzelne Liste
-      function openList(id) {
-        currentListId = id;
-        showView("list-detail-view");
-        renderListDetail();
-      }
-      function renderListDetail() {
-        const l = lists.find((l) => l.id === currentListId);
-        if (!l) return;
-        $("list-title").innerText = l.name;
-        $("positions-container").innerHTML = l.positions
-          .map(
-            (p) => `
-  <div class="pos-row">
-    <select class="pos-cat" onchange="setPositionCat(${p.id}, this.value)" aria-label="Category">
-      <option value="D"${p.cat === "D" ? " selected" : ""}>D</option>
-      <option value="G"${p.cat === "G" ? " selected" : ""}>G</option>
-    </select>
-    <span class="pos-name">${esc(p.name)}</span>
-    <span class="pos-amount">${fmt(p.amount)}${p.aud != null ? `<small class="pos-aud">${fmtAud(p.aud)}</small>` : ""}</span>
-    <button class="btn-delete" onclick="deletePosition(${p.id})">X</button>
-  </div>`,
-          )
-          .join("");
-        const s = listSums(l);
-        $("sum-d").innerText = fmt(s.d);
-        $("sum-g").innerText = fmt(s.g);
-        $("sum-total").innerText = fmt(s.total);
-      }
-      function addPosition() {
-        const l = lists.find((l) => l.id === currentListId);
-        if (!l) return;
-        const name = $("pos-name").value.trim();
-        const entered = Math.abs(parseNum($("pos-amount").value));
-        if (!name || isNaN(entered) || entered === 0) {
-          alert("Please enter a valid Name and Amount");
-          return;
-        }
-        const pos = { id: Date.now(), cat: $("pos-cat").value, name };
-        if ($("pos-cur").value === "AUD") {
-          pos.aud = Math.round(entered * 100) / 100;
-          pos.amount = roundHalf(pos.aud / getRate());
-        } else {
-          pos.amount = Math.round(entered * 100) / 100;
-        }
-        l.positions.push(pos);
-        $("pos-name").value = "";
-        $("pos-amount").value = "";
-        saveLists();
-        renderListDetail();
-      }
-      function setPositionCat(id, cat) {
-        const l = lists.find((l) => l.id === currentListId);
-        const p = l && l.positions.find((p) => p.id === id);
-        if (!p) return;
-        p.cat = cat;
-        saveLists();
-        renderListDetail();
-      }
-      function deletePosition(id) {
-        const l = lists.find((l) => l.id === currentListId);
-        if (!l || !confirm("Do you really want to remove this position?"))
-          return;
-        l.positions = l.positions.filter((p) => p.id !== id);
-        saveLists();
-        renderListDetail();
-      }
-      $("pos-name").addEventListener(
-        "keydown",
-        (e) => e.key === "Enter" && $("pos-amount").focus(),
-      );
-      $("pos-amount").addEventListener(
-        "keydown",
-        (e) => e.key === "Enter" && addPosition(),
-      );
-
-      // --- 15. PERCENTAGES (Lohn -> geplante Woche abziehen -> Aufteilung) ---
-      // Alle Beträge sind auf .00/.50 gerundet und ergeben zusammen genau den Rest.
+      // Alte Einstellungen der Percentages-Seite (nur noch für die einmalige Übernahme)
       function getPct() {
         let s = {};
         try {
@@ -2136,6 +1465,25 @@ function saveEx() {
           out[k] = isFinite(v) && v >= 0 ? v : PCT_DEFAULTS[k];
         });
         return out;
+      }
+      // Einmalig: bisherige Prozente auf die passenden Ziele übertragen
+      function migrateShares() {
+        if (localStorage.getItem("goal_pct_done")) return;
+        const p = getPct(), of = (k) => round2((p.savings * p[k]) / 100);
+        [
+          [of("travels"), ["travels"], ["travels", "travel", "reisen"]],
+          [of("college"), ["studies"], ["college", "uni", "studium"]],
+          [of("car"), ["car"], ["car", "auto"]],
+          [of("computer"), [], ["computer", "pc", "laptop"]],
+          [p.etf, [], ["worldetf", "world etf", "etf"]],
+          [p.reserves, [], ["reserves", "reserven", "rücklagen"]],
+        ].forEach(([share, ids, names]) => {
+          const free = goals.filter((g) => g.pct === undefined);
+          const g = free.find((g) => names.includes(g.name.trim().toLowerCase())) || free.find((g) => ids.includes(g.id));
+          if (g) g.pct = share;
+        });
+        saveGoals();
+        localStorage.setItem("goal_pct_done", "1");
       }
       // Verteilt "units" (ganze Halb-Euro-Einheiten) nach Prozent, Rest nach größtem Nachkommaanteil
       function allocate(units, pcts) {
@@ -2150,186 +1498,199 @@ function saveEx() {
         for (let k = 0; k < rest; k++) out[order[k % order.length].i]++;
         return out;
       }
+      function pctCur() {
+        return localStorage.getItem("pct_cur") || "AUD";
+      }
+      function setPctCur(c) {
+        localStorage.setItem("pct_cur", c);
+        renderPercentages();
+      }
       function computePct() {
         const raw = parseNum($("pct-wage").value);
         const wage = isNaN(raw) ? 0 : Math.abs(raw);
-        const cur = $("pct-cur").value;
+        const cur = pctCur();
         const wageEur = cur === "AUD" ? roundHalf(wage / getRate()) : roundHalf(wage);
-        const plan = getWeek(addDays(mondayOf(), 7)).start;
-        const left = wage > 0 ? roundHalf(wageEur - plan) : 0;
-        const pct = getPct();
-        const units = left > 0 ? Math.round(left * 2) : 0;
-        const m = allocate(units, [pct.savings, pct.etf, pct.reserves]);
-        const s = allocate(m[0], [pct.travels, pct.college, pct.car, pct.computer]);
-        const parts = {
-          savings: m[0] / 2,
-          etf: m[1] / 2,
-          reserves: m[2] / 2,
-          travels: s[0] / 2,
-          college: s[1] / 2,
-          car: s[2] / 2,
-          computer: s[3] / 2,
-        };
-        return { wage, cur, wageEur, plan, left, pct, parts };
-      }
-      function partsHtml(parts, pct) {
-        const line = (label, val, sub) =>
-          `<div class="pct-line${sub ? " pct-sub" : ""}"><span>${label}</span><span>${fmt(val)}</span></div>`;
-        return (
-          line(`Savings (${pctStr(pct.savings)}%)`, parts.savings) +
-          line(`Travels (${pctStr(pct.travels)}%)`, parts.travels, true) +
-          line(`College (${pctStr(pct.college)}%)`, parts.college, true) +
-          line(`Car (${pctStr(pct.car)}%)`, parts.car, true) +
-          line(`Computer (${pctStr(pct.computer)}%)`, parts.computer, true) +
-          line(`WorldETF (${pctStr(pct.etf)}%)`, parts.etf) +
-          line(`Reserves (${pctStr(pct.reserves)}%)`, parts.reserves)
-        );
-      }
-      function renderPctInputs() {
-        const p = getPct();
-        document.querySelectorAll(".pct-input").forEach((inp) => {
-          if (document.activeElement === inp) return;
-          inp.value = pctStr(p[inp.dataset.key]) + "%";
-        });
-        const main = round2(p.savings + p.etf + p.reserves);
-        const sub = round2(p.travels + p.college + p.car + p.computer);
-        const warn = [];
-        if (main !== 100)
-          warn.push(`Savings + WorldETF + Reserves = ${pctStr(main)}% (should be 100%)`);
-        if (sub !== 100)
-          warn.push(`Travels + College + Car + Computer = ${pctStr(sub)}% (should be 100%)`);
-        $("pct-sum-warn").innerHTML = warn.join("<br>");
+        const pcts = goals.map((g) => g.pct || 0);
+        const total = round2(pcts.reduce((a, b) => a + b, 0));
+        const units = Math.round((wageEur * 2 * total) / 100);
+        const amounts = allocate(units, pcts);
+        const split = goals.map((g, i) => ({ id: g.id, name: g.name, pct: pcts[i], eur: amounts[i] / 2 }));
+        return { wage, cur, wageEur, total, split };
       }
       function renderPercentages() {
-        const c = computePct();
-        const nextKey = addDays(mondayOf(), 7);
+        const c = computePct(), box = $("pct-rows"), top = box.scrollTop;
+        ["EUR", "AUD"].forEach((k) => $("cur-" + k).classList.toggle("on", c.cur === k));
         $("pct-rate-info").innerText =
-          c.cur === "AUD" ? `1 € = ${pctStr(getRate())}$` : "";
-        $("pct-wage-eur").innerText = fmt(c.wageEur);
-        $("pct-plan-label").innerText = `Planned week (${weekRange(nextKey)})`;
-        $("pct-plan").innerText = fmt(-c.plan);
-        $("pct-warn").innerText =
-          c.wage > 0 && c.plan > c.wageEur
-            ? "Planned week is bigger than your wage"
-            : "";
-        $("pct-left").innerText = fmt(c.left);
-        $("pct-left").style.color = c.wage > 0 ? colorFor(c.left) : GREY;
-        $("pct-parts").innerHTML = partsHtml(c.parts, c.pct);
-        renderPctInputs();
+          c.cur === "AUD" ? (c.wage > 0 ? `= ${fmt(c.wageEur)} · ` : "") + `1 € = ${pctStr(getRate())}$` : "";
+        box.innerHTML = goals.length
+          ? goals.map((g, i) => `
+  <button class="prow" onclick="openShare('${g.id}')">
+    <span class="pimg"${g.img ? ` style="background-image:url('${g.img}')"` : ""}>${g.img ? "" : GLOBE}</span>
+    <span class="pname"><span>${esc(g.name)}</span><small>${pctStr(c.split[i].pct)}%</small></span>
+    <span class="pamt">${fmt(c.split[i].eur)}</span>
+  </button>`).join("")
+          : '<p class="list-empty">Noch keine Ziele. Lege sie unter Ersparnisse an.</p>';
+        box.scrollTop = top;
+        $("pct-free").innerText = !goals.length ? ""
+          : c.total > 100 ? `${pctStr(c.total)}% verteilt, das sind mehr als 100%`
+          : c.total < 100 ? `${pctStr(round2(100 - c.total))}% noch nicht verteilt` : "";
       }
-      function renderPctHistory() {
-        $("pct-history").innerHTML = pctHistory.length
-          ? pctHistory
-              .map(
-                (h) => `
-<details class="saved-entry">
-  <summary><span>${esc(h.name || "Saved")}<small class="pos-aud">${fmtDate(h.date)}</small></span><span>${fmt(h.left)}</span></summary>
-  <div class="pct-line"><span>Wage</span><span>${h.cur === "AUD" ? fmtAud(h.wage) : fmt(h.wage)}</span></div>
-  ${h.cur === "AUD" ? `<div class="pct-line"><span>In € (${pctStr(h.rate)}$ per 1 €)</span><span>${fmt(h.wageEur)}</span></div>` : ""}
-  <div class="pct-line"><span>Planned week</span><span style="color: ${RED}">${fmt(-h.plan)}</span></div>
-  <div class="pct-line"><span>Left to save</span><span>${fmt(h.left)}</span></div>
-  <div class="pct-divider"></div>
-  ${partsHtml(h.parts, h.pct)}
-  <button class="btn-delete" style="margin-top: 8px" onclick="deletePct(${h.id})">Delete</button>
-</details>`,
-              )
-              .join("")
-          : '<p class="list-empty">Nothing saved yet</p>';
+      function openShare(id) {
+        const g = goals.find((g) => g.id === id);
+        if (!g) return;
+        shareId = id;
+        $("share-title").innerText = g.name;
+        $("share-pct").value = g.pct ? pctStr(g.pct) : "";
+        $("share-modal").style.display = "flex";
+        $("share-pct").focus();
+      }
+      function saveShare() {
+        const g = goals.find((g) => g.id === shareId), n = parseNum($("share-pct").value);
+        if (g) {
+          g.pct = isNaN(n) ? 0 : Math.min(100, Math.max(0, round2(n)));
+          saveGoals();
+        }
+        closeM("share-modal");
+        renderPercentages();
+      }
+      function setHistory() {
+        localStorage.setItem("pct_history", JSON.stringify(pctHistory));
       }
       function savePct() {
         const c = computePct();
         if (!(c.wage > 0)) {
-          alert("Please enter your wage");
+          alert("Bitte zuerst deinen Lohn eingeben");
           return;
         }
+        const date = localDate();
         pctHistory.unshift({
           id: Date.now(),
           name: $("pct-name").value.trim(),
-          date: localDate(),
+          date,
           cur: c.cur,
           wage: c.wage,
           rate: getRate(),
           wageEur: c.wageEur,
-          plan: c.plan,
-          left: c.left,
-          pct: c.pct,
-          parts: c.parts,
+          split: c.split.filter((x) => x.pct > 0),
         });
-        localStorage.setItem("pct_history", JSON.stringify(pctHistory));
+        setHistory();
         $("pct-name").value = "";
-        renderPctHistory();
-        $("pct-saved").open = true;
+        selMonth = date.slice(0, 7);
+        $("in-det").open = true;
+        renderIncome();
       }
-      function deletePct(id) {
-        if (!confirm("Do you really want to remove this saved entry?")) return;
-        pctHistory = pctHistory.filter((h) => h.id !== id);
-        localStorage.setItem("pct_history", JSON.stringify(pctHistory));
-        renderPctHistory();
-      }
-      // Beträge in die Ziele des Dashboards übernehmen (Computer/WorldETF werden bei Bedarf angelegt)
       function addToGoals() {
-        const c = computePct();
-        if (!(c.wage > 0) || c.left <= 0) {
-          alert("Nothing to add");
+        const c = computePct(), parts = c.split.filter((x) => x.eur > 0);
+        if (!(c.wage > 0)) {
+          alert("Bitte zuerst deinen Lohn eingeben");
           return;
         }
-        const p = c.parts;
-        const msg =
-          "Add these amounts to your goals?\n\n" +
-          `Travels: ${fmt(p.travels)}\nCollege: ${fmt(p.college)}\nCar: ${fmt(p.car)}\n` +
-          `Computer: ${fmt(p.computer)}\nWorldETF: ${fmt(p.etf)}`;
-        if (!confirm(msg)) return;
-        const add = (name, amount) => {
-          if (amount <= 0) return;
-          let g = goals.find(
-            (g) => g.name.toLowerCase() === name.toLowerCase(),
-          );
-          if (!g) {
-            g = {
-              id: "g" + Date.now() + name.replace(/\W/g, ""),
-              name,
-              saved: 0,
-              target: 0,
-            };
-            goals.push(g);
-          }
-          g.saved = round2((g.saved || 0) + amount);
-        };
-        add("Travels", p.travels);
-        add("College", p.college);
-        add("Car", p.car);
-        add("Computer", p.computer);
-        add("WorldETF", p.etf);
+        if (c.total > 100) {
+          alert("Deine Anteile ergeben mehr als 100%");
+          return;
+        }
+        if (!parts.length) {
+          alert("Tippe ein Ziel an, um seinen Anteil festzulegen");
+          return;
+        }
+        if (!confirm("Diese Beträge zu deinen Zielen hinzufügen?\n\n" + parts.map((x) => `${x.name}: ${fmt(x.eur)}`).join("\n"))) return;
+        parts.forEach((x) => {
+          const g = goals.find((g) => g.id === x.id);
+          if (g) g.saved = round2((g.saved || 0) + x.eur);
+        });
         saveGoals();
-        renderDashboard();
-        alert("Added to your goals.");
+        renderGoals();
+        alert("Zu deinen Zielen hinzugefügt.");
       }
 
-      // Eingaben der Percentages-Seite
-      $("pct-cur").value = localStorage.getItem("pct_cur") || "AUD";
-      $("pct-cur").addEventListener("change", () => {
-        localStorage.setItem("pct_cur", $("pct-cur").value);
-        renderPercentages();
-      });
+      // Einkommen pro Monat
+      function addMonths(m, n) {
+        const [y, mo] = m.split("-").map(Number);
+        return localDate(new Date(y, mo - 1 + n, 1)).slice(0, 7);
+      }
+      function shiftMonth(n) {
+        selMonth = addMonths(selMonth || localDate().slice(0, 7), n);
+        renderIncome();
+      }
+      function pickMonth(v) {
+        selMonth = v;
+        renderIncome();
+      }
+      function renderIncome() {
+        const now = localDate().slice(0, 7);
+        if (!selMonth) selMonth = now;
+        const expenses = getEx();
+        let a = addMonths(now, -12), b = now;
+        [...pctHistory, ...expenses].forEach((x) => {
+          const m = String(x.date).slice(0, 7);
+          if (m < a) a = m;
+          if (m > b) b = m;
+        });
+        if (selMonth < a) a = selMonth;
+        if (selMonth > b) b = selMonth;
+        let o = "";
+        for (let m = a; m <= b; m = addMonths(m, 1))
+          o += `<option value="${m}"${m === selMonth ? " selected" : ""}>${MONTHS[Number(m.slice(5)) - 1]} ${m.slice(0, 4)}</option>`;
+        $("in-sel").innerHTML = o;
+        const inMonth = (x) => String(x.date).slice(0, 7) === selMonth;
+        const list = pctHistory.filter(inMonth).sort((x, y) => y.date.localeCompare(x.date) || y.id - x.id);
+        $("in-total").innerText = fmt(round2(list.reduce((s, h) => s + h.wageEur, 0)));
+        $("in-spent").innerText = fmt(round2(expenses.filter(inMonth).reduce((s, e) => s + e.eur, 0)));
+        $("in-list").innerHTML = list.length
+          ? list.map((h) => `<div class="xi" onclick="openIncome(${h.id})"><div class="xa">${fmt(h.wageEur)}${h.cur === "AUD" ? `<small>${fmtAud(h.wage)}</small>` : ""}</div><div class="xk">${esc(h.name || "Lohn")}</div><div class="xdt">${fmtDate(h.date)}</div><button class="xx" onclick="event.stopPropagation();deletePct(${h.id})" aria-label="Löschen">✕</button></div>`).join("")
+          : '<p class="list-empty">Kein Einkommen in diesem Monat</p>';
+      }
+      // Aufteilung eines Eintrags (auch für Einträge der alten Percentages-Seite)
+      function splitOf(h) {
+        if (h.split) return h.split;
+        const names = { travels: "Travels", college: "College", car: "Car", computer: "Computer", etf: "WorldETF", reserves: "Reserves" };
+        return Object.keys(names)
+          .filter((k) => h.parts && h.parts[k] > 0)
+          .map((k) => ({ name: names[k], eur: h.parts[k] }));
+      }
+      function openIncome(id) {
+        const h = pctHistory.find((h) => h.id === id);
+        if (!h) return;
+        incomeId = id;
+        $("in-name").value = h.name || "";
+        $("in-date").value = h.date;
+        $("in-split").innerHTML = splitOf(h)
+          .map((x) => `<div class="pct-line"><span>${esc(x.name)}${x.pct ? ` (${pctStr(x.pct)}%)` : ""}</span><span>${fmt(x.eur)}</span></div>`)
+          .join("");
+        $("in-modal").style.display = "flex";
+      }
+      function saveIncome() {
+        const h = pctHistory.find((h) => h.id === incomeId);
+        if (h) {
+          h.name = $("in-name").value.trim();
+          h.date = $("in-date").value || h.date;
+          selMonth = h.date.slice(0, 7);
+          setHistory();
+        }
+        closeM("in-modal");
+        renderIncome();
+      }
+      function deletePct(id) {
+        if (!confirm("Dieses Einkommen wirklich löschen?")) return;
+        pctHistory = pctHistory.filter((h) => h.id !== id);
+        setHistory();
+        renderIncome();
+      }
+
+      // Lohn-Feld
       $("pct-wage").addEventListener("input", renderPercentages);
-      document.querySelectorAll(".pct-input").forEach((inp) => {
-        inp.addEventListener("focus", () => {
-          inp.value = pctStr(getPct()[inp.dataset.key]);
-        });
-        inp.addEventListener("blur", () => {
-          const n = parseNum(inp.value);
-          if (!isNaN(n)) {
-            const s = getPct();
-            s[inp.dataset.key] = Math.min(100, Math.max(0, round2(n)));
-            localStorage.setItem("pct_settings", JSON.stringify(s));
-          }
-          renderPercentages();
-        });
-        inp.addEventListener(
-          "keydown",
-          (e) => e.key === "Enter" && inp.blur(),
-        );
+      $("pct-wage").addEventListener("focus", () => {
+        $("pct-wage").value = editStr($("pct-wage").value);
       });
+      $("pct-wage").addEventListener("blur", () => {
+        const n = parseNum($("pct-wage").value);
+        $("pct-wage").value = isNaN(n) ? "" : fmt(Math.abs(n)).replace("€", "");
+      });
+      ["pct-wage", "pct-name"].forEach((id) =>
+        $(id).addEventListener("keydown", (e) => e.key === "Enter" && e.target.blur()),
+      );
+      $("share-pct").addEventListener("keydown", (e) => e.key === "Enter" && saveShare());
     </script>
+
   </body>
 </html>
