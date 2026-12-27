@@ -251,6 +251,45 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
 .ratebox{display:flex;align-items:center;gap:10px;margin-top:14px;padding:6px 16px;border-radius:14px;background:#f3f3f1;font-size:15px}
 .ratebox span{white-space:nowrap}
 .dm .ratebox .rate-input{height:36px!important;text-align:right!important;font-size:22px!important}
+/* === GETEILTE AUSGABEN === */
+.sc.hero .v{margin-bottom:2px}
+.shead{display:flex;justify-content:space-between;align-items:center}
+.sc.hero .wcur button{width:30px;height:32px;font-size:20px}
+.ssub{font-size:13px;opacity:.9}
+.srow{background:#fff;border-radius:18px;padding:12px 14px;margin-top:12px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.stop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.swho{min-width:0;font-size:15px;overflow-wrap:anywhere}
+.swho small,.samt small{display:block;font-size:11px;color:#666}
+.samt{text-align:right;white-space:nowrap;font-size:20px;font-weight:600}
+.dm button.spay{height:34px;margin:10px 0 0;border-radius:17px;background:#f3f3f1;color:#5c1f2e;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+.chip{display:flex;align-items:center;gap:6px;height:32px;padding:0 6px 0 12px;border-radius:16px;background:#f3f3f1;font-size:14px;overflow-wrap:anywhere}
+.chip.me{padding-right:12px}
+.chip .xx{flex-basis:22px;width:22px;height:22px}
+.xrow .padd{flex:0 0 96px;width:96px;margin:4px 0}
+.seg{display:flex;gap:4px;padding:4px;margin:4px 0 8px;border-radius:22px;background:#f3f3f1}
+.dm .seg button{height:36px;margin:0;border-radius:18px;background:transparent;color:#5c1f2e}
+.dm .seg button.on{background:#5c1f2e;color:#fff}
+.shr{display:flex;align-items:center;gap:10px;min-height:46px}
+.shr span{flex:1;min-width:0;font-size:15px;overflow-wrap:anywhere}
+.shr b{font-weight:600;white-space:nowrap}
+.dm .shr input[type=text]{flex:0 0 100px;width:100px;height:38px;margin:0;text-align:right}
+.shr input:disabled{opacity:.4}
+.shint{min-height:18px;text-align:center;font-size:13px;font-weight:600;color:#c52233;margin:4px 0}
+.shint.ok{color:#007E50}
+.xk .xtx{min-width:0;overflow-wrap:anywhere}
+.xk .xtx small{display:block;font-size:11px;color:#666}
+.bc .dnet{font-size:13px;opacity:.85}
+.bc .dgo{width:auto;height:32px;margin:0;padding:0 14px;border-radius:16px;background:rgba(255,255,255,.2);color:inherit;font-size:13px}
+.xi>input[type=checkbox]{border-radius:0}
+.xi.off>.xa,.xi.off>.xk{opacity:.4}
+.xdone{flex:0 0 22px;text-align:center;color:#007E50;font-weight:700}
+.sorig{margin-right:6px;font-size:12px;font-weight:400;color:#888}
+.vorig{margin-left:8px;font-size:14px;font-weight:400;opacity:.65}
+.tdebt{font-size:18px;font-weight:500;color:#e6e6e6;opacity:.85}
+.shidden{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:#666}
+.dm .shidden button{width:auto;height:30px;margin:0;padding:0 12px;border-radius:15px;background:#fff;color:#5c1f2e;font-size:12px}
+#pay-items{max-height:28vh;overflow-y:auto;margin:6px 0;border-bottom:1px solid #e4e2dd}
     </style>
   </head>
   <body>
@@ -259,6 +298,7 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
     <div class="menu" id="menu">
       <button data-view="dashboard-view" onclick="showView('dashboard-view')">Dashboard</button>
       <button data-view="savings-view" onclick="showView('savings-view')">Ersparnisse</button>
+      <button data-view="split-view" onclick="showView('split-view')">Geteilt</button>
       <button data-view="percentages-view" onclick="showView('percentages-view')">Prozente</button>
       <button data-view="backup-view" onclick="showView('backup-view')">Sonstiges</button>
     </div>
@@ -494,6 +534,93 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
       </div></div>
     </div>
 
+    <!-- ANSICHT: GETEILTE AUSGABEN -->
+    <div id="split-view" class="dm" style="display: none">
+      <div class="dh">
+        <label class="avatar"><input type="file" accept="image/*" onchange="setAvatar(this)" /></label>
+        <h1>Hey Silas!</h1>
+      </div>
+      <div class="sec-head"><span>Geteilte Ausgaben</span><button class="plus" onclick="openSplit()" aria-label="Geteilte Ausgabe hinzufügen"></button></div>
+
+      <div class="sc hero">
+        <div class="shead">
+          <h3>Dein Stand</h3>
+          <div class="wcur">
+            <button id="sp-EUR" onclick="setSplitCur('EUR')" aria-label="In Euro anzeigen">€</button><span>/</span><button id="sp-AUD" onclick="setSplitCur('AUD')" aria-label="In australischen Dollar anzeigen">$</button>
+          </div>
+        </div>
+        <div class="v" id="sp-net">0,00€</div>
+        <div class="ssub" id="sp-sub"></div>
+      </div>
+
+      <div class="sc">
+        <h3>Wer schuldet wem</h3>
+        <div id="sp-hidden"></div>
+        <div id="sp-debts"></div>
+      </div>
+
+      <div class="sc">
+        <h3>Zu viel / zu wenig</h3>
+        <div id="sp-diffs"></div>
+      </div>
+
+      <div class="xc">
+        <button class="xbtn" style="margin-top: 0" onclick="openSplit()">Ausgabe hinzufügen</button>
+        <details class="xdet" id="sp-det"><summary>Ausgaben</summary><div id="sp-list"></div></details>
+      </div>
+
+      <div class="xc">
+        <div class="xh"><h3>Personen</h3></div>
+        <div class="chips" id="sp-people"></div>
+        <div class="xrow">
+          <input type="text" id="sp-person" placeholder="Name" maxlength="20" autocomplete="off" />
+          <button class="xbtn padd" onclick="addPerson()">Dazu</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal dm" id="sp-modal" onclick="if(event.target===this)closeM('sp-modal')"><div class="modal-card">
+      <p class="custom-label" id="sp-title"></p>
+      <input type="text" id="sp-name" placeholder="Wofür? (z. B. Einkauf)" maxlength="30" autocomplete="off" />
+      <div class="xrow">
+        <select id="sp-cur" class="xcur" aria-label="Währung" onchange="splitPreview()"><option value="EUR">€</option><option value="AUD">$</option></select>
+        <input type="text" id="sp-amt" inputmode="decimal" placeholder="Betrag" autocomplete="off" oninput="splitPreview()" />
+      </div>
+      <div class="xrow"><select id="sp-cat" aria-label="Kategorie"></select><input type="date" id="sp-date" /></div>
+      <label class="modal-label" for="sp-payer">Wer hat bezahlt?</label>
+      <select id="sp-payer" onchange="splitPreview()"></select>
+      <label class="modal-label">Für wen?</label>
+      <div class="seg">
+        <button id="sp-eq" onclick="setSplitMode('eq')">Gleich</button>
+        <button id="sp-am" onclick="setSplitMode('amt')">Beträge</button>
+      </div>
+      <div id="sp-shares"></div>
+      <div class="shint" id="sp-hint"></div>
+      <button class="xbtn" onclick="saveSplit()">Speichern</button>
+      <button class="soft" onclick="closeM('sp-modal')">Abbrechen</button>
+    </div></div>
+
+    <div class="modal dm" id="pay-modal" onclick="if(event.target===this)closeM('pay-modal')"><div class="modal-card">
+      <p class="custom-label" id="pay-title"></p>
+      <div id="pay-items"></div>
+      <label class="tg" id="pay-adjrow"><span>Unterschied von früher verrechnen: <b id="pay-adjv"></b></span><input type="checkbox" id="pay-adj" onchange="updatePay()" /></label>
+      <div class="pct-line"><span>Eigentlich fällig</span><span id="pay-due"></span></div>
+      <label class="modal-label">Tatsächlich bezahlt</label>
+      <div class="xrow">
+        <select id="pay-cur" class="xcur" aria-label="Währung" onchange="updatePay()"><option value="EUR">€</option><option value="AUD">$</option></select>
+        <input type="text" id="pay-amt" inputmode="decimal" placeholder="0,00" autocomplete="off" onfocus="this.select()" oninput="payDraft.touched=true;updatePay()" />
+      </div>
+      <div class="shint" id="pay-hint"></div>
+      <button class="xbtn" onclick="savePay()">Speichern</button>
+      <button class="soft" onclick="closeM('pay-modal')">Abbrechen</button>
+    </div></div>
+
+    <div class="modal dm" id="dc-modal" onclick="if(event.target===this)closeM('dc-modal')"><div class="modal-card">
+      <p class="custom-label">Schulden</p>
+      <label class="tg"><span>Unter Gesamt anzeigen</span><input type="checkbox" id="dc-total" onchange="setDebtInTotal(this.checked)" /></label>
+      <button class="btn-secondary" onclick="closeM('dc-modal')">Schließen</button>
+    </div></div>
+
     <!-- ANSICHT 4: SONSTIGES -->
     <div id="backup-view" class="dm" style="display: none">
       <div class="dh">
@@ -570,6 +697,7 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
         "percentages-view",
         "backup-view",
         "savings-view",
+        "split-view",
       ];
 
       const CATS = [
@@ -586,6 +714,8 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
         { id: "paypal", name: "Paypal", c1: "#25479F", c2: "#868CE0", k: "" },
       ];
       let selMonday = null, exEditId = null, cardDelId = null, goalImgTmp = null;
+      let splitDraft = null; // Ausgabe, die gerade im Fenster bearbeitet wird
+      let payDraft = null; // Rückzahlung, die gerade eingetragen wird
 
       // --- 2. ZAHLEN & DATUM (Format: 1.324,54€) ---
       function parseNum(str) {
@@ -777,7 +907,11 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
         return isNaN(n) ? 0 : a ? roundHalf(n / getRate()) : n;
       }
       function totalEur() { return round2(getCards().reduce((s, c) => s + cardEur(c), 0)); }
-      function updTotal() { const e = $("tot-val"); if (e) e.innerText = fmt(totalEur()); }
+      function updTotal() { const e = $("tot-val"); if (e) { e.innerText = fmt(totalEur()); $("tot-debt").innerText = totalWithDebt(); } }
+      function totalWithDebt() {
+        const net = myDebt().net;
+        return debtInTotal() && Math.abs(net) >= 0.005 ? fmt(round2(totalEur() + net)) : "";
+      }
       function savList() { return getCards().filter((c) => c.sav !== false); }
       function logoSpan(c) {
         return `<span class="lg2"${c.logo ? ` style="background-image:url('${c.logo}')"` : ""}>${c.logo ? "" : esc((c.name || "?").charAt(0).toUpperCase())}</span>`;
@@ -1124,7 +1258,8 @@ function renderCards() {
   const b = $("cards"), sl = b.scrollLeft, cs = getCards();
   const tot = `<div class="bc" style="background:linear-gradient(135deg,#9D2442,#F68D8D);color:${textOn("#9D2442", "#F68D8D")}">
       <div class="ct"><span style="font-size:15px;font-weight:500">Gesamt</span></div>
-      <div class="cbal" id="tot-val">${fmt(totalEur())}</div>
+      <div><div class="cbal" id="tot-val">${fmt(totalEur())}</div><div class="tdebt" id="tot-debt">${totalWithDebt()}</div></div>
+      <div></div>
     </div>`;
   b.innerHTML = tot + cs.map((c) => {
     const i = c.id, isA = c.k === "acc" || c.k === "aud", n = parseNum(c.aud);
@@ -1142,8 +1277,8 @@ function renderCards() {
       ${bal}
       <div class="cb"><div class="cf">${nums}</div><div class="ce">${fl("Gültig bis", "exp", "MM/JJ")}</div></div>
     </div>`;
-  }).join("");
-  $("dots").innerHTML = "<span></span>".repeat(cs.length + 1);
+  }).join("") + debtCard();
+  $("dots").innerHTML = "<span></span>".repeat(cs.length + 2);
   b.scrollLeft = sl; onCardScroll();
 }
 function onCardScroll() {
@@ -1162,7 +1297,7 @@ function addCard() {
   const c = getCards();
   c.push({ id: "c" + Date.now(), name: n, c1: $("cadd-c1").value, c2: $("cadd-c2").value, k: "", bal: "", aud: "", num: "", bsb: "", exp: "" });
   setCards(c); closeM("cadd-modal"); renderCards();
-  $("cards").scrollTo({ left: $("cards").scrollWidth, behavior: "smooth" });
+  $("cards").scrollTo({ left: $("cards").children[c.length].offsetLeft - 20, behavior: "smooth" });
 }
 function openCardMenu(id) {
   const c = getCards().find((x) => x.id === id);
@@ -1345,6 +1480,7 @@ function saveEx() {
         $("menu").style.display = "none";
         window.scrollTo(0, 0);
         if (id === "dashboard-view") renderDashboard();
+        if (id === "split-view") { renderAvatar(); renderSplit(); }
                 if (id === "savings-view") { renderAvatar(); renderSavings(); }
         if (id === "percentages-view") {
           renderAvatar();
@@ -1690,6 +1826,413 @@ function saveEx() {
         $(id).addEventListener("keydown", (e) => e.key === "Enter" && e.target.blur()),
       );
       $("share-pct").addEventListener("keydown", (e) => e.key === "Enter" && saveShare());
+      // --- 15. GETEILTE AUSGABEN (wie Tricount) ---
+      // Speicher: "split_people", "split_entries", "split_in_total", "split_cur"
+      // Gerechnet wird in ganzen Cent, getrennt nach € und $. Umgerechnet wird erst bei der Anzeige.
+      function loadList(k) {
+        try { const a = JSON.parse(localStorage.getItem(k)); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+      }
+      function saveList(k, a) { localStorage.setItem(k, JSON.stringify(a)); }
+      function getPeople() { return loadList("split_people"); }
+      function getSplits() { return loadList("split_entries"); }
+      function nameOf(id) {
+        if (id === "me") return "Ich";
+        const p = getPeople().find((p) => p.id === id);
+        return p ? p.name : "?";
+      }
+      function cents(n) { return Math.round(n * 100); }
+      function money(n, cur) { return cur === "AUD" ? fmtAud(n) : fmt(n); }
+      function splitCur() { return localStorage.getItem("split_cur") || "EUR"; }
+      function setSplitCur(c) { localStorage.setItem("split_cur", c); renderSplit(); }
+      // {EUR, AUD} in Cent -> Betrag in der gewünschten Währung
+      function inCur(v, cur) {
+        const c = cur === "AUD" ? v.AUD + v.EUR * getRate() : v.EUR + v.AUD / getRate();
+        return Math.round(c) / 100;
+      }
+
+      // Offene Anteile: noch nicht abgerechnet. e.off = gerade ausgeblendet.
+      function openItems() {
+        const out = [];
+        getSplits().forEach((e) => {
+          if (e.type === "pay") return;
+          Object.entries(e.shares).forEach(([p, c]) => {
+            if (p !== e.payer && c && !(e.done && e.done[p])) out.push({ e, from: p, to: e.payer, cur: e.cur, c });
+          });
+        });
+        return out;
+      }
+      function pairKey(a, b) { return a < b ? a + "|" + b : b + "|" + a; }
+      function neg(v) { return { EUR: -v.EUR, AUD: -v.AUD }; }
+      // Je Personenpaar: "from schuldet to". v = eingeblendet, hidden = ausgeblendet
+      function pairDebts() {
+        const map = {};
+        openItems().forEach((it) => {
+          const key = pairKey(it.from, it.to), [from, to] = key.split("|");
+          const d = map[key] || (map[key] = { from, to, v: { EUR: 0, AUD: 0 }, hidden: { EUR: 0, AUD: 0 }, items: [], off: 0 });
+          const sign = it.from === from ? 1 : -1;
+          if (it.e.off) { d.hidden[it.cur] += sign * it.c; d.off++; }
+          else { d.v[it.cur] += sign * it.c; d.items.push(it); }
+        });
+        // früher zu viel / zu wenig gezahlt
+        carries().forEach((c) => {
+          const key = pairKey(c.from, c.to), [from, to] = key.split("|");
+          const d = map[key] || (map[key] = { from, to, v: { EUR: 0, AUD: 0 }, hidden: { EUR: 0, AUD: 0 }, items: [], off: 0 });
+          d.carry = c.from === d.from ? c.v : neg(c.v);
+        });
+        return Object.values(map).map((d) => {
+          d.carry = d.carry || { EUR: 0, AUD: 0 };
+          if (inCur(d.items.length || hasCarry(d) ? plus(d.v, d.carry) : d.hidden, "EUR") < 0) {
+            [d.from, d.to] = [d.to, d.from]; d.v = neg(d.v); d.hidden = neg(d.hidden); d.carry = neg(d.carry);
+          }
+          return d;
+        });
+      }
+      function plus(a, b) { return { EUR: a.EUR + b.EUR, AUD: a.AUD + b.AUD }; }
+      function hasCarry(d) { return Math.abs(inCur(d.carry, "EUR")) >= 0.01; }
+      // Unterschiede aus Rückzahlungen (zu viel / zu wenig), ebenfalls "from schuldet to"
+      function carries() {
+        const map = {};
+        getSplits().filter((p) => p.type === "pay" && p.adj).forEach((p) => {
+          const key = pairKey(p.from, p.to), sign = p.from < p.to ? 1 : -1;
+          const v = map[key] || (map[key] = { EUR: 0, AUD: 0 });
+          v[p.cur] += sign * (p.due - p.paid);
+          v.EUR -= sign * p.adj.EUR;
+          v.AUD -= sign * p.adj.AUD;
+        });
+        return Object.entries(map).map(([key, v]) => {
+          let [from, to] = key.split("|");
+          if (inCur(v, "EUR") < 0) { [from, to] = [to, from]; v = neg(v); }
+          return { from, to, v };
+        }).filter((d) => inCur(d.v, "EUR") >= 0.01);
+      }
+      function carryFor(from, to) {
+        const c = carries().find((c) => pairKey(c.from, c.to) === pairKey(from, to));
+        return !c ? { EUR: 0, AUD: 0 } : c.from === from ? c.v : neg(c.v);
+      }
+      // Dein Stand: alles Offene, auch Ausgeblendetes (das Geld ist ja noch offen)
+      function myDebt(cur = "EUR") {
+        let get = 0, owe = 0, raw = 0;
+        pairDebts().forEach((d) => {
+          if (d.from !== "me" && d.to !== "me") return;
+          const sign = d.from === "me" ? -1 : 1, open = plus(d.v, d.hidden);
+          const n = sign * inCur(plus(open, d.carry), cur);
+          raw += sign * inCur(open, cur);
+          if (n > 0) get += n; else owe -= n;
+        });
+        return { get: round2(get), owe: round2(owe), net: round2(get - owe), raw: round2(raw) };
+      }
+
+      // ---------- Debt-Karte auf dem Dashboard ----------
+      function debtInTotal() { return localStorage.getItem("split_in_total") !== "0"; }
+      function setDebtInTotal(v) {
+        localStorage.setItem("split_in_total", v ? "1" : "0");
+        renderCards();
+      }
+      function openDebtMenu() {
+        $("dc-total").checked = debtInTotal();
+        $("dc-modal").style.display = "flex";
+      }
+      function debtCard() {
+        const m = myDebt();
+        return `<div class="bc" style="background:linear-gradient(135deg,#1d2a44,#5c6f9e);color:#fff">
+      <div class="ct"><span style="flex:1;font-size:15px;font-weight:500">Schulden</span><button class="cm" onclick="openDebtMenu()" aria-label="Menü">···</button></div>
+      <div><div class="cbal">${fmt(m.net)}${Math.abs(m.net - m.raw) >= 0.005 ? `<small class="vorig">${fmt(m.raw)}</small>` : ""}</div></div>
+      <div class="dnet">Du bekommst ${fmt(m.get)}<br>Du schuldest ${fmt(m.owe)}</div>
+      <div class="cb"><span class="dnet">${debtInTotal() ? "Unter Gesamt angezeigt" : "Nicht unter Gesamt"}</span><button class="dgo" onclick="showView('split-view')">Öffnen ›</button></div>
+    </div>`;
+      }
+
+      // ---------- Ansicht ----------
+      function renderSplit() {
+        const cur = splitCur(), other = cur === "EUR" ? "AUD" : "EUR", m = myDebt(cur), debtsNow = pairDebts();
+        ["EUR", "AUD"].forEach((k) => $("sp-" + k).classList.toggle("on", cur === k));
+        $("sp-net").innerHTML = money(m.net, cur) + (Math.abs(m.net - m.raw) >= 0.005 ? `<small class="vorig">${money(m.raw, cur)}</small>` : "");
+        $("sp-sub").innerText = `Du bekommst ${money(m.get, cur)} · Du schuldest ${money(m.owe, cur)}`;
+
+        const mine = (d) => d.from === "me" || d.to === "me";
+        const colOf = (d) => (d.to === "me" ? "#007E50" : d.from === "me" ? RED : "#1d1d1b");
+        // deine Schulden zuerst, dann die der anderen untereinander
+        debtsNow.sort((a, b) => mine(b) - mine(a));
+        $("sp-debts").innerHTML = debtsNow.length
+          ? debtsNow.map((d) => {
+              const who = d.to === "me" ? `${esc(nameOf(d.from))} schuldet dir`
+                : d.from === "me" ? `Du schuldest ${esc(nameOf(d.to))}`
+                : `${esc(nameOf(d.from))} schuldet ${esc(nameOf(d.to))}`;
+              // Ursprungswährungen zeigen, wenn die Anzeige umgerechnet ist
+              const tot = plus(d.v, d.carry);
+              const orig = hasCarry(d) ? `<span class="sorig">${money(inCur(d.v, cur), cur)}</span>` : "";
+              const parts = tot[other]
+                ? [[tot.EUR, "EUR"], [tot.AUD, "AUD"]].filter((p) => p[0]).sort((a, b) => b[0] - a[0])
+                    .map((p, i) => (p[0] < 0 ? "− " : i ? "+ " : "") + money(Math.abs(p[0]) / 100, p[1])).join(" ")
+                : "";
+              const h = inCur(d.hidden, cur), [hf, ht] = h < 0 ? [d.to, d.from] : [d.from, d.to];
+              const hwho = ht === "me" ? `${esc(nameOf(hf))} schuldet dir` : hf === "me" ? `du schuldest ${esc(nameOf(ht))}` : `${esc(nameOf(hf))} schuldet ${esc(nameOf(ht))}`;
+              const hid = d.off ? `<small>ausgeblendet: ${hwho} ${money(Math.abs(h), cur)}</small>` : "";
+              return `<div class="srow"><div class="stop"><div class="swho">${who}${hid}</div><div class="samt" style="color:${colOf(d)}">${orig}${money(inCur(tot, cur), cur)}${parts ? `<small>${parts}</small>` : ""}</div></div>
+          ${d.items.length || hasCarry(d) ? `<button class="spay" onclick="openPay('${d.from}','${d.to}')">Als bezahlt markieren</button>` : ""}</div>`;
+            }).join("")
+          : '<p class="list-empty">Alles ausgeglichen ✓</p>';
+
+        const hiddenCount = new Set(openItems().filter((i) => i.e.off).map((i) => i.e.id)).size;
+        if (hiddenCount) $("sp-sub").innerText += " (mit Ausgeblendetem)";
+        $("sp-hidden").innerHTML = hiddenCount
+          ? `<div class="shidden"><span>${hiddenCount} ${hiddenCount === 1 ? "Eintrag" : "Einträge"} ausgeblendet</span><button onclick="showAll()">Alle einblenden</button></div>`
+          : "";
+
+        const diffs = carries().sort((a, b) => mine(b) - mine(a));
+        $("sp-diffs").innerHTML = diffs.length
+          ? diffs.map((d) => {
+              // Satz aus Sicht dessen, der zuletzt gezahlt hat
+              const last = getSplits().filter((p) => p.type === "pay" && !p.clear && pairKey(p.from, p.to) === pairKey(d.from, d.to))
+                .sort((a, b) => b.id - a.id)[0];
+              const payer = last ? last.from : d.from, rec = payer === d.from ? d.to : d.from;
+              const word = payer === d.from ? "zu wenig" : "zu viel";
+              const who = payer === "me" ? `Du hast ${esc(nameOf(rec))}` : `${esc(nameOf(payer))} hat ${rec === "me" ? "dir" : esc(nameOf(rec))}`;
+              return `<div class="srow"><div class="stop"><div class="swho">${who} <b>${word}</b> gezahlt<small>oben schon eingerechnet</small></div><div class="samt" style="color:${colOf(d)}">${money(inCur(d.v, cur), cur)}</div></div>
+          <button class="spay" onclick="clearCarry('${d.from}','${d.to}')">Unterschied erledigt</button></div>`;
+            }).join("")
+          : '<p class="list-empty">Keine Unterschiede</p>';
+
+        const list = getSplits().sort((x, y) => y.date.localeCompare(x.date) || y.id - x.id);
+        $("sp-list").innerHTML = list.length
+          ? list.map((e) => {
+              const del = `<button class="xx" onclick="event.stopPropagation();delSplit(${e.id})" aria-label="Löschen">✕</button>`;
+              if (e.type === "pay") {
+                const due = e.clear ? "Unterschied erledigt" : "Rückzahlung";
+                const amt = e.clear ? "–" : money(e.paid / 100, e.cur);
+                return `<div class="xi"><span class="xdone">✓</span><div class="xa">${amt}${e.clear ? "" : `<small>fällig ${money(e.due / 100, e.cur)}</small>`}</div><div class="xk"><i style="background:#007E50"></i><div class="xtx">${due}<small>${esc(nameOf(e.from))} → ${esc(nameOf(e.to))} · ${fmtDate(e.date)}</small></div></div>${del}</div>`;
+              }
+              const c = CATS.find((c) => c.n === e.cat) || CATS[3];
+              const o = e.cur === "EUR" ? "AUD" : "EUR";
+              const conv = inCur({ EUR: 0, AUD: 0, [e.cur]: cents(e.amt) }, o);
+              const open = Object.entries(e.shares).some(([p, v]) => p !== e.payer && v && !(e.done && e.done[p]));
+              const some = e.done && Object.keys(e.done).length > 0;
+              const box = open
+                ? `<input type="checkbox" ${e.off ? "" : "checked"} onclick="event.stopPropagation()" onchange="toggleOff(${e.id},this.checked)" aria-label="Mitzählen">`
+                : `<span class="xdone">${some ? "✓" : ""}</span>`;
+              const state = some ? (open ? " · teils bezahlt" : " · bezahlt") : "";
+              return `<div class="xi${open && e.off ? " off" : ""}" onclick="openSplit(${e.id})">${box}<div class="xa">${money(e.amt, e.cur)}<small>≈ ${money(conv, o)}</small></div><div class="xk"><i style="background:${c.c}"></i><div class="xtx">${esc(e.title || c.n)}<small>${e.title ? esc(c.n) + " · " : ""}${e.payer === "me" ? "du hast" : esc(nameOf(e.payer)) + " hat"} bezahlt · ${fmtDate(e.date)}${state}</small></div></div>${del}</div>`;
+            }).join("")
+          : '<p class="list-empty">Noch keine Ausgaben</p>';
+
+        $("sp-people").innerHTML = '<span class="chip me">Ich</span>' + getPeople().filter((p) => !p.gone)
+          .map((p) => `<span class="chip">${esc(p.name)}<button class="xx" onclick="removePerson('${p.id}')" aria-label="Person entfernen">✕</button></span>`).join("");
+      }
+
+      // ---------- Personen ----------
+      function addPerson() {
+        const name = $("sp-person").value.trim();
+        if (!name) return;
+        const a = getPeople();
+        if (name.toLowerCase() === "ich" || a.some((p) => !p.gone && p.name.toLowerCase() === name.toLowerCase())) {
+          alert("Diesen Namen gibt es schon");
+          return;
+        }
+        a.push({ id: "p" + Date.now(), name });
+        saveList("split_people", a);
+        $("sp-person").value = "";
+        renderSplit();
+      }
+      // Entfernen nur ohne offene Schulden. Der Name bleibt für alte Einträge erhalten.
+      function removePerson(id) {
+        if ([...pairDebts(), ...carries()].some((d) => d.from === id || d.to === id)) {
+          alert(`${nameOf(id)} hat noch offene Beträge. Bitte zuerst ausgleichen.`);
+          return;
+        }
+        if (!confirm(`${nameOf(id)} entfernen?`)) return;
+        saveList("split_people", getPeople().map((p) => (p.id === id ? { ...p, gone: true } : p)));
+        renderSplit();
+      }
+      $("sp-person").addEventListener("keydown", (e) => e.key === "Enter" && addPerson());
+
+      // ---------- Ausgabe anlegen / bearbeiten ----------
+      function openSplit(id) {
+        const e = getSplits().find((e) => e.id === id && e.type !== "pay");
+        if (e && e.done && Object.keys(e.done).length) { alert(LOCKED()); return; }
+        const used = e ? [e.payer, ...Object.keys(e.shares)] : [];
+        const ids = ["me", ...getPeople().filter((p) => !p.gone || used.includes(p.id)).map((p) => p.id)];
+        if (ids.length < 2) { alert("Bitte zuerst unten eine Person hinzufügen"); return; }
+        splitDraft = {
+          id: e ? e.id : null,
+          mode: e ? e.mode : "eq",
+          rows: ids.map((p) => ({
+            id: p,
+            on: e ? p in e.shares : true,
+            val: e && p in e.shares ? String(e.shares[p] / 100).replace(".", ",") : "",
+          })),
+        };
+        $("sp-title").innerText = e ? "Ausgabe bearbeiten" : "Geteilte Ausgabe";
+        $("sp-cat").innerHTML = CATS.map((c) => `<option>${c.n}</option>`).join("");
+        $("sp-payer").innerHTML = ids.map((p) => `<option value="${p}">${esc(nameOf(p))}</option>`).join("");
+        $("sp-name").value = e ? e.title : "";
+        $("sp-cur").value = e ? e.cur : splitCur();
+        $("sp-amt").value = e ? String(e.amt).replace(".", ",") : "";
+        $("sp-cat").value = e ? e.cat : CATS[1].n;
+        $("sp-date").value = e ? e.date : localDate();
+        $("sp-payer").value = e ? e.payer : "me";
+        renderShares();
+        $("sp-modal").style.display = "flex";
+      }
+      function draftTotal() {
+        const n = Math.abs(parseNum($("sp-amt").value));
+        return isNaN(n) ? 0 : cents(n);
+      }
+      // Gleich verteilen; übrige Cent trägt zuerst, wer bezahlt hat
+      function equalShares() {
+        const payer = $("sp-payer").value, total = draftTotal();
+        const on = splitDraft.rows.filter((r) => r.on).map((r) => r.id)
+          .sort((a, b) => (b === payer) - (a === payer));
+        const out = {};
+        on.forEach((p, i) => (out[p] = Math.floor(total / on.length) + (i < total % on.length ? 1 : 0)));
+        return out;
+      }
+      function renderShares() {
+        const amt = splitDraft.mode === "amt";
+        $("sp-eq").classList.toggle("on", !amt);
+        $("sp-am").classList.toggle("on", amt);
+        $("sp-shares").innerHTML = splitDraft.rows.map((r, i) => `<label class="shr">
+        <input type="checkbox" ${r.on ? "checked" : ""} onchange="toggleShare(${i},this.checked)">
+        <span>${esc(nameOf(r.id))}</span>
+        ${amt ? `<input type="text" inputmode="decimal" value="${esc(r.val)}" placeholder="0,00" ${r.on ? "" : "disabled"} oninput="splitDraft.rows[${i}].val=this.value;splitPreview()">` : `<b id="sp-v${i}"></b>`}
+      </label>`).join("");
+        splitPreview();
+      }
+      function toggleShare(i, on) {
+        splitDraft.rows[i].on = on;
+        renderShares();
+      }
+      function setSplitMode(mode) {
+        // beim Wechsel zu "Beträge" mit der gleichen Aufteilung vorausfüllen
+        if (mode === "amt" && splitDraft.mode === "eq" && draftTotal()) {
+          const eq = equalShares();
+          splitDraft.rows.forEach((r) => (r.val = r.on ? (eq[r.id] / 100).toFixed(2).replace(".", ",") : ""));
+        }
+        splitDraft.mode = mode;
+        renderShares();
+      }
+      function amountShares() {
+        const out = {};
+        splitDraft.rows.filter((r) => r.on).forEach((r) => {
+          const n = Math.abs(parseNum(r.val));
+          out[r.id] = isNaN(n) ? 0 : cents(n);
+        });
+        return out;
+      }
+      function splitPreview() {
+        const cur = $("sp-cur").value, hint = $("sp-hint");
+        hint.className = "shint";
+        if (splitDraft.mode === "eq") {
+          const eq = equalShares();
+          splitDraft.rows.forEach((r, i) => ($("sp-v" + i).innerText = money((eq[r.id] || 0) / 100, cur)));
+          hint.innerText = Object.keys(eq).length ? "" : "Mindestens eine Person auswählen";
+          return;
+        }
+        const total = draftTotal(), rest = total - Object.values(amountShares()).reduce((a, b) => a + b, 0);
+        if (!total) hint.innerText = "Bitte oben den Gesamtbetrag eingeben";
+        else if (rest > 0) hint.innerText = `Noch ${money(rest / 100, cur)} offen`;
+        else if (rest < 0) hint.innerText = `${money(-rest / 100, cur)} zu viel`;
+        else { hint.innerText = "Passt genau ✓"; hint.className = "shint ok"; }
+      }
+      function saveSplit() {
+        const total = draftTotal(), date = $("sp-date").value;
+        if (!total || !date) { alert("Bitte gültigen Betrag und Datum eingeben"); return; }
+        const shares = splitDraft.mode === "eq" ? equalShares() : amountShares();
+        const sum = Object.values(shares).reduce((a, b) => a + b, 0);
+        if (sum !== total) { alert("Die Beträge müssen zusammen den Gesamtbetrag ergeben"); return; }
+        const data = {
+          id: splitDraft.id || Date.now(), type: "ex", title: $("sp-name").value.trim(),
+          cat: $("sp-cat").value, date, cur: $("sp-cur").value, amt: total / 100,
+          payer: $("sp-payer").value, mode: splitDraft.mode, shares,
+        };
+        data.off = !!getSplits().find((e) => e.id === data.id)?.off;
+        saveList("split_entries", [...getSplits().filter((e) => e.id !== data.id), data]);
+        closeM("sp-modal");
+        $("sp-det").open = true;
+        renderSplit();
+      }
+      function LOCKED() { return "Dieser Eintrag ist schon (teilweise) bezahlt. Lösche zuerst die Rückzahlung."; }
+      function toggleOff(id, on) {
+        saveList("split_entries", getSplits().map((e) => (e.id === id ? { ...e, off: !on } : e)));
+        renderSplit();
+      }
+      function showAll() {
+        saveList("split_entries", getSplits().map((e) => (e.off ? { ...e, off: false } : e)));
+        renderSplit();
+      }
+      function openPay(from, to) {
+        const d = pairDebts().find((d) => d.from === from && d.to === to);
+        if (!d || (!d.items.length && !hasCarry(d))) return;
+        payDraft = { from, to, touched: false };
+        $("pay-title").innerText = from === "me" ? `Du zahlst ${nameOf(to)}`
+          : to === "me" ? `${nameOf(from)} zahlt dir` : `${nameOf(from)} zahlt ${nameOf(to)}`;
+        $("pay-items").innerHTML = d.items.map((it) =>
+          `<div class="pct-line"><span>${esc(it.e.title || it.e.cat)} · ${fmtDate(it.e.date)}</span><span>${money(((it.from === from ? 1 : -1) * it.c) / 100, it.cur)}</span></div>`).join("")
+          || '<p class="list-empty">Nur der Unterschied von früher</p>';
+        const has = Math.abs(inCur(carryFor(from, to), "EUR")) >= 0.01;
+        $("pay-adjrow").style.display = has ? "flex" : "none";
+        $("pay-adj").checked = has;
+        $("pay-cur").value = splitCur();
+        updatePay();
+        $("pay-modal").style.display = "flex";
+      }
+      function payCalc() {
+        const { from, to } = payDraft, cur = $("pay-cur").value;
+        const d = pairDebts().find((d) => d.from === from && d.to === to);
+        const adj = $("pay-adj").checked ? carryFor(from, to) : { EUR: 0, AUD: 0 };
+        const due = cents(inCur({ EUR: d.v.EUR + adj.EUR, AUD: d.v.AUD + adj.AUD }, cur));
+        return { d, adj, cur, due };
+      }
+      function updatePay() {
+        const { cur, due } = payCalc(), hint = $("pay-hint");
+        $("pay-adjv").innerText = money(inCur(carryFor(payDraft.from, payDraft.to), cur), cur);
+        $("pay-due").innerText = money(due / 100, cur);
+        if (!payDraft.touched) $("pay-amt").value = (Math.max(due, 0) / 100).toFixed(2).replace(".", ",");
+        const n = parseNum($("pay-amt").value);
+        const diff = isNaN(n) ? null : cents(n) - due;
+        hint.className = diff === 0 ? "shint ok" : "shint";
+        hint.innerText = diff === null ? "" : diff === 0 ? "Passt genau ✓"
+          : `${money(Math.abs(diff) / 100, cur)} ${diff > 0 ? "zu viel" : "zu wenig"}, wird gemerkt`;
+      }
+      function savePay() {
+        const n = parseNum($("pay-amt").value);
+        if (isNaN(n) || n < 0) { alert("Bitte den bezahlten Betrag eingeben"); return; }
+        const { from, to } = payDraft, { d, adj, cur, due } = payCalc(), id = Date.now();
+        const settled = {}; // Eintrag -> Personen, deren Anteil damit bezahlt ist
+        d.items.forEach((it) => (settled[it.e.id] = [...(settled[it.e.id] || []), it.from]));
+        // Ausgeblendete Einträge dieser beiden zählen danach wieder mit
+        const again = new Set(openItems().filter((it) => it.e.off && pairKey(it.from, it.to) === pairKey(from, to)).map((it) => it.e.id));
+        const entries = getSplits().map((e) => {
+          const out = { ...e };
+          if (settled[e.id]) {
+            out.done = { ...e.done };
+            settled[e.id].forEach((p) => (out.done[p] = id));
+          }
+          if (again.has(e.id)) out.off = false;
+          return out;
+        });
+        entries.push({ id, type: "pay", date: localDate(), from, to, eur: d.v.EUR, aud: d.v.AUD, adj, cur, due, paid: cents(n) });
+        saveList("split_entries", entries);
+        closeM("pay-modal");
+        renderSplit();
+      }
+      function clearCarry(from, to) {
+        if (!confirm("Diesen Unterschied als erledigt abhaken?")) return;
+        saveList("split_entries", [...getSplits(), { id: Date.now(), type: "pay", clear: true, date: localDate(), from, to, eur: 0, aud: 0, adj: carryFor(from, to), cur: "EUR", due: 0, paid: 0 }]);
+        renderSplit();
+      }
+      function delSplit(id) {
+        const entry = getSplits().find((e) => e.id === id);
+        if (!entry) return;
+        const pay = entry.type === "pay";
+        if (!pay && entry.done && Object.keys(entry.done).length) { alert(LOCKED()); return; }
+        if (!confirm(pay ? "Diese Rückzahlung rückgängig machen?" : "Diesen Eintrag wirklich löschen?")) return;
+        let rest = getSplits().filter((e) => e.id !== id);
+        if (pay) rest = rest.map((e) => (e.done
+          ? { ...e, done: Object.fromEntries(Object.entries(e.done).filter(([, v]) => v !== id)) }
+          : e));
+        saveList("split_entries", rest);
+        renderSplit();
+      }
     </script>
 
   </body>
