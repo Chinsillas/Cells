@@ -290,6 +290,54 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
 .shidden{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:#666}
 .dm .shidden button{width:auto;height:30px;margin:0;padding:0 12px;border-radius:15px;background:#fff;color:#5c1f2e;font-size:12px}
 #pay-items{max-height:28vh;overflow-y:auto;margin:6px 0;border-bottom:1px solid #e4e2dd}
+/* === SCHICHTEN === */
+.fcal{padding:14px 4px 10px}
+.fcal .seg,.fcal .wsel{margin-left:10px;margin-right:10px}
+.fcal .wsel{margin-top:8px}
+.fgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.fgrid.y{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 10px 8px}
+.fwd{padding:4px 0;text-align:center;font-size:12px;color:#666}
+.dm button.fday{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;height:auto;min-height:82px;margin:0;padding:3px 1.5px 6px;border-radius:0;border-top:1px solid #e4e2dd;background:transparent;color:#1d1d1b;font-weight:400;text-align:center}
+.fwd.we,.dm button.fday.we{background:#f3f3f1}
+.dm .fgrid.w .fday{min-height:104px}
+.fday .fn{display:block;height:24px;line-height:24px;font-size:15px}
+.fday.out>*{opacity:.35}
+.fday.today .fn{width:30px;margin:0 auto;border-radius:12px;background:#1d2a44;color:#fff;font-weight:600}
+.fp{display:block;margin-top:4px;border-radius:7px;overflow:hidden;background:#fff;font-size:10.5px;line-height:19px;letter-spacing:-.25px;white-space:nowrap}
+.fp b,.fp span{display:block}
+.fp b{font-weight:500}
+.fh{display:block;margin-top:4px;font-size:10px;color:#666}
+.dm button.fmon{height:auto;margin:0;padding:10px 4px;border-radius:14px;background:#f3f3f1;color:#1d1d1b;font-weight:400}
+.fmon small{display:block;font-size:11px;color:#666}
+.fmon b{display:block;margin:2px 0;font-size:14px;font-weight:600}
+.dm button.fmon.now{box-shadow:inset 0 0 0 2px #1d2a44}
+.fg{border-bottom:1px solid #e4e2dd}
+.fg:last-child{border-bottom:none}
+.fg summary{display:flex;align-items:center;gap:10px;padding:12px 0;list-style:none;cursor:pointer;outline:none}
+.fg summary::-webkit-details-marker{display:none}
+.fdot{flex:0 0 14px;width:14px;height:14px;border-radius:50%}
+.fnm{flex:1;min-width:0;font-size:15px;overflow-wrap:anywhere}
+.fnm small,.fam small{display:block;font-size:11px;font-weight:400;color:#666}
+.fam{text-align:right;white-space:nowrap;font-size:16px;font-weight:600}
+.farr{color:#5c1f2e;font-size:20px;transition:transform .2s}
+.fg[open] .farr{transform:rotate(90deg)}
+.fl2{display:grid;grid-template-columns:68px minmax(0,1fr) 48px 66px;gap:4px;padding:9px 0;border-top:1px solid #f0eee9;font-size:13px;cursor:pointer}
+.fl2 span:nth-child(2){color:#666;font-size:12px;white-space:nowrap}
+.fl2 span:nth-child(n+3){text-align:right;white-space:nowrap}
+.fl2 span:last-child{font-weight:500}
+.fhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.fhead h3{margin:0;font-size:19px;font-weight:500}
+.dm button.ftype{display:flex;align-items:center;gap:12px;height:auto;min-height:60px;margin:10px 0 0;padding:8px 14px 8px 12px;border-radius:14px;background:#f4f4f4;color:#000;font-weight:400;text-align:left;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fsw{flex:0 0 34px;height:34px;border-radius:10px}
+.fpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.dm .fpick button{height:auto;margin:0;padding:9px 6px;border-radius:14px;font-size:14px;font-weight:500;overflow-wrap:anywhere}
+.fpick small{display:block;font-size:11px;font-weight:400;opacity:.9}
+.fpick.edit button{opacity:.45}
+.dm .fpick.edit button.on{opacity:1;box-shadow:0 0 0 2px #fff,0 0 0 4px #1d2a44}
+.fsum{display:flex;justify-content:space-between;margin:10px 0 4px;padding:10px 14px;border-radius:14px;background:#f3f3f1;font-size:15px}
+.fsum b{font-weight:600}
+.ftime select{text-align:center;text-align-last:center}
+.dm button.fdel{height:44px;border-radius:22px;background:#c52233}
     </style>
   </head>
   <body>
@@ -299,6 +347,7 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
       <button data-view="dashboard-view" onclick="showView('dashboard-view')">Dashboard</button>
       <button data-view="savings-view" onclick="showView('savings-view')">Ersparnisse</button>
       <button data-view="split-view" onclick="showView('split-view')">Schulden</button>
+      <button data-view="shifts-view" onclick="showView('shifts-view')">Schichten</button>
       <button data-view="percentages-view" onclick="showView('percentages-view')">Prozente</button>
       <button data-view="backup-view" onclick="showView('backup-view')">Sonstiges</button>
     </div>
@@ -621,6 +670,88 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
       <button class="btn-secondary" onclick="closeM('dc-modal')">Schließen</button>
     </div></div>
 
+    <!-- ANSICHT: SCHICHTEN -->
+    <div id="shifts-view" class="dm" style="display: none">
+      <div class="dh">
+        <label class="avatar"><input type="file" accept="image/*" onchange="setAvatar(this)" /></label>
+        <h1>Hey Silas!</h1>
+      </div>
+      <div class="sec-head"><span>Schichten</span></div>
+
+      <div class="xc fcal">
+        <div class="seg">
+          <button id="f-w" onclick="setShiftMode('w')">Woche</button>
+          <button id="f-m" onclick="setShiftMode('m')">Monat</button>
+          <button id="f-y" onclick="setShiftMode('y')">Jahr</button>
+        </div>
+        <div class="wsel">
+          <button class="wa" onclick="shiftPeriod(-1)" aria-label="Vorheriger Zeitraum">‹</button>
+          <select id="f-sel" onchange="pickShiftPeriod(this.value)" aria-label="Zeitraum"></select>
+          <button class="wa" onclick="shiftPeriod(1)" aria-label="Nächster Zeitraum">›</button>
+        </div>
+        <div id="f-cal"></div>
+      </div>
+
+      <div class="xc">
+        <div class="fhead"><h3>Lohn</h3><div class="xwk" id="f-range"></div></div>
+        <div id="f-pay"></div>
+      </div>
+
+      <div class="sc hero">
+        <div class="shead">
+          <h3>Gesamt verdient</h3>
+          <div class="wcur">
+            <button id="f-EUR" onclick="setShiftCur('EUR')" aria-label="In Euro anzeigen">€</button><span>/</span><button id="f-AUD" onclick="setShiftCur('AUD')" aria-label="In australischen Dollar anzeigen">$</button>
+          </div>
+        </div>
+        <div class="v" id="f-total">0,00€</div>
+        <div class="ssub" id="f-sub"></div>
+      </div>
+
+      <div class="xc">
+        <div class="fhead"><h3>Meine Schichten</h3><button class="plus" onclick="openShiftType()" aria-label="Schicht hinzufügen"></button></div>
+        <div id="f-types"></div>
+      </div>
+    </div>
+
+    <div class="modal dm" id="sday-modal" onclick="if(event.target===this)closeM('sday-modal')"><div class="modal-card">
+      <p class="custom-label" id="sday-title"></p>
+      <div id="sday-pick"></div>
+      <div id="sday-edit">
+        <label class="modal-label">Start</label>
+        <div class="xrow ftime" id="sday-a"></div>
+        <label class="modal-label">Ende</label>
+        <div class="xrow ftime" id="sday-b"></div>
+        <div class="fsum"><span id="sday-h"></span><b id="sday-e"></b></div>
+        <div class="shint" id="sday-hint"></div>
+        <button class="xbtn" onclick="saveShiftDay()">Speichern</button>
+        <button class="fdel" onclick="deleteShiftDay()">Schicht entfernen</button>
+      </div>
+      <button class="soft" onclick="closeM('sday-modal')">Abbrechen</button>
+    </div></div>
+
+    <div class="modal dm" id="stype-modal" onclick="if(event.target===this)closeM('stype-modal')"><div class="modal-card">
+      <p class="custom-label" id="stype-title"></p>
+      <label class="modal-label" for="stype-name">Name</label>
+      <input type="text" id="stype-name" placeholder="z. B. Frühschicht" maxlength="20" autocomplete="off" />
+      <label class="modal-label" for="stype-color">Farbe</label>
+      <input type="color" id="stype-color" />
+      <label class="modal-label">Start</label>
+      <div class="xrow ftime" id="stype-a"></div>
+      <label class="modal-label">Ende</label>
+      <div class="xrow ftime" id="stype-b"></div>
+      <label class="modal-label" for="stype-wage">Lohn pro Stunde</label>
+      <div class="xrow">
+        <select id="stype-cur" class="xcur" aria-label="Währung" onchange="shiftTypeHint()"><option value="EUR">€</option><option value="AUD">$</option></select>
+        <input type="text" id="stype-wage" inputmode="decimal" placeholder="0,00" autocomplete="off" oninput="shiftTypeHint()" />
+      </div>
+      <label class="tg" id="stype-oldrow"><span>Neuen Lohn auch für schon eingetragene Tage übernehmen</span><input type="checkbox" id="stype-old" /></label>
+      <div class="shint" id="stype-hint"></div>
+      <button class="xbtn" onclick="saveShiftType()">Speichern</button>
+      <button class="fdel" id="stype-del" onclick="deleteShiftType()">Schicht löschen</button>
+      <button class="soft" onclick="closeM('stype-modal')">Abbrechen</button>
+    </div></div>
+
     <!-- ANSICHT 4: SONSTIGES -->
     <div id="backup-view" class="dm" style="display: none">
       <div class="dh">
@@ -698,6 +829,7 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
         "backup-view",
         "savings-view",
         "split-view",
+        "shifts-view",
       ];
 
       const CATS = [
@@ -716,6 +848,7 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
       let selMonday = null, exEditId = null, cardDelId = null, goalImgTmp = null;
       let splitDraft = null; // Ausgabe, die gerade im Fenster bearbeitet wird
       let payDraft = null; // Rückzahlung, die gerade eingetragen wird
+      let selShiftDay = null, shiftDraft = null, shiftTypeId = null; // Schichten: gewählter Zeitraum, offener Tag, offene Schicht
 
       // --- 2. ZAHLEN & DATUM (Format: 1.324,54€) ---
       function parseNum(str) {
@@ -1064,6 +1197,7 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
         if (now === lastDay) return;
         lastDay = now;
         renderDashboard(); // neue Woche ab Montag
+        if ($("shifts-view").style.display === "block") renderShifts(); // heutigen Tag neu markieren
       }
       setInterval(checkNewDay, 15000);
       document.addEventListener("visibilitychange", checkNewDay);
@@ -1481,6 +1615,7 @@ function saveEx() {
         window.scrollTo(0, 0);
         if (id === "dashboard-view") renderDashboard();
         if (id === "split-view") { renderAvatar(); renderSplit(); }
+        if (id === "shifts-view") { renderAvatar(); renderShifts(); }
                 if (id === "savings-view") { renderAvatar(); renderSavings(); }
         if (id === "percentages-view") {
           renderAvatar();
@@ -2232,6 +2367,242 @@ function saveEx() {
           : e));
         saveList("split_entries", rest);
         renderSplit();
+      }
+
+      // --- 16. SCHICHTEN (Kalender, Stunden und Lohn) ---
+      // Speicher: "shift_types"   [ {id, name, color, a, b, wage, cur, gone?} ]
+      //           "shift_entries" { "YYYY-MM-DD": {type, a, b, wage, cur} } – eine Schicht pro Tag
+      //           "shift_mode" (w/m/y), "shift_cur" (EUR/AUD)
+      // a/b = Start/Ende in Minuten seit Mitternacht. Jeder Tag merkt sich seinen eigenen Lohn.
+      const WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+      function getShiftTypes() { return loadList("shift_types"); }
+      function getShifts() {
+        try {
+          const s = JSON.parse(localStorage.getItem("shift_entries"));
+          return s && typeof s === "object" && !Array.isArray(s) ? s : {};
+        } catch (e) { return {}; }
+      }
+      function setShifts(s) { localStorage.setItem("shift_entries", JSON.stringify(s)); }
+      function shiftMode() { return localStorage.getItem("shift_mode") || "m"; }
+      function shiftCur() { return localStorage.getItem("shift_cur") || "EUR"; }
+      function setShiftCur(c) { localStorage.setItem("shift_cur", c); renderShifts(); }
+
+      // 450 -> "7:30am"
+      function clock(m) {
+        const h = Math.floor(m / 60), q = m % 60;
+        return (h % 12 || 12) + (q ? ":" + q : "") + (h < 12 ? "am" : "pm");
+      }
+      // Ende vor dem Start = Schicht geht über Mitternacht
+      function shiftMins(e) { return e.b > e.a ? e.b - e.a : e.b - e.a + 1440; }
+      function hoursStr(m) { return pctStr(m / 60) + " h"; }
+      function shiftPay(e) { return round2((shiftMins(e) / 60) * e.wage); }
+      function sumMins(list) { return list.reduce((s, [, e]) => s + shiftMins(e), 0); }
+      function sumPay(list, cur) {
+        const v = { EUR: 0, AUD: 0 };
+        list.forEach(([, e]) => (v[e.cur] += cents(shiftPay(e))));
+        return inCur(v, cur);
+      }
+      function weekdayOf(key) {
+        const [y, m, d] = key.split("-").map(Number);
+        return WEEKDAYS[(new Date(y, m - 1, d).getDay() + 6) % 7];
+      }
+
+      // ---------- Zeitraum ----------
+      // Erster und letzter Tag der gewählten Woche / des Monats / des Jahres
+      function shiftRange() {
+        const mode = shiftMode(), [y, m] = selShiftDay.split("-").map(Number);
+        if (mode === "w") { const a = monOfStr(selShiftDay); return [a, addDays(a, 6)]; }
+        if (mode === "m") return [localDate(new Date(y, m - 1, 1)), localDate(new Date(y, m, 0))];
+        return [`${y}-01-01`, `${y}-12-31`];
+      }
+      function stepPeriod(key, n) {
+        const mode = shiftMode();
+        return mode === "w" ? addDays(key, 7 * n) : mode === "m" ? addMonths(key.slice(0, 7), n) + "-01" : `${Number(key.slice(0, 4)) + n}-01-01`;
+      }
+      function shiftPeriod(n) { selShiftDay = stepPeriod(shiftRange()[0], n); renderShifts(); }
+      function pickShiftPeriod(v) { selShiftDay = v; renderShifts(); }
+      function setShiftMode(mode) {
+        // liegt heute im gezeigten Zeitraum, bleibt es auch im neuen sichtbar
+        const [a, b] = shiftRange(), now = localDate();
+        if (now >= a && now <= b) selShiftDay = now;
+        localStorage.setItem("shift_mode", mode);
+        renderShifts();
+      }
+      function openShiftMonth(m) { selShiftDay = m + "-01"; localStorage.setItem("shift_mode", "m"); renderShifts(); }
+      function periodLabel(key) {
+        const mode = shiftMode(), y = key.slice(0, 4);
+        return mode === "w" ? `Woche ${isoWeek(key).w} · ${weekRange(key)}` : mode === "m" ? `${MONTHS[Number(key.slice(5, 7)) - 1]} ${y}` : y;
+      }
+      function shiftsIn(a, b) {
+        return Object.entries(getShifts()).filter(([k]) => k >= a && k <= b).sort((x, y) => x[0].localeCompare(y[0]));
+      }
+
+      // ---------- Ansicht ----------
+      function shiftYear(y, cur) {
+        const now = localDate();
+        return `<div class="fgrid y">${MONTHS.map((name, i) => {
+          const m = `${y}-${String(i + 1).padStart(2, "0")}`, list = shiftsIn(m + "-01", m + "-31");
+          return `<button class="fmon${now.startsWith(m) ? " now" : ""}" onclick="openShiftMonth('${m}')"><small>${name}</small><b>${list.length ? money(sumPay(list, cur), cur) : "–"}</b><small>${hoursStr(sumMins(list))}</small></button>`;
+        }).join("")}</div>`;
+      }
+      function shiftGrid(a, b, types) {
+        const mode = shiftMode(), now = localDate(), shifts = getShifts(), end = addDays(monOfStr(b), 6);
+        let h = WEEKDAYS.map((d, i) => `<div class="fwd${i > 4 ? " we" : ""}">${d}</div>`).join("");
+        for (let k = monOfStr(a), i = 0; k <= end; k = addDays(k, 1), i++) {
+          const e = shifts[k], c = e && esc(types.find((t) => t.id === e.type).color);
+          const cls = (i % 7 > 4 ? " we" : "") + (k < a || k > b ? " out" : "") + (k === now ? " today" : "");
+          const pill = e ? `<span class="fp"><b style="background:${c};color:${textOn(c, c)}">${clock(e.a)}</b><span style="background:${c}33">${clock(e.b)}</span></span>` : "";
+          h += `<button class="fday${cls}" onclick="openShiftDay('${k}')" aria-label="${fmtDate(k)}${e ? `, ${clock(e.a)} bis ${clock(e.b)}` : ""}"><span class="fn">${Number(k.slice(8))}</span>${pill}${e && mode === "w" ? `<span class="fh">${hoursStr(shiftMins(e))}</span>` : ""}</button>`;
+        }
+        return `<div class="fgrid ${mode}">${h}</div>`;
+      }
+      function renderShifts() {
+        if (!selShiftDay) selShiftDay = localDate();
+        const mode = shiftMode(), cur = shiftCur(), types = getShiftTypes(), [a, b] = shiftRange(), list = shiftsIn(a, b);
+        ["w", "m", "y"].forEach((k) => $("f-" + k).classList.toggle("on", mode === k));
+        ["EUR", "AUD"].forEach((k) => $("f-" + k).classList.toggle("on", cur === k));
+        let o = "";
+        for (let i = mode === "y" ? -3 : -12; i <= (mode === "y" ? 3 : 12); i++) {
+          const k = stepPeriod(a, i);
+          o += `<option value="${k}"${i ? "" : " selected"}>${periodLabel(k)}</option>`;
+        }
+        $("f-sel").innerHTML = o;
+        $("f-cal").innerHTML = mode === "y" ? shiftYear(a.slice(0, 4), cur) : shiftGrid(a, b, types);
+
+        const count = (n) => `${n} ${n === 1 ? "Schicht" : "Schichten"}`;
+        const open = [...document.querySelectorAll(".fg[open]")].map((d) => d.dataset.type); // aufgeklappt lassen
+        $("f-range").innerText = periodLabel(a);
+        $("f-pay").innerHTML = types.map((t) => {
+          const l = list.filter(([, e]) => e.type === t.id);
+          if (!l.length) return "";
+          return `<details class="fg" data-type="${t.id}"${open.includes(t.id) ? " open" : ""}><summary><i class="fdot" style="background:${esc(t.color)}"></i><span class="fnm">${esc(t.name)}<small>${count(l.length)}</small></span><span class="fam">${money(sumPay(l, cur), cur)}<small>${hoursStr(sumMins(l))}</small></span><span class="farr">›</span></summary>
+          ${l.map((x) => `<div class="fl2" onclick="openShiftDay('${x[0]}')"><span>${weekdayOf(x[0])}, ${fmtDate(x[0]).slice(0, 6)}</span><span>${clock(x[1].a)}–${clock(x[1].b)}</span><span>${hoursStr(shiftMins(x[1]))}</span><span>${money(sumPay([x], cur), cur)}</span></div>`).join("")}</details>`;
+        }).join("") || '<p class="list-empty">Keine Schichten in diesem Zeitraum</p>';
+        $("f-total").innerText = money(sumPay(list, cur), cur);
+        $("f-sub").innerText = `${hoursStr(sumMins(list))} · ${count(list.length)}`;
+
+        $("f-types").innerHTML = types.filter((t) => !t.gone).map((t) => `<button class="ftype" onclick="openShiftType('${t.id}')"><span class="fsw" style="background:${esc(t.color)}"></span><span class="fnm">${esc(t.name)}<small>${clock(t.a)}–${clock(t.b)} · ${hoursStr(shiftMins(t))}</small></span><span class="fam">${money(t.wage, t.cur)}<small>pro Stunde</small></span></button>`).join("")
+          || '<p class="list-empty">Tippe auf +, um deine erste Schicht anzulegen</p>';
+      }
+
+      // ---------- Uhrzeit wählen (nur Viertelstunden) ----------
+      function timeSelects(box, v, onchange) {
+        const opt = (x, text, on) => `<option value="${x}"${on ? " selected" : ""}>${text}</option>`;
+        const hours = Array.from({ length: 24 }, (_, h) => opt(h, `${h % 12 || 12} ${h < 12 ? "am" : "pm"}`, h === Math.floor(v / 60)));
+        const quarters = [0, 15, 30, 45].map((q) => opt(q, ":" + String(q).padStart(2, "0"), q === v % 60));
+        $(box).innerHTML = `<select aria-label="Stunde" onchange="${onchange}">${hours.join("")}</select><select aria-label="Minuten" onchange="${onchange}">${quarters.join("")}</select>`;
+      }
+      function timeFrom(box) {
+        const [h, q] = $(box).children;
+        return Number(h.value) * 60 + Number(q.value);
+      }
+
+      // ---------- Tag eintragen / anpassen ----------
+      function openShiftDay(key) {
+        const e = getShifts()[key], [, m, d] = key.split("-").map(Number);
+        shiftDraft = { key, e: e ? { ...e } : null };
+        $("sday-title").innerText = `${weekdayOf(key)}, ${d}. ${MONTHS[m - 1]}`;
+        renderShiftDay();
+        $("sday-modal").style.display = "flex";
+      }
+      function renderShiftDay() {
+        const e = shiftDraft.e, types = getShiftTypes().filter((t) => !t.gone || (e && e.type === t.id));
+        $("sday-pick").innerHTML = types.length
+          ? `<div class="fpick${e ? " edit" : ""}">${types.map((t) => `<button${e && e.type === t.id ? ' class="on"' : ""} style="background:${esc(t.color)};color:${textOn(t.color, t.color)}" onclick="pickShift('${t.id}')">${esc(t.name)}<small>${clock(t.a)}–${clock(t.b)}</small></button>`).join("")}</div>`
+          : `<p class="list-empty">Noch keine Schichten angelegt</p><button class="xbtn" onclick="closeM('sday-modal');openShiftType()">Schicht anlegen</button>`;
+        $("sday-edit").style.display = e ? "block" : "none";
+        if (!e) return;
+        timeSelects("sday-a", e.a, "updateShiftDay()");
+        timeSelects("sday-b", e.b, "updateShiftDay()");
+        updateShiftDay();
+      }
+      // Leerer Tag: ein Tipp trägt die Schicht ein. Belegter Tag: Schicht wechseln, dann speichern.
+      function pickShift(id) {
+        const t = getShiftTypes().find((t) => t.id === id), had = shiftDraft.e;
+        if (!t || (had && had.type === id)) return;
+        shiftDraft.e = { type: id, a: t.a, b: t.b, wage: t.wage, cur: t.cur };
+        if (had) renderShiftDay();
+        else saveShiftDay();
+      }
+      function updateShiftDay() {
+        const e = shiftDraft.e;
+        e.a = timeFrom("sday-a");
+        e.b = timeFrom("sday-b");
+        const same = e.a === e.b;
+        $("sday-h").innerText = same ? "–" : hoursStr(shiftMins(e));
+        $("sday-e").innerText = same ? "–" : money(shiftPay(e), e.cur);
+        $("sday-hint").className = same ? "shint" : "shint ok";
+        $("sday-hint").innerText = same ? "Start und Ende sind gleich" : e.b < e.a ? "Endet am nächsten Tag" : "";
+      }
+      function saveShiftDay() {
+        const { key, e } = shiftDraft;
+        if (e.a === e.b) return;
+        setShifts({ ...getShifts(), [key]: e });
+        closeM("sday-modal");
+        renderShifts();
+      }
+      function deleteShiftDay() {
+        if (!confirm("Diese Schicht wirklich entfernen?")) return;
+        const s = getShifts();
+        delete s[shiftDraft.key];
+        setShifts(s);
+        closeM("sday-modal");
+        renderShifts();
+      }
+
+      // ---------- Meine Schichten ----------
+      function openShiftType(id) {
+        const t = getShiftTypes().find((t) => t.id === id);
+        shiftTypeId = t ? id : null;
+        $("stype-title").innerText = t ? "Schicht bearbeiten" : "Neue Schicht";
+        $("stype-name").value = t ? t.name : "";
+        $("stype-color").value = t ? t.color : "#c74f97";
+        timeSelects("stype-a", t ? t.a : 450, "shiftTypeHint()");
+        timeSelects("stype-b", t ? t.b : 900, "shiftTypeHint()");
+        $("stype-cur").value = t ? t.cur : shiftCur();
+        $("stype-wage").value = t ? String(t.wage).replace(".", ",") : "";
+        $("stype-old").checked = false;
+        $("stype-del").style.display = t ? "block" : "none";
+        shiftTypeHint();
+        $("stype-modal").style.display = "flex";
+      }
+      function shiftTypeHint() {
+        const t = getShiftTypes().find((t) => t.id === shiftTypeId);
+        const wage = parseNum($("stype-wage").value), cur = $("stype-cur").value, e = { a: timeFrom("stype-a"), b: timeFrom("stype-b"), wage };
+        const changed = t && (wage !== t.wage || cur !== t.cur) && Object.values(getShifts()).some((s) => s.type === t.id);
+        $("stype-oldrow").style.display = changed ? "flex" : "none";
+        const same = e.a === e.b;
+        $("stype-hint").className = same ? "shint" : "shint ok";
+        $("stype-hint").innerText = same ? "Start und Ende sind gleich" : hoursStr(shiftMins(e)) + (wage > 0 ? " · " + money(shiftPay(e), cur) : "");
+      }
+      function saveShiftType() {
+        const name = $("stype-name").value.trim(), wage = parseNum($("stype-wage").value), a = timeFrom("stype-a"), b = timeFrom("stype-b");
+        if (!name) { alert("Bitte einen Namen eingeben"); return; }
+        if (a === b) { alert("Start und Ende dürfen nicht gleich sein"); return; }
+        if (isNaN(wage) || wage < 0) { alert("Bitte deinen Lohn pro Stunde eingeben"); return; }
+        const data = { name, color: $("stype-color").value, a, b, wage: round2(wage), cur: $("stype-cur").value };
+        const types = getShiftTypes(), t = types.find((t) => t.id === shiftTypeId);
+        if (t) {
+          // geänderte Zeiten gelten nur für neue Tage, der Lohn auf Wunsch auch für alte
+          if ($("stype-old").checked && $("stype-oldrow").style.display !== "none") {
+            const s = getShifts();
+            Object.values(s).forEach((e) => { if (e.type === t.id) { e.wage = data.wage; e.cur = data.cur; } });
+            setShifts(s);
+          }
+          Object.assign(t, data);
+        } else types.push({ id: "s" + Date.now(), ...data });
+        saveList("shift_types", types);
+        closeM("stype-modal");
+        renderShifts();
+      }
+      // Bereits eingetragene Tage bleiben erhalten, die Schicht ist nur nicht mehr auswählbar
+      function deleteShiftType() {
+        const types = getShiftTypes(), t = types.find((t) => t.id === shiftTypeId);
+        if (!t || !confirm(`„${t.name}“ wirklich löschen? Bereits eingetragene Tage bleiben erhalten.`)) return;
+        t.gone = true;
+        saveList("shift_types", types);
+        closeM("stype-modal");
+        renderShifts();
       }
     </script>
 
