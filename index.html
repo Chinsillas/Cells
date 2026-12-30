@@ -356,6 +356,18 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
 #cd-info{margin:10px 0}
 #cd-info .pct-line span:first-child{color:#666}
 #cd-info .pct-line span:last-child{text-align:right;white-space:normal}
+/* === MENÜ: jeder Eintrag mit eigenem Farbverlauf === */
+.menu{padding:10px;border-radius:24px;box-shadow:0 10px 26px rgba(0,0,0,.18);font-family:Lexend,Helvetica,sans-serif}
+.menu button{padding:0 16px;border-radius:16px;color:#fff;font-weight:500}
+.menu button+button{margin-top:8px}
+.menu button:nth-child(1){background:linear-gradient(90deg,#5C1F2E,#A8475F)}
+.menu button:nth-child(2){background:linear-gradient(90deg,#9D2442,#F68D8D)}
+.menu button:nth-child(3){background:linear-gradient(90deg,#B8431F,#F7A66B)}
+.menu button:nth-child(4){background:linear-gradient(90deg,#8A6800,#FFCF01)}
+.menu button:nth-child(5){background:linear-gradient(90deg,#007E50,#7ED957)}
+.menu button:nth-child(6){background:linear-gradient(90deg,#25479F,#868CE0)}
+.menu button:nth-child(7){background:linear-gradient(90deg,#1D2A44,#5A6E9C)}
+.menu button.active{box-shadow:0 0 0 2px #fff,0 0 0 4px #1d2a44}
     </style>
   </head>
   <body>
