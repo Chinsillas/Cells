@@ -338,6 +338,24 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
 .fsum b{font-weight:600}
 .ftime select{text-align:center;text-align-last:center}
 .dm button.fdel{height:44px;border-radius:22px;background:#c52233}
+/* === VERTRÄGE === */
+.cnext{display:flex;align-items:baseline;gap:10px;padding:8px 0;font-size:15px}
+.cnext span{min-width:0;overflow-wrap:anywhere}
+.cnext small{flex:1;font-size:12px;color:#666;white-space:nowrap}
+.cnext b{font-weight:600;white-space:nowrap}
+.dm button.ctr{display:block;height:auto;margin:0;padding:14px 0;border-radius:0;border-top:1px solid #e4e2dd;background:transparent;color:#1d1d1b;font-weight:400;text-align:left}
+.dm button.ctr:first-child{border-top:none}
+.cth{display:flex;align-items:center;gap:12px}
+.clg{display:flex;align-items:center;justify-content:center;flex:0 0 42px;height:42px;border-radius:12px;background:center/cover;font-size:17px;font-weight:600}
+.fnm small.due{color:#c52233}
+.cbar{display:block;height:8px;margin:10px 0 5px;border-radius:4px;background:#dedcd7;overflow:hidden}
+.cbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#7ED957,#007E50)}
+.cbar i.full{background:linear-gradient(90deg,#FFCF01,#A78200)}
+.cinf{display:block;font-size:11px;color:#666}
+.ctr.off .clg{opacity:.45}
+#cd-info{margin:10px 0}
+#cd-info .pct-line span:first-child{color:#666}
+#cd-info .pct-line span:last-child{text-align:right;white-space:normal}
     </style>
   </head>
   <body>
@@ -347,6 +365,7 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
       <button data-view="dashboard-view" onclick="showView('dashboard-view')">Dashboard</button>
       <button data-view="savings-view" onclick="showView('savings-view')">Ersparnisse</button>
       <button data-view="split-view" onclick="showView('split-view')">Schulden</button>
+      <button data-view="contracts-view" onclick="showView('contracts-view')">Verträge</button>
       <button data-view="shifts-view" onclick="showView('shifts-view')">Schichten</button>
       <button data-view="percentages-view" onclick="showView('percentages-view')">Prozente</button>
       <button data-view="backup-view" onclick="showView('backup-view')">Sonstiges</button>
@@ -379,6 +398,7 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
   </div>
 
   <div class="xc">
+    <div class="xrow"><input type="text" id="x-name" placeholder="Wofür? (optional)" maxlength="30" autocomplete="off" /></div>
     <div class="xrow">
       <select id="x-cur" class="xcur" onchange="localStorage.setItem('x_cur',this.value)"><option value="EUR">€</option><option value="AUD">$</option></select>
       <input type="text" id="x-amt" inputmode="decimal" placeholder="Betrag" autocomplete="off" />
@@ -406,6 +426,7 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
 
   <div class="modal dm" id="xe-modal" onclick="if(event.target===this)closeM('xe-modal')"><div class="modal-card">
     <p class="custom-label">Ausgabe bearbeiten</p>
+    <input type="text" id="xe-name" placeholder="Wofür? (optional)" maxlength="30" autocomplete="off" />
     <div class="xrow">
       <select id="xe-cur" class="xcur"><option value="EUR">€</option><option value="AUD">$</option></select>
       <input type="text" id="xe-amt" inputmode="decimal" placeholder="Betrag" autocomplete="off" />
@@ -670,6 +691,89 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
       <button class="btn-secondary" onclick="closeM('dc-modal')">Schließen</button>
     </div></div>
 
+    <!-- ANSICHT: VERTRÄGE -->
+    <div id="contracts-view" class="dm" style="display: none">
+      <div class="dh">
+        <label class="avatar"><input type="file" accept="image/*" onchange="setAvatar(this)" /></label>
+        <h1>Hey Silas!</h1>
+      </div>
+      <div class="sec-head"><span>Verträge</span><button class="plus" onclick="openContract()" aria-label="Vertrag hinzufügen"></button></div>
+
+      <div class="sc hero">
+        <div class="shead">
+          <h3>Pro Monat</h3>
+          <div class="wcur">
+            <button id="ct-EUR" onclick="setContractCur('EUR')" aria-label="In Euro anzeigen">€</button><span>/</span><button id="ct-AUD" onclick="setContractCur('AUD')" aria-label="In australischen Dollar anzeigen">$</button>
+          </div>
+        </div>
+        <div class="v" id="ct-month">0,00€</div>
+        <div class="ssub" id="ct-year"></div>
+        <div class="ssub" id="ct-count"></div>
+      </div>
+
+      <div class="xc">
+        <div class="fhead"><h3>Als Nächstes fällig</h3></div>
+        <div id="ct-next"></div>
+      </div>
+
+      <div class="xc">
+        <div class="fhead"><h3>Meine Verträge</h3></div>
+        <div id="ct-list"></div>
+        <details class="xdet"><summary id="ct-pastsum">Vergangene Verträge</summary><div id="ct-past"></div></details>
+      </div>
+    </div>
+
+    <div class="modal dm" id="cd-modal" onclick="if(event.target===this)closeM('cd-modal')"><div class="modal-card">
+      <p class="custom-label" id="cd-title"></p>
+      <div id="cd-info"></div>
+      <div id="cd-btns"></div>
+      <button class="soft" onclick="closeM('cd-modal')">Schließen</button>
+    </div></div>
+
+    <div class="modal dm" id="cp-modal" onclick="if(event.target===this)closeM('cp-modal')"><div class="modal-card">
+      <p class="custom-label" id="cp-title"></p>
+      <label class="modal-label" for="cp-n">Wie lange pausieren?</label>
+      <div class="xrow">
+        <input type="text" id="cp-n" inputmode="numeric" placeholder="z. B. 3" maxlength="3" autocomplete="off" oninput="pauseHint()" />
+        <select id="cp-unit" aria-label="Einheit" onchange="pauseHint()"><option value="d">Tage</option><option value="w">Wochen</option><option value="m" selected>Monate</option></select>
+      </div>
+      <div class="shint" id="cp-hint"></div>
+      <button class="xbtn" onclick="savePause()">Pausieren</button>
+      <button class="soft" onclick="closeM('cp-modal')">Abbrechen</button>
+    </div></div>
+
+    <div class="modal dm" id="ct-modal" onclick="if(event.target===this)closeM('ct-modal')"><div class="modal-card">
+      <p class="custom-label" id="ct-title"></p>
+      <label class="modal-label" for="ct-name">Name</label>
+      <input type="text" id="ct-name" placeholder="z. B. Handy" maxlength="25" autocomplete="off" />
+      <label class="modal-label" for="ct-amt">Betrag pro Zahlung</label>
+      <div class="xrow">
+        <select id="ct-cur" class="xcur" aria-label="Währung"><option value="EUR">€</option><option value="AUD">$</option></select>
+        <input type="text" id="ct-amt" inputmode="decimal" placeholder="0,00" autocomplete="off" oninput="contractPriceRow()" />
+      </div>
+      <div id="ct-pricerow">
+        <label class="tg"><span>Neuen Preis auch für schon Bezahltes übernehmen</span><input type="checkbox" id="ct-all" onchange="contractPriceRow()" /></label>
+        <div id="ct-fromrow">
+          <label class="modal-label" for="ct-from">Neuer Preis gilt ab</label>
+          <input type="date" id="ct-from" />
+        </div>
+      </div>
+      <label class="modal-label" for="ct-every">Zahlung</label>
+      <select id="ct-every"><option value="w">Wöchentlich</option><option value="m">Monatlich</option><option value="q">Vierteljährlich</option><option value="y">Jährlich</option></select>
+      <label class="modal-label" for="ct-first">Erste Zahlung am</label>
+      <input type="date" id="ct-first" />
+      <label class="modal-label" for="ct-total">Gesamtbetrag (nur bei Raten)</label>
+      <input type="text" id="ct-total" inputmode="decimal" placeholder="leer = läuft unbegrenzt" autocomplete="off" />
+      <label class="modal-label" for="ct-notice">Kündbar bis (optional)</label>
+      <input type="date" id="ct-notice" />
+      <label class="modal-label" for="ct-color">Farbe</label>
+      <input type="color" id="ct-color" />
+      <label class="modal-label">Logo (optional)</label>
+      <label class="gimg" id="ct-img"><input type="file" accept="image/*" onchange="setContractImg(this)" /></label>
+      <button class="xbtn" onclick="saveContract()">Speichern</button>
+      <button class="soft" onclick="closeM('ct-modal')">Abbrechen</button>
+    </div></div>
+
     <!-- ANSICHT: SCHICHTEN -->
     <div id="shifts-view" class="dm" style="display: none">
       <div class="dh">
@@ -830,6 +934,7 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
         "savings-view",
         "split-view",
         "shifts-view",
+        "contracts-view",
       ];
 
       const CATS = [
@@ -1198,6 +1303,7 @@ input[type=checkbox]{-webkit-appearance:auto;appearance:auto;accent-color:#9d244
         lastDay = now;
         renderDashboard(); // neue Woche ab Montag
         if ($("shifts-view").style.display === "block") renderShifts(); // heutigen Tag neu markieren
+        if ($("contracts-view").style.display === "block") renderContracts(); // fällige Zahlungen neu berechnen
       }
       setInterval(checkNewDay, 15000);
       document.addEventListener("visibilitychange", checkNewDay);
@@ -1498,17 +1604,17 @@ function renderExpenses() {
   $("x-list").innerHTML = list.length
     ? list.map((e) => {
         const c = CATS.find((c) => c.n === e.cat) || CATS[3];
-        return `<div class="xi" onclick="openEx(${e.id})"><div class="xa">${fmt(e.eur)}${e.cur === "AUD" ? `<small>${fmtAud(e.amt)}</small>` : ""}</div><div class="xk"><i style="background:${c.c}"></i>${esc(c.n)}</div><div class="xdt">${fmtDate(e.date)}</div><button class="xx" onclick="event.stopPropagation();delEx(${e.id})" aria-label="Löschen">✕</button></div>`;
+        return `<div class="xi" onclick="openEx(${e.id})"><div class="xa">${fmt(e.eur)}${e.cur === "AUD" ? `<small>${fmtAud(e.amt)}</small>` : ""}</div><div class="xk"><i style="background:${c.c}"></i><div class="xtx">${esc(e.name || c.n)}<small>${e.name ? esc(c.n) + " · " : ""}${fmtDate(e.date)}</small></div></div><button class="xx" onclick="event.stopPropagation();delEx(${e.id})" aria-label="Löschen">✕</button></div>`;
       }).join("")
     : '<p class="list-empty">Keine Ausgaben in dieser Woche</p>';
 }
 function addExpense() {
   const n = Math.abs(parseNum($("x-amt").value)), d = $("x-date").value;
   if (isNaN(n) || n === 0 || !d) { alert("Bitte gültigen Betrag und Datum eingeben"); return; }
-  const e = { id: Date.now(), cat: $("x-cat").value, date: d, cur: $("x-cur").value, amt: round2(n), eur: 0 };
+  const e = { id: Date.now(), name: $("x-name").value.trim(), cat: $("x-cat").value, date: d, cur: $("x-cur").value, amt: round2(n), eur: 0 };
   e.eur = exEur(e);
   const a = getEx(); a.push(e); setEx(a);
-  $("x-amt").value = ""; selMonday = monOfStr(d); renderExpenses();
+  $("x-amt").value = ""; $("x-name").value = ""; selMonday = monOfStr(d); renderExpenses();
 }
 function delEx(id) {
   if (!confirm("Diese Ausgabe wirklich löschen?")) return;
@@ -1518,6 +1624,7 @@ function openEx(id) {
   const e = getEx().find((e) => e.id === id);
   if (!e) return;
   exEditId = id;
+  $("xe-name").value = e.name || "";
   $("xe-cur").value = e.cur; $("xe-amt").value = String(e.amt).replace(".", ",");
   $("xe-cat").value = e.cat; $("xe-date").value = e.date;
   $("xe-modal").style.display = "flex";
@@ -1527,6 +1634,7 @@ function saveEx() {
   if (isNaN(n) || n === 0 || !d) { alert("Bitte gültigen Betrag und Datum eingeben"); return; }
   const a = getEx(), e = a.find((e) => e.id === exEditId);
   if (!e) return;
+  e.name = $("xe-name").value.trim();
   e.cur = $("xe-cur").value; e.amt = round2(n); e.cat = $("xe-cat").value; e.date = d; e.eur = exEur(e);
   setEx(a); closeM("xe-modal"); selMonday = monOfStr(d); renderExpenses();
 }
@@ -1616,6 +1724,7 @@ function saveEx() {
         if (id === "dashboard-view") renderDashboard();
         if (id === "split-view") { renderAvatar(); renderSplit(); }
         if (id === "shifts-view") { renderAvatar(); renderShifts(); }
+        if (id === "contracts-view") { renderAvatar(); renderContracts(); }
                 if (id === "savings-view") { renderAvatar(); renderSavings(); }
         if (id === "percentages-view") {
           renderAvatar();
@@ -2603,6 +2712,251 @@ function saveEx() {
         saveList("shift_types", types);
         closeM("stype-modal");
         renderShifts();
+      }
+
+      // --- 17. VERTRÄGE (Abos und Raten, zählen nicht zu den Ausgaben) ---
+      // Speicher: "contracts" [ {id, name, color, img, cur, every, first, total, notice, prices, pauses, end?} ], "contract_cur"
+      // prices = [{from, c}] Preis in Cent ab Datum, pauses = [{from, until}] Zahlungen nach from bis einschließlich until fallen aus,
+      // total in Cent (0 = unbegrenzt), end = gelöscht am. Bezahltes wird immer aus den Terminen berechnet.
+      const EVERY = { w: { t: "pro Woche", perMonth: 52 / 12 }, m: { t: "pro Monat", n: 1, perMonth: 1 }, q: { t: "pro Quartal", n: 3, perMonth: 1 / 3 }, y: { t: "pro Jahr", n: 12, perMonth: 1 / 12 } };
+      const MAX_PAYMENTS = 5000;
+      let contractId = null, contractImg = "";
+      function getContracts() { return loadList("contracts"); }
+      function contractCur() { return localStorage.getItem("contract_cur") || "EUR"; }
+      function setContractCur(c) { localStorage.setItem("contract_cur", c); renderContracts(); }
+      function saveContracts(a) {
+        try { saveList("contracts", a); } catch (e) { alert("Vertrag konnte nicht gespeichert werden (Speicher voll)"); return false; }
+        return true;
+      }
+      // Gleicher Tag n Monate später, am Monatsende gekürzt (31.01. -> 28.02. -> 31.03.)
+      function plusMonths(key, n) {
+        const [y, m, d] = key.split("-").map(Number);
+        return localDate(new Date(y, m - 1 + n, Math.min(d, new Date(y, m + n, 0).getDate())));
+      }
+      function dueDate(c, i) { return c.every === "w" ? addDays(c.first, 7 * i) : plusMonths(c.first, i * EVERY[c.every].n); }
+      function priceAt(c, date) { return c.prices.reduce((p, x) => (x.from <= date ? x : p), c.prices[0]).c; }
+      function activePause(c) { const t = localDate(); return c.pauses.find((p) => p.from <= t && t <= p.until); }
+      function daysUntil(date) { return Math.round((new Date(date) - new Date(localDate())) / 864e5); }
+      // Geht alle Termine durch: bezahlt bis heute, nächste Zahlung, offene Raten, Kosten der nächsten 12 Monate
+      function contractInfo(c) {
+        const today = localDate(), inYear = plusMonths(today, 12);
+        const r = { paid: 0, count: 0, last: null, today: 0, next: null, nextC: 0, left: 0, year: 0 };
+        let sum = 0;
+        for (let i = 0; i < MAX_PAYMENTS; i++) {
+          const d = dueDate(c, i);
+          if ((c.end && d > c.end) || (c.total && sum >= c.total)) break;
+          if (!c.total && r.next && d > inYear) break;
+          if (c.pauses.some((p) => d > p.from && d <= p.until)) continue;
+          const amt = c.total ? Math.min(priceAt(c, d), c.total - sum) : priceAt(c, d);
+          sum += amt;
+          if (d <= today) {
+            r.paid += amt; r.count++; r.last = d;
+            if (d === today) r.today = amt;
+          } else {
+            if (!r.next) { r.next = d; r.nextC = amt; }
+            r.left++;
+            if (d <= inYear) r.year += amt;
+          }
+        }
+        r.done = !!c.total && r.paid >= c.total;
+        r.past = !!c.end || r.done;
+        r.price = priceAt(c, r.next || r.last || today);
+        return r;
+      }
+      function ctMoney(c, v) { return money(v / 100, c.cur); }
+      function ratesText(n) { return `noch ${n} ${n === 1 ? "Rate" : "Raten"}`; }
+      function noticeSoon(c) { return c.notice && daysUntil(c.notice) >= 0 && daysUntil(c.notice) <= 30; }
+
+      function contractRow(c, r) {
+        const p = activePause(c), sm = (t, cl) => `<small${cl ? ` class="${cl}"` : ""}>${t}</small>`;
+        const lines = [];
+        if (r.past) lines.push(r.done ? `Abbezahlt ✓ am ${fmtDate(r.last)}` : `Gelöscht am ${fmtDate(c.end)}`);
+        else {
+          if (p) lines.push(`Pausiert bis ${fmtDate(p.until)}`);
+          if (r.next) lines.push(`Nächste: ${fmtDate(r.next)}`);
+        }
+        if (!c.total) lines.push(`Bisher ${ctMoney(c, r.paid)} bezahlt`);
+        const notice = !r.past && c.notice && daysUntil(c.notice) >= 0 ? sm(`Kündbar bis ${fmtDate(c.notice)}`, noticeSoon(c) ? "due" : "") : "";
+        const pct = c.total ? Math.floor((r.paid / c.total) * 100) : 0;
+        const bar = c.total
+          ? `<span class="cbar"><i${r.done ? ` class="full"` : ""} style="width:${pct}%"></i></span><span class="cinf">${ctMoney(c, r.paid)} von ${ctMoney(c, c.total)} bezahlt${r.past ? "" : " · " + ratesText(r.left)}</span>` : "";
+        const logo = `<span class="clg" style="background-color:${esc(c.color)};color:${textOn(c.color, c.color)}${c.img ? `;background-image:url('${c.img}')` : ""}">${c.img ? "" : esc(c.name.charAt(0).toUpperCase())}</span>`;
+        return `<button class="ctr${r.past || p ? " off" : ""}" onclick="openContractInfo('${c.id}')"><span class="cth">${logo}<span class="fnm">${esc(c.name)}${lines.map((t) => sm(t)).join("")}${notice}</span><span class="fam">${ctMoney(c, r.price)}<small>${EVERY[c.every].t}</small></span></span>${bar}</button>`;
+      }
+      function renderContracts() {
+        const cur = contractCur(), all = getContracts().map((c) => ({ c, r: contractInfo(c) }));
+        const now = all.filter((x) => !x.r.past), past = all.filter((x) => x.r.past), running = now.filter((x) => !activePause(x.c));
+        ["EUR", "AUD"].forEach((k) => $("ct-" + k).classList.toggle("on", cur === k));
+        const sum = (list, f) => money(inCur(list.reduce((s, x) => { s[x.c.cur] += f(x); return s; }, { EUR: 0, AUD: 0 }), cur), cur);
+        $("ct-month").innerText = sum(running, (x) => x.r.price * EVERY[x.c.every].perMonth);
+        $("ct-year").innerText = `${sum(now, (x) => x.r.year)} in den nächsten 12 Monaten`;
+        $("ct-count").innerText = `${running.length} ${running.length === 1 ? "aktiver Vertrag" : "aktive Verträge"}${now.length > running.length ? ` · ${now.length - running.length} pausiert` : ""}`;
+
+        // heute fällige Zahlungen (auch die letzte Rate) stehen ganz oben
+        const due = [];
+        all.forEach(({ c, r }) => {
+          if (r.today && !c.end) due.push({ c, d: localDate(), v: r.today });
+          if (!r.past && r.next) due.push({ c, d: r.next, v: r.nextC });
+        });
+        due.sort((a, b) => a.d.localeCompare(b.d));
+        $("ct-next").innerHTML = due.slice(0, 5).map((x) => {
+          const n = daysUntil(x.d);
+          return `<div class="cnext"><span>${esc(x.c.name)}</span><small>${n === 0 ? "heute" : n === 1 ? "morgen" : `in ${n} Tagen`}</small><b>${ctMoney(x.c, x.v)}</b></div>`;
+        }).join("") || '<p class="list-empty">Keine Zahlungen geplant</p>';
+
+        now.sort((a, b) => !!activePause(a.c) - !!activePause(b.c) || String(a.r.next).localeCompare(String(b.r.next)));
+        $("ct-list").innerHTML = now.map((x) => contractRow(x.c, x.r)).join("") || '<p class="list-empty">Tippe auf +, um deinen ersten Vertrag anzulegen</p>';
+        const endOf = (x) => x.c.end || x.r.last;
+        past.sort((a, b) => endOf(b).localeCompare(endOf(a)));
+        $("ct-pastsum").innerText = "Vergangene Verträge" + (past.length ? ` (${past.length})` : "");
+        $("ct-past").innerHTML = past.map((x) => contractRow(x.c, x.r)).join("") || '<p class="list-empty">Noch keine vergangenen Verträge</p>';
+      }
+
+      // ---------- Vertrag ansehen, pausieren, löschen ----------
+      function openContractInfo(id) {
+        const c = getContracts().find((c) => c.id === id);
+        if (!c) return;
+        contractId = id;
+        const r = contractInfo(c), p = activePause(c), nextPrice = c.prices.find((x) => x.from > localDate());
+        const rows = [["Preis", `${ctMoney(c, r.price)} ${EVERY[c.every].t}`]];
+        if (nextPrice && !r.past) rows.push([`Preis ab ${fmtDate(nextPrice.from)}`, ctMoney(c, nextPrice.c)]);
+        rows.push(["Erste Zahlung", fmtDate(c.first)]);
+        rows.push(["Bisher bezahlt", `${ctMoney(c, r.paid)} (${r.count} ${r.count === 1 ? "Zahlung" : "Zahlungen"})`]);
+        if (c.total) rows.push(["Gesamtbetrag", ctMoney(c, c.total)]);
+        if (c.total && !r.past) rows.push(["Noch offen", `${ctMoney(c, c.total - r.paid)} (${r.left} ${r.left === 1 ? "Rate" : "Raten"})`]);
+        if (p && !r.past) rows.push(["Pausiert bis", fmtDate(p.until)]);
+        if (!r.past && r.next) rows.push(["Nächste Zahlung", `${fmtDate(r.next)} · ${ctMoney(c, r.nextC)}`]);
+        if (c.notice && !r.past) rows.push(["Kündbar bis", fmtDate(c.notice)]);
+        if (r.done) rows.push(["Abbezahlt am", fmtDate(r.last)]);
+        if (c.end) rows.push(["Gelöscht am", fmtDate(c.end)]);
+        $("cd-title").innerText = c.name;
+        $("cd-info").innerHTML = rows.map((x) => `<div class="pct-line"><span>${x[0]}</span><span>${x[1]}</span></div>`).join("");
+        const btn = (cl, fn, t) => `<button class="${cl}" onclick="${fn}()">${t}</button>`;
+        $("cd-btns").innerHTML = r.past
+          ? (c.end && !r.done ? btn("xbtn", "restoreContract", "Wieder aktivieren") : "") + btn("soft", "editContract", "Bearbeiten") + btn("fdel", "eraseContract", "Endgültig löschen")
+          : btn("xbtn", "editContract", "Bearbeiten") + (p ? btn("soft", "endPause", "Pause beenden") : btn("soft", "openPause", "Pausieren")) + btn("fdel", "deleteContract", "Löschen");
+        $("cd-modal").style.display = "flex";
+      }
+      function editContract() { closeM("cd-modal"); openContract(contractId); }
+      // Ändert den offenen Vertrag, speichert und zeigt die Seite neu
+      function changeContract(fn) {
+        const a = getContracts(), c = a.find((c) => c.id === contractId);
+        if (!c) return;
+        fn(c);
+        if (!saveContracts(a)) return;
+        closeM("cd-modal"); closeM("cp-modal");
+        renderContracts();
+      }
+      function deleteContract() {
+        const c = getContracts().find((c) => c.id === contractId);
+        if (!c || !confirm(`„${c.name}“ wirklich löschen? Du findest ihn danach unter „Vergangene Verträge“.`)) return;
+        changeContract((c) => { c.end = localDate(); });
+      }
+      // Die Zeit zwischen Löschen und Aktivieren zählt als Pause, damit nichts nachberechnet wird
+      function restoreContract() {
+        changeContract((c) => {
+          const until = addDays(localDate(), -1);
+          if (until > c.end) c.pauses.push({ from: c.end, until });
+          delete c.end;
+        });
+      }
+      function eraseContract() {
+        const a = getContracts(), c = a.find((c) => c.id === contractId);
+        if (!c || !confirm(`„${c.name}“ endgültig löschen? Der Vertrag verschwindet dann ganz aus der App.`)) return;
+        saveContracts(a.filter((x) => x !== c));
+        closeM("cd-modal");
+        renderContracts();
+      }
+      function openPause() {
+        const c = getContracts().find((c) => c.id === contractId);
+        if (!c) return;
+        closeM("cd-modal");
+        $("cp-title").innerText = `${c.name} pausieren`;
+        $("cp-n").value = ""; $("cp-unit").value = "m";
+        pauseHint();
+        $("cp-modal").style.display = "flex";
+        $("cp-n").focus();
+      }
+      function newPause() {
+        const s = $("cp-n").value.trim(), n = /^\d+$/.test(s) ? Number(s) : 0, u = $("cp-unit").value, from = localDate();
+        if (!n) return null;
+        return { from, until: u === "m" ? plusMonths(from, n) : addDays(from, n * (u === "w" ? 7 : 1)) };
+      }
+      function pauseHint() {
+        const c = getContracts().find((c) => c.id === contractId), p = newPause();
+        const r = c && p ? contractInfo({ ...c, pauses: [...c.pauses, p] }) : null;
+        $("cp-hint").className = "shint ok";
+        $("cp-hint").innerText = r ? `Pausiert bis ${fmtDate(p.until)}${r.next ? ` · nächste Zahlung ${fmtDate(r.next)}` : ""}` : "";
+      }
+      function savePause() {
+        const p = newPause();
+        if (!p) { $("cp-hint").className = "shint"; $("cp-hint").innerText = "Bitte eine Zahl eingeben, z. B. 3"; return; }
+        changeContract((c) => { c.pauses.push(p); });
+      }
+      function endPause() {
+        changeContract((c) => {
+          const p = activePause(c);
+          if (!p) return;
+          p.until = addDays(localDate(), -1);
+          c.pauses = c.pauses.filter((x) => x.until > x.from);
+        });
+      }
+
+      // ---------- Vertrag anlegen / bearbeiten ----------
+      function setContractImg(inp) {
+        readImg(inp, 128, "image/png", (d) => { contractImg = d; $("ct-img").style.backgroundImage = `url('${d}')`; });
+      }
+      function openContract(id) {
+        const c = getContracts().find((c) => c.id === id);
+        contractId = c ? id : null;
+        const euro = (v) => (v / 100).toFixed(2).replace(".", ",");
+        $("ct-title").innerText = c ? "Vertrag bearbeiten" : "Neuer Vertrag";
+        $("ct-name").value = c ? c.name : "";
+        $("ct-cur").value = c ? c.cur : contractCur();
+        $("ct-amt").value = c ? euro(c.prices[c.prices.length - 1].c) : "";
+        $("ct-every").value = c ? c.every : "m";
+        $("ct-first").value = c ? c.first : localDate();
+        $("ct-total").value = c && c.total ? euro(c.total) : "";
+        $("ct-notice").value = c ? c.notice : "";
+        $("ct-color").value = c ? c.color : "#9d2442";
+        $("ct-all").checked = false;
+        const planned = c ? c.prices[c.prices.length - 1].from : "";
+        $("ct-from").value = planned > localDate() ? planned : (c && contractInfo(c).next) || localDate();
+        contractImg = c ? c.img : "";
+        $("ct-img").style.backgroundImage = contractImg ? `url('${contractImg}')` : "none";
+        contractPriceRow();
+        $("ct-modal").style.display = "flex";
+      }
+      function centsOf(id) { const n = parseNum($(id).value); return isNaN(n) ? 0 : cents(Math.abs(n)); }
+      // Preis geändert und schon etwas bezahlt? Dann fragen, ab wann der neue Preis gilt
+      function priceChanged() {
+        const c = getContracts().find((c) => c.id === contractId), v = centsOf("ct-amt");
+        return !!c && v > 0 && v !== c.prices[c.prices.length - 1].c && contractInfo(c).count > 0;
+      }
+      function contractPriceRow() {
+        $("ct-pricerow").style.display = priceChanged() ? "block" : "none";
+        $("ct-fromrow").style.display = $("ct-all").checked ? "none" : "block";
+      }
+      function saveContract() {
+        const name = $("ct-name").value.trim(), v = centsOf("ct-amt"), total = centsOf("ct-total"), first = $("ct-first").value;
+        if (!name) { alert("Bitte einen Namen eingeben"); return; }
+        if (!v) { alert("Bitte einen gültigen Betrag eingeben"); return; }
+        if (!first || first < "2000-01-01" || first > "2100-01-01") { alert("Bitte das Datum der ersten Zahlung eingeben"); return; }
+        if (total / v > 1000) { alert("Der Gesamtbetrag ergibt mehr als 1000 Raten. Bitte prüfe die Beträge."); return; }
+        const a = getContracts(), c = a.find((c) => c.id === contractId);
+        const data = { name, color: $("ct-color").value, img: contractImg, cur: $("ct-cur").value, every: $("ct-every").value, first, total, notice: $("ct-notice").value };
+        if (!c) a.push({ id: "v" + Date.now() + "_" + a.length, ...data, prices: [{ from: first, c: v }], pauses: [] });
+        else {
+          if (priceChanged() && !$("ct-all").checked) {
+            const from = $("ct-from").value;
+            if (!from) { alert("Bitte eingeben, ab wann der neue Preis gilt"); return; }
+            c.prices = [...c.prices.filter((p) => p.from < from), { from, c: v }];
+          } else if (v !== c.prices[c.prices.length - 1].c) c.prices = [{ from: first, c: v }];
+          Object.assign(c, data);
+        }
+        if (!saveContracts(a)) return;
+        closeM("ct-modal");
+        renderContracts();
       }
     </script>
 
